@@ -3179,6 +3179,7 @@ function renderLessons(trackId, autoPreload){
           +(ex.stdinNote?'<div class="stdin-chip">'+esc(ex.stdinNote)+'</div>':'');
       }
     });
+    if(l.mini) html+='<div class="mini-block reveal" style="animation-delay:'+Math.min(idx*60+180,600)+'ms"><div class="mini-title">Собери сам: '+esc(l.mini.t)+'</div><p>'+esc(l.mini.d)+'</p>'+codeViewHTML(l.mini.code)+'<div class="run-row" style="justify-content:flex-start"><button class="secondary" data-mini-proj="'+l.id+'">Сделать проект из этого</button></div></div>';
     if(l.tasks.length) html+='<div class="practice-intro"><div class="practice-intro-title">Теперь попробуй сам</div><p>Измени код, запусти его и сравни результат. Когда будешь готов, нажми «Проверить». Если застрял, открой решение-подсказку.</p></div>';
     l.tasks.forEach(task=>{ html+=taskHTML(task,l,t.id); });
     html+='</div></article>';
