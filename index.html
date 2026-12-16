@@ -76,7 +76,7 @@ body{background:#0b0c0e}
 .tmap-node{position:relative;z-index:1;flex:none;width:36px;height:36px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:10px;font-size:13px;font-weight:800;cursor:pointer}
 .tmap-node.done{background:var(--green);border-color:var(--green);color:#101311}
 .tmap-node.current{border-color:var(--green);color:var(--green)}
-#lessons.focus #trackTabs{display:none}
+#lessons.focus #trackTabs{display:none}\n#lessons.focus #trackMap{display:none}
 #lessons.focus .eyebrow{display:none}
 #lessons:not(.focus) #trackMap{display:none}
 #lessons:not(.focus) #lessonsList{display:none}
@@ -3207,6 +3207,8 @@ function applyFocusUI(){
 }
 function showTrackChoice(){
   lessonsFocus=false;
+  currentLessonId=null;
+  document.getElementById('lessons').classList.remove('lesson-view');
   document.getElementById('trackTitle').textContent='Выбери язык';
   document.getElementById('trackSub').textContent='Выбери направление. В каждом курсе темы идут по порядку, а после объяснения есть примеры и задания.';
   document.getElementById('trackTabs').classList.add('choice');
@@ -3314,12 +3316,12 @@ document.getElementById('trackMap').addEventListener('click',e=>{
 });
 document.getElementById('backToTracks').addEventListener('click',()=>{ if(currentLessonId) renderLessons(currentTrack); else showTrackChoice(); });
 function updateLessonBadge(lesson){
-  const b=document.querySelector('[data-badge="'+lesson.id+'"]'); if(!b) return;
+  const b=document.querySelector('[data-badge="'+lesson.id+'"]');
   const done=lessonDone(lesson);
   const cnt=lesson.tasks.filter(t=>solved.has(t.id)).length;
-  b.classList.toggle('done',done);
-  const bar=b.querySelector('i u'); if(bar) bar.style.width=Math.round(cnt/lesson.tasks.length*100)+'%';
-  const tx=b.querySelector('b'); if(tx) tx.textContent=done?'Пройден ✓':cnt+' из '+lesson.tasks.length;
+  if(b){ b.classList.toggle('done',done); b.textContent=done?'Завершён ✓':cnt+' из '+lesson.tasks.length+' выполнено'; }
+  const line=document.querySelector('#lesson-'+lesson.id+' .lesson-progress-line i');
+  if(line) line.style.width=Math.round(cnt/lesson.tasks.length*100)+'%';
   updateTrackMap();
 }
 function loaderHTML(label){
