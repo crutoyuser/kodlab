@@ -400,37 +400,6 @@ body.focus-mode .topbar{display:none}
 }
 @media(prefers-reduced-motion:reduce){.lesson-artwork,.outline-lesson{animation:none}.lesson-progress-line i,.lesson-nav-button{transition:none}}
 </style>
-<style id="kodlab-studio-cleanup">
-.studio-home{max-width:760px;margin:clamp(50px,12vh,140px) auto 0;animation:studioEnter .55s cubic-bezier(.2,.75,.25,1) both}
-.studio-home .page-title{font-size:clamp(34px,6vw,58px);letter-spacing:-2px;margin:14px 0 8px}
-.studio-create{max-width:560px;margin-top:34px;padding:25px;border:1px solid #2a3036;border-radius:16px;background:#121518;display:grid;gap:10px}
-.studio-create label{font:600 11px 'DM Mono',monospace;letter-spacing:.8px;color:#a2abb3;margin-top:5px}
-.studio-create input,.studio-create select{width:100%;min-height:48px;border:1px solid #30373e;border-radius:9px;background:#0d1013;color:#e9ecef;padding:0 14px}
-.studio-create button{margin-top:10px;min-height:48px;justify-content:center}
-.studio-secondary{margin-top:17px;border:0;background:none;color:#aab2ba;padding:10px 0;font-size:12px;cursor:pointer}
-.studio-secondary:hover{color:#fff}
-#projects .page-title{margin-bottom:24px}
-#projects .proj-form{max-width:850px;display:grid;grid-template-columns:minmax(180px,1fr) 190px auto;gap:10px;padding:18px;border:1px solid #292f35;border-radius:14px;background:#121518}
-#projects .proj-form input,#projects .proj-form select{min-width:0;background:#0d1013;border:1px solid #30373e;color:#e7eaed;border-radius:8px;padding:0 12px;min-height:44px}
-#projects .proj-form button{white-space:nowrap}
-#projects .course-grid{margin-top:20px}
-#projects .empty-state{max-width:850px;border:1px dashed #30373e;background:#111417;padding:28px;text-align:center;border-radius:12px;color:#909aa3}
-#practice .editor-wrap{margin-top:20px}
-#practice #code{min-height:430px;background:#0c0f12;color:#e8ebee;font:13px/1.8 'DM Mono',monospace;resize:vertical}
-#practice .editor-panel{border:1px solid #2a3036;background:#111417;border-radius:13px;overflow:hidden}
-#practice .editor-head{background:#15191d;border-bottom:1px solid #282e34}
-@keyframes studioEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:760px){#projects .proj-form{grid-template-columns:1fr}#projects .proj-form button{width:100%}.studio-home{margin-top:42px}.studio-create{padding:18px}}
-@media(prefers-reduced-motion:reduce){.studio-home{animation:none}}
-</style>
-<style id="kodlab-source-links">
-.lesson-sources{margin-top:38px;padding-top:24px;border-top:1px solid #292f35}
-.lesson-sources>p{font-size:12px;line-height:1.7;color:#8f99a2;margin:-5px 0 14px}
-.source-links{display:flex;flex-wrap:wrap;gap:8px}
-.source-links a{font-size:11px;color:#c1c8ce;text-decoration:none;border:1px solid #30373e;border-radius:8px;padding:9px 11px;background:#121619;transition:border-color .18s ease,background .18s ease}
-.source-links a:hover{border-color:#77828c;background:#191e22}
-@media(prefers-reduced-motion:reduce){.source-links a{transition:none}}
-</style>
 </head>
 <body>
 <div class="app">
@@ -440,9 +409,11 @@ body.focus-mode .topbar{display:none}
   <div class="nav-label">ОБУЧЕНИЕ</div>
   <nav class="nav">
     <button class="active" data-page="home"><span class="nav-icon">⌂</span>Главная</button>
-    <button data-page="courses"><span class="nav-icon">▤</span>Обучение</button>
+    <button data-page="courses"><span class="nav-icon">▤</span>Каталог курсов</button>
+    <button data-page="lessons"><span class="nav-icon">▦</span>Уроки</button>
     <button data-page="practice"><span class="nav-icon">⌘</span>Практика кода</button>
     <button data-page="projects"><span class="nav-icon">▣</span>Мои проекты</button>
+    <button data-page="profile"><span class="nav-icon">◎</span>Профиль</button>
   </nav>
   
 </aside>
@@ -455,19 +426,26 @@ body.focus-mode .topbar{display:none}
 </header>
 
 <section class="page active" id="home">
-  <div class="studio-home">
-    <div class="eyebrow">CODE WORKSPACE</div><h1 class="page-title">Создай новый проект</h1>
-    <p class="page-sub">Выбери язык и начни писать код с чистого листа.</p>
-    <div class="studio-create">
-      <label for="homeProjectName">Название проекта</label><input type="text" id="homeProjectName" placeholder="Например, Мой первый проект" maxlength="60">
-      <label for="homeProjectLang">Язык программирования</label><select id="homeProjectLang"><option value="python">Python</option><option value="cpp">C++</option><option value="html">HTML / CSS</option></select>
-      <button class="primary" id="homeCreateProject">Создать проект <span>↗</span></button>
-    </div><button class="studio-secondary" data-page="projects">Открыть мои проекты</button>
+  <div class="hero">
+    <div class="hero-main"><div class="eyebrow hero-anim" style="animation-delay:.05s">ТВОЯ СРЕДА ДЛЯ РАЗВИТИЯ</div><h1 class="hero-anim" style="animation-delay:.15s">Создавай будущее<br>строка за строкой</h1><p class="hero-anim" style="animation-delay:.25s">Изучай программирование в своём темпе: понятные уроки, практика и инструменты для первых проектов.</p><button class="primary hero-anim" id="startBtn" style="animation-delay:.35s">Начать обучение <span>↗</span></button><div class="hero-code hero-anim" style="animation-delay:.45s"><span id="typeCode"></span><span class="caret"></span></div></div>
+    <div class="hero-stats"><div><div class="stats-heading">Твой прогресс</div><div class="stats-number"><span id="percent">0</span><span>% пройдено</span></div><div class="progress"><i id="mainProgress"></i></div></div><div class="stats-foot"><span>Продолжай учиться</span><b id="lessonCount">0 из 54 уроков</b></div></div>
   </div>
+  <div class="totals" id="totalsRow">
+    <div class="total"><b id="totalLangs">0</b><span>языков программирования</span></div>
+    <div class="total"><b id="totalLessons">0</b><span>уроков</span></div>
+    <div class="total"><b id="totalTasks">0</b><span>заданий с проверкой</span></div>
+  </div>
+  <div class="section-head"><h2>Продолжить обучение</h2></div>
+  <div class="continue-card"><div><div class="course-meta" id="continueMeta">PYTHON · УРОК 01</div><h3 id="continueTitle">Что такое код и программа</h3><p id="continueDesc">Первый шаг: узнай, что такое программа, и выведи свой первый текст на Python.</p></div><div class="continue-right"><div class="mini-progress"><span id="continueLessons">0 из 12 уроков</span><div class="progress"><i id="continueBar" style="width:0%"></i></div></div><button class="primary" id="continuePlay">Продолжить →</button></div></div>
+  <div class="section-head"><h2>Найти урок</h2></div>
+  <div class="search-row"><input type="text" id="lessonSearch" placeholder="Найти урок… например: циклы, списки, ввод" maxlength="80"></div>
+  <div class="search-res" id="searchResults"></div>
+  <div class="section-head"><h2>Все направления</h2></div>
+  <div class="course-grid" id="homeGrid"></div>
 </section>
 
 <section class="page" id="courses">
-  <div class="eyebrow">ПРОГРАММА ОБУЧЕНИЯ</div><h1 class="page-title">Выбери направление</h1><p class="page-sub">Три последовательных курса: Python, C++ и введение в HTML/CSS.</p>
+  <div class="eyebrow">БИБЛИОТЕКА ЗНАНИЙ</div><h1 class="page-title">Каталог курсов</h1><p class="page-sub">Выбирай направление и двигайся от основ к собственным проектам. Главный язык — Python, второй — C++, а ещё SQL, Lua, C и TypeScript.</p>
   <div class="filters"><button class="filter active" data-filter="all">Все направления</button><button class="filter" data-filter="web">Веб-разработка</button><button class="filter" data-filter="code">Языки программирования</button></div>
   <div class="course-grid" id="catalog"></div>
 </section>
@@ -482,32 +460,71 @@ body.focus-mode .topbar{display:none}
 </section>
 
 <section class="page" id="practice">
-  <div class="eyebrow">ПЕСОЧНИЦА</div><h1 class="page-title">Практика кода</h1><p class="page-sub">Пустой редактор. Выбери язык, напиши программу самостоятельно и запусти её.</p>
-  <div class="filters" id="practiceLangs"><button class="filter active" data-plang="python">Python</button><button class="filter" data-plang="cpp">C++</button><button class="filter" data-plang="html">HTML / CSS</button></div>
+  <div class="eyebrow">ПРОБУЙ САМ</div><h1 class="page-title">Практика кода</h1><p class="page-sub">Песочница: выбери язык, пиши любой код и запускай его. Для Python и C++ нужен интернет при первом запуске — языки подгружаются с CDN.</p>
+  <div class="filters" id="practiceLangs">
+    <button class="filter active" data-plang="js">JavaScript</button>
+    <button class="filter" data-plang="python">Python</button>
+    <button class="filter" data-plang="cpp">C++</button>
+    <button class="filter" data-plang="c">C</button>
+    <button class="filter" data-plang="sql">SQL</button>
+    <button class="filter" data-plang="lua">Lua</button>
+    <button class="filter" data-plang="ts">TypeScript</button>
+    <button class="filter" data-plang="html">HTML / CSS</button>
+  </div>
+  
   <div class="editor-wrap">
-    <div class="editor-panel"><div class="editor-head"><span><span style="color:var(--red)">●</span> <span id="practiceFileName">main.py</span></span><div class="dots"><i></i><i></i><i></i></div></div><textarea id="code" spellcheck="false" placeholder="Пиши код с нуля…"></textarea></div>
+    <div class="editor-panel"><div class="editor-head"><span><span style="color:var(--red)">●</span> <span id="practiceFileName">script.js</span></span><div class="dots"><i></i><i></i><i></i></div></div><textarea id="code" spellcheck="false">const name = "Мир";
+const message = "Привет, " + name + "!";
+
+console.log(message);
+
+for (let i = 1; i <= 3; i++) {
+  console.log("Шаг " + i);
+}</textarea></div>
     <div class="editor-panel"><div class="editor-head"><span>Результат выполнения</span><span style="color:var(--green)">● Готов</span></div><div class="output" id="output">Здесь появится результат запуска программы.</div><iframe id="practicePreview" class="html-preview" style="display:none" sandbox="allow-scripts"></iframe></div>
   </div>
   <div class="stdin-row" id="practiceStdinRow" style="display:none"><label>Ввод программы:</label><input id="practiceStdin" placeholder="каждая строка — отдельный ввод"></div>
-  <div class="run-row"><button class="secondary" id="resetCode">Очистить</button><button class="primary" id="runCode">▶ Запустить код</button></div><p class="notice" id="practiceNotice">Python загружается при первом запуске. Для загрузки нужен интернет.</p>
+  <div class="run-row"><button class="secondary" id="resetCode">Сбросить</button><button class="primary" id="runCode">▶ Запустить код</button></div>
+  <p class="notice" id="practiceNotice">Код выполняется прямо в браузере. Используй только собственные учебные примеры.</p>
 </section>
 
 <section class="page" id="projects">
-  <div class="eyebrow">WORKSPACE</div><h1 class="page-title">Мои проекты</h1>
+  <div class="eyebrow">ТВОИ РАБОТЫ</div><h1 class="page-title">Мои проекты</h1><p class="page-sub">Пиши свои программы, запускай их в той же среде, что и уроки, и забирай код себе файлом. Проекты хранятся в этом браузере.</p>
   <div id="projectsListView">
-    <div class="proj-form"><input type="text" id="newProjName" placeholder="Название проекта" maxlength="60">
-      <select id="newProjLang"><option value="python">Python</option><option value="cpp">C++</option><option value="html">HTML / CSS</option></select>
-      <button class="primary" id="createProj">+ Создать проект</button></div>
-    <div id="templatesGrid" hidden></div><div class="course-grid" id="projectsGrid"></div>
-    <div class="empty-state" id="projectsEmpty">Здесь пока нет проектов. Создай первый проект — редактор откроется с пустым файлом.</div>
+    <div class="section-head"><h2>Шаблоны для старта</h2></div>
+    <p class="page-sub" style="margin-top:-8px">Начни не с пустого листа: открой шаблон, запусти его и доработай под себя.</p>
+    <div class="course-grid" id="templatesGrid"></div>
+    <div class="proj-form">
+      <input type="text" id="newProjName" placeholder="Название проекта, например: Моя игра" maxlength="60">
+      <select id="newProjLang">
+        <option value="python">Python</option>
+        <option value="cpp">C++</option>
+        <option value="c">C</option>
+        <option value="sql">SQL</option>
+        <option value="lua">Lua</option>
+        <option value="ts">TypeScript</option>
+        <option value="js">JavaScript</option>
+        <option value="html">HTML / CSS</option>
+      </select>
+      <button class="primary" id="createProj">+ Создать проект</button>
+    </div>
+    <div class="course-grid" id="projectsGrid"></div>
+    <div class="empty-state" id="projectsEmpty">Пока нет проектов. Придумай название, выбери язык — и создай свой первый проект.</div>
   </div>
   <div id="projectEditorView" hidden>
-    <div class="run-row" style="justify-content:space-between;margin:0 0 14px"><button class="secondary" id="backToProjects">← Мои проекты</button><span class="saved-note" id="projSavedNote"></span></div>
-    <div class="lesson" style="margin-bottom:14px"><input type="text" class="proj-name-input" id="projNameInput" maxlength="60"><p style="margin:6px 0 0"><span class="badge" id="projLangBadge">Python</span></p></div>
-    <div class="code-editor"><pre id="projHl" aria-hidden="true"></pre><textarea id="projCode" spellcheck="false" placeholder="Начни писать код здесь…"></textarea></div>
+    <div class="run-row" style="justify-content:space-between;margin:0 0 14px">
+      <button class="secondary" id="backToProjects">← Все проекты</button>
+      <span class="saved-note" id="projSavedNote"></span>
+    </div>
+    <div class="lesson" style="margin-bottom:14px">
+      <input type="text" class="proj-name-input" id="projNameInput" maxlength="60">
+      <p style="margin:6px 0 0"><span class="badge" id="projLangBadge">Python</span></p>
+    </div>
+    <div class="code-editor"><pre id="projHl" aria-hidden="true"></pre><textarea id="projCode" spellcheck="false"></textarea></div>
     <div class="stdin-row" id="projStdinRow" style="display:none"><label>Ввод программы:</label><input id="projStdin" placeholder="каждая строка — отдельный ввод"></div>
     <div class="run-row"><button class="secondary" id="projRun">▶ Запустить</button><button class="secondary" id="projDownload">Скачать файл</button><button class="secondary" id="projDelete" style="color:#ffaaa5">Удалить</button></div>
-    <div class="term" id="projOutput"><span class="term-empty">Здесь появится вывод программы.</span></div><iframe id="projPreview" class="html-preview" style="display:none" sandbox="allow-scripts"></iframe>
+    <div class="term" id="projOutput"><span class="term-empty">Здесь появится вывод программы.</span></div>
+    <iframe id="projPreview" class="html-preview" style="display:none" sandbox="allow-scripts"></iframe>
   </div>
 </section>
 
@@ -1240,7 +1257,7 @@ console.log(dog.bark());`,out:`Рекс: гав!`}],tasks:[
 ]}
 ]};
 
-let TRACKS=[
+const TRACKS=[
 {id:'python',name:'Python',icon:'Py',tag:'Основной язык',category:'code',hours:'12 уроков · 6–8 часов',desc:'Главный язык платформы. От первой команды print до своей игры «Угадай число».',lessons:[
 {id:'py-1',n:1,title:'Что такое код и программа',use:'Программы работают везде: банкомат считает деньги, светофор переключается по программе, а будильник в телефоне срабатывает вовремя — всё это код, который кто-то написал.',mini:{t:'Визитка в консоли',d:'Выведи о себе три строки: имя, возраст и город. Это первая программа, которую ты написал сам.',code:`# Допиши свою визитку
 print("Меня зовут Миша")
@@ -2266,59 +2283,6 @@ SQL_TRACK,
 TS_TRACK,
 LUA_TRACK,
 ];
-TRACKS = TRACKS.filter(track=>['python','cpp','html'].includes(track.id));
-
-const CURRICULUM_DATA = {"python":[["Модули и пакеты","Большие программы нельзя удобно поддерживать в одном файле. Модули позволяют разделять обязанности и повторно использовать код.","Модуль — файл Python, пакет — организованная группа модулей. import подключает код, а блок __main__ отделяет запуск от импорта.","Разделяй проект на точку входа, бизнес-логику и работу с данными. Используй абсолютные импорты внутри проекта, понятные имена и небольшие модули. Функции в модуле должны быть доступны без запуска всего приложения.","Не называй свои файлы json.py, random.py или pathlib.py: они могут затенить стандартную библиотеку. Не запускай сетевые запросы и изменение файлов на уровне импорта. Избегай циклических импортов.","Начни с одного модуля на одну ответственность. В точке входа оставь чтение конфигурации, вызов main() и обработку верхнеуровневой ошибки. Так функции можно импортировать и тестировать отдельно.","def area(width, height):\n    return width * height\n\nfrom geometry import area\nprint(area(4, 6))","24",[["Функция модуля","Создай функцию double(n), возвращающую удвоенное число. Выведи double(9).","18","def double(n):\n    return n * 2\nprint(double(9))"],["Точка входа","Создай main(), выводящую READY, и вызови её из блока __main__.","READY","def main():\n    print(\"READY\")\nif __name__ == \"__main__\":\n    main()"],["Периметр","Создай функцию perimeter(a,b) и вычисли периметр прямоугольника 3 на 5.","16","def perimeter(a,b):\n    return 2*(a+b)\nprint(perimeter(3,5))"]]],["Файлы и pathlib","Файлы позволяют сохранять данные между запусками: заметки, отчёты, настройки и результаты обработки.","with открывает ресурс и гарантирует его закрытие. pathlib.Path даёт объектный интерфейс для путей, который работает на разных операционных системах.","Режим r читает, w перезаписывает, a добавляет в конец. Указывай encoding='utf-8'. Для больших файлов используй построчный обход, а не read() всего содержимого. Path.read_text и write_text удобны для небольших файлов.","Режим w стирает прежнее содержимое. Относительный путь зависит от текущей рабочей папки. Обрабатывай FileNotFoundError и ошибки доступа, а не предполагай, что файл всегда существует.","Проверяй наличие каталога, не записывай секреты в открытые файлы и отделяй путь от содержимого. При обновлении важных данных подумай о временном файле и атомарной замене.","from pathlib import Path\np = Path('note.txt')\np.write_text('KodLab', encoding='utf-8')\nprint(p.read_text(encoding='utf-8'))","KodLab",[["Запись и чтение","Запиши hello в файл и выведи число символов после чтения.","5","from pathlib import Path\np=Path('a.txt')\np.write_text('hello',encoding='utf-8')\nprint(len(p.read_text(encoding='utf-8')))"],["Подсчёт строк","Запиши две строки и выведи количество строк.","2","from pathlib import Path\np=Path('a.txt')\np.write_text('one\\ntwo',encoding='utf-8')\nprint(len(p.read_text(encoding='utf-8').splitlines()))"],["Добавление","Запиши A, добавь B в конец файла и выведи результат.","AB","from pathlib import Path\np=Path('a.txt')\np.write_text('A',encoding='utf-8')\nwith p.open('a',encoding='utf-8') as f: f.write('B')\nprint(p.read_text(encoding='utf-8'))"]]],["JSON и обмен данными","JSON — распространённый формат обмена между браузером, сервером и внешними сервисами.","json.dumps превращает Python-объект в строку JSON, json.loads выполняет обратное преобразование. dump и load работают с файлами.","JSON поддерживает объекты, массивы, строки, числа, логические значения и null. В Python им соответствуют dict, list, str, int/float, bool и None. Используй ensure_ascii=False для читаемого русского текста и indent для форматирования.","JSON не хранит произвольные Python-объекты, даты и множества без преобразования. Успешный разбор не означает, что нужные поля присутствуют и имеют правильные типы.","Проверяй обязательные поля после разбора данных. Внешний ответ API считай недоверенным вводом: проверяй типы, длины строк и допустимые значения.","import json\nuser = {'name': 'Mira', 'level': 3}\ntext = json.dumps(user)\nrestored = json.loads(text)\nprint(restored['level'])","3",[["Сериализация","Преобразуй словарь score=42 в JSON, прочитай его обратно и выведи score.","42","import json\ndata={'score':42}\nrestored=json.loads(json.dumps(data))\nprint(restored['score'])"],["Русский текст","Выведи JSON словаря city=Кемерово с ensure_ascii=False.","{\"city\": \"Кемерово\"}","import json\nprint(json.dumps({'city':'Кемерово'},ensure_ascii=False))"],["Список","Преобразуй список из трёх чисел в JSON и обратно, выведи длину.","3","import json\nvalues=json.loads(json.dumps([1,2,3]))\nprint(len(values))"]]],["Исключения и обработка ошибок","Надёжная программа должна корректно реагировать на неправильный ввод, отсутствие файлов и сбои внешних сервисов.","try/except обрабатывает исключения. else выполняется при успехе, finally — всегда. Исключение должно описывать необычную ситуацию, а не заменять обычное условие.","Лови конкретные типы: ValueError, FileNotFoundError, ZeroDivisionError. Создавай собственные исключения для ошибок предметной области. Не путай сообщение пользователю и техническую диагностику для журнала.","Широкий except Exception без повторной диагностики маскирует дефекты. Пустой except опасен. Не используй исключения для простого ветвления, если условие можно проверить заранее.","Обрабатывай ошибку там, где можешь принять осмысленное решение. На границе приложения показывай короткое понятное сообщение, а в журнал записывай контекст без паролей и секретов.","try:\n    number = int('42')\nexcept ValueError:\n    print('BAD')\nelse:\n    print(number * 2)\nfinally:\n    print('DONE')","84\nDONE",[["ValueError","Преобразуй abc в число и при ValueError выведи INVALID.","INVALID","try:\n    int('abc')\nexcept ValueError:\n    print('INVALID')"],["finally","При успешном преобразовании 5 выведи OK, затем DONE в finally.","OK\nDONE","try:\n    int('5')\nexcept ValueError:\n    print('BAD')\nelse:\n    print('OK')\nfinally:\n    print('DONE')"],["Деление","Обработай деление на ноль и выведи SAFE.","SAFE","try:\n    print(10/0)\nexcept ZeroDivisionError:\n    print('SAFE')"]]],["ООП: классы и объекты","Классы помогают моделировать пользователей, заказы, игровые объекты и другие сущности приложения.","Класс описывает состояние и поведение объектов. __init__ инициализирует экземпляр, self обозначает конкретный объект, методы работают с его данными.","Разбери атрибуты экземпляра и класса, методы, композицию и наследование. Сначала предпочитай композицию: один объект хранит другие объекты и делегирует им работу. Наследование подходит для настоящего отношения «является разновидностью».","Не превращай класс в контейнер случайных функций. Не делай длинные цепочки наследования без необходимости. Подчёркивание в имени — соглашение об ограниченном доступе, а не абсолютная защита.","У класса должна быть одна ясная ответственность и небольшой публичный интерфейс. Проверяй допустимые состояния при создании и не позволяй методам оставлять объект в противоречивом состоянии.","class Counter:\n    def __init__(self):\n        self.value = 0\n    def add(self, n):\n        self.value += n\nc = Counter()\nc.add(5)\nprint(c.value)","5",[["Счётчик","Создай Counter с value=0 и методом add(n). Добавь 7 и выведи значение.","7","class Counter:\n    def __init__(self): self.value=0\n    def add(self,n): self.value+=n\nc=Counter(); c.add(7); print(c.value)"],["Площадь","Создай Rectangle с методом area для размеров 4 на 6.","24","class Rectangle:\n    def __init__(self,w,h): self.w=w; self.h=h\n    def area(self): return self.w*self.h\nprint(Rectangle(4,6).area())"],["Приветствие","Создай Greeter с именем Alex и методом greet.","Hello, Alex","class Greeter:\n    def __init__(self,name): self.name=name\n    def greet(self): return 'Hello, '+self.name\nprint(Greeter('Alex').greet())"]]],["Генераторы и итераторы","Итераторы обрабатывают последовательности по одному элементу и помогают работать с большими объёмами данных.","Генераторная функция использует yield и приостанавливается между значениями, сохраняя локальное состояние. for автоматически получает следующий элемент, пока не встретит StopIteration.","Генераторное выражение похоже на list comprehension, но выдаёт элементы лениво. Это полезно для файлов, потоков и больших последовательностей. list(generator) материализует все значения в память.","Итератор обычно исчерпывается: второй проход не начнёт чтение заново. Не сохраняй один генератор, если его нужно обходить несколько раз. Ошибки ленивого вычисления могут возникнуть только при запросе очередного элемента.","Выбирай генератор, когда данные можно получать по требованию. Для маленького набора и повторного доступа список проще. Измеряй потребление памяти на реальных данных.","def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\nprint(list(countdown(3)))","[3, 2, 1]",[["Генератор","Создай генератор чисел от 1 до 4 и выведи список.","[1, 2, 3, 4]","def numbers():\n    for n in range(1,5): yield n\nprint(list(numbers()))"],["Чётные","Получить чётные числа от 0 до 6 генераторным выражением.","[0, 2, 4, 6]","values=(n for n in range(7) if n%2==0)\nprint(list(values))"],["Сумма квадратов","Просуммируй квадраты чисел от 1 до 3 генераторным выражением.","14","print(sum(n*n for n in range(1,4)))"]]],["Тестирование unittest","Тесты позволяют менять код и не ломать незаметно уже работающие части программы.","Тест проверяет наблюдаемое поведение: вход, ожидаемый результат и важные граничные случаи. unittest входит в стандартную библиотеку Python.","Отделяй вычисления от ввода и печати, чтобы функции можно было вызывать из тестов. Проверяй обычные, пустые, минимальные, максимальные и ошибочные значения. Тесты должны быть независимыми и повторяемыми.","Один успешный пример не доказывает надёжность. Не связывай тесты с порядком запуска и не делай их зависимыми от сети или случайных значений без фиксированного seed.","Пиши тест рядом с новой функцией и запускай весь набор после изменения. Для каждой исправленной ошибки добавляй сценарий, который раньше её воспроизводил.","def square(n):\n    return n*n\nprint(square(6))","36",[["Функция","Создай square(n) и выведи square(6).","36","def square(n): return n*n\nprint(square(6))"],["Пустой список","Создай safe_first, возвращающую EMPTY для пустого списка.","EMPTY","def safe_first(items): return items[0] if items else 'EMPTY'\nprint(safe_first([]))"],["Два сценария","Создай is_positive и выведи результаты для -1 и 2.","False\nTrue","def is_positive(n): return n>0\nprint(is_positive(-1))\nprint(is_positive(2))"]]],["SQLite и хранение данных","База данных нужна, когда данные должны переживать закрытие приложения и поддерживать поиск и обновление.","SQLite — встроенная реляционная база, доступная через модуль sqlite3. SQL-запросы позволяют создавать таблицы, добавлять, читать и менять записи.","Разбери CREATE TABLE, INSERT, SELECT, WHERE, UPDATE, DELETE и параметризованные запросы. Используй placeholders ?, передавая значения отдельным кортежем. Транзакции позволяют подтвердить или отменить группу изменений.","Не вставляй пользовательский текст прямо в SQL-строку: это создаёт риск SQL-инъекции. Не забывай commit для сохранения изменений. Проверяй схему и ограничения таблиц.","Отделяй SQL-доступ от бизнес-логики. Закрывай соединения, используй контекстный менеджер и создавай индексы только после понимания реальных запросов.","import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute('CREATE TABLE tasks (name TEXT)')\ncon.execute('INSERT INTO tasks VALUES (?)', ('Learn',))\nprint(con.execute('SELECT name FROM tasks').fetchone()[0])\ncon.close()","Learn",[["Создание таблицы","Создай таблицу notes и выведи число строк сразу после создания.","0","import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('CREATE TABLE notes (text TEXT)')\nprint(c.execute('SELECT COUNT(*) FROM notes').fetchone()[0])"],["Параметр запроса","Добавь через placeholder имя Ada и выведи его из таблицы.","Ada","import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('CREATE TABLE users (name TEXT)')\nc.execute('INSERT INTO users VALUES (?)',('Ada',))\nprint(c.execute('SELECT name FROM users').fetchone()[0])"],["Фильтрация","Добавь два числа в таблицу и выведи только значение больше 5.","8","import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('CREATE TABLE scores (value INTEGER)')\nc.executemany('INSERT INTO scores VALUES (?)',[(3,),(8,)])\nprint(c.execute('SELECT value FROM scores WHERE value>5').fetchone()[0])"]]],["HTTP и работа с API","API позволяют приложению получать данные из внешних сервисов: погоду, курсы валют, каталоги и сведения о пользователях.","HTTP-клиент отправляет запрос и получает ответ. Важны метод, URL, заголовки, статус, тело и тайм-аут. JSON часто используется как формат ответа.","Различай GET для чтения и POST для отправки данных. Проверяй статус ответа, тайм-аут и схему JSON. В реальном проекте используй requests или httpx, но сначала научись разбирать сам протокол и его ошибки.","Успешное соединение не гарантирует статус 200. Сервис может быть недоступен, ограничивать частоту запросов или вернуть некорректный JSON. Не отправляй секретные токены в публичный код.","Ограничивай время ожидания, повторяй только безопасные запросы с разумной задержкой и храни ключи доступа в переменных окружения, а не в исходниках.","from urllib.parse import urlparse\nurl = 'https://example.com/api/items'\nparsed = urlparse(url)\nprint(parsed.scheme)\nprint(parsed.netloc)","https\nexample.com",[["Разбор URL","Разбери URL https://example.com/path и выведи hostname.","example.com","from urllib.parse import urlparse\nprint(urlparse('https://example.com/path').hostname)"],["Путь API","Разбери https://api.test/v1/users и выведи path.","/v1/users","from urllib.parse import urlparse\nprint(urlparse('https://api.test/v1/users').path)"],["Проверка схемы","Проверь, что схема URL начинается с https, и выведи SECURE.","SECURE","from urllib.parse import urlparse\nu=urlparse('https://example.com')\nprint('SECURE' if u.scheme=='https' else 'NOT SECURE')"]]]],"cpp":[["Ссылки и передача аргументов","Ссылки позволяют функции работать с исходным объектом без создания копии.","T& — ссылка для изменения объекта, const T& — для чтения без копирования. Передача по значению создаёт отдельное значение.","Выбирай способ передачи осознанно. Маленькие числа обычно удобно передавать по значению. Большие контейнеры — по const reference, если функция их только читает. Ссылка должна быть привязана к существующему объекту.","Не возвращай ссылку на локальную переменную: её время жизни закончится при выходе из функции. Не снимай const без причины. Указатель и ссылка имеют разные правила.","Сигнатура функции должна показывать намерение: копия, чтение или изменение. Это часть контракта API и помогает избегать лишних копирований.","#include <iostream>\nusing namespace std;\nvoid addOne(int& x) { x += 1; }\nint main() { int score=4; addOne(score); cout<<score<<endl; }","5",[["Изменение","Напиши addOne через ссылку и измени 8 на 9.","9","void addOne(int& x){x++;}\nint main(){int x=8;addOne(x);cout<<x<<endl;}"],["Обмен","Напиши swapValues через ссылки и выведи 2 1.","2 1","void swapValues(int& a,int& b){int t=a;a=b;b=t;}\nint main(){int a=1,b=2;swapValues(a,b);cout<<a<<' '<<b<<endl;}"],["Чтение","Передай число по const reference и выведи его квадрат.","49","void show(const int& x){cout<<x*x<<endl;}\nint main(){int n=7;show(n);}"]]],["Указатели и адреса","Указатели нужны для необязательных ссылок, динамических структур и взаимодействия с низкоуровневыми API.","Указатель хранит адрес. & получает адрес, * разыменовывает его, nullptr означает отсутствие объекта. Перед разыменованием указатель нужно проверить.","Различай сам указатель и объект. Изменение *ptr меняет объект, присваивание ptr меняет адрес. Для обычной передачи аргументов ссылка часто проще и безопаснее.","Разыменование nullptr и использование указателя после уничтожения объекта приводят к неопределённому поведению. Не считай сырой указатель автоматически владельцем ресурса.","Предпочитай значения, ссылки и контейнеры стандартной библиотеки. Сырой указатель применяй, когда действительно нужен необязательный доступ или API требует адрес.","#include <iostream>\nusing namespace std;\nint main(){int value=12; int* ptr=&value; cout<<*ptr<<endl;}","12",[["Чтение через указатель","Создай указатель на int со значением 9 и выведи значение.","9","int main(){int v=9;int* p=&v;cout<<*p<<endl;}"],["Изменение","Измени 5 на 11 через указатель и выведи исходную переменную.","11","int main(){int v=5;int* p=&v;*p=11;cout<<v<<endl;}"],["nullptr","Проверь nullptr и выведи SAFE, если указатель пуст.","SAFE","int main(){int* p=nullptr;if(p==nullptr)cout<<\"SAFE\"<<endl;}"]]],["std::vector и динамические последовательности","vector — стандартный контейнер для последовательностей, размер которых меняется во время работы.","vector<T> управляет динамическим массивом. size — число элементов, capacity — выделенная вместимость. push_back добавляет элемент, at проверяет границы, [] не проверяет.","Изучи создание, push_back, emplace_back, erase, clear, range-based for и индексацию. Добавление может перевыделить память, поэтому ссылки и указатели на элементы иногда становятся недействительными.","Не путай size и capacity. Не обращайся по индексу вне диапазона. Не храни ссылку на элемент, если затем добавляешь новые элементы и возможна реаллокация.","В большинстве прикладных задач используй vector вместо ручных массивов. reserve может уменьшить число перевыделений, если заранее известно примерное число элементов.","#include <iostream>\n#include <vector>\nusing namespace std;\nint main(){vector<int> v{2,4,6};v.push_back(8);cout<<v.size()<<endl;}","4",[["Добавить","Создай vector {1,2,3}, добавь 4 и выведи размер.","4","#include <vector>\nint main(){vector<int> v{1,2,3};v.push_back(4);cout<<v.size()<<endl;}"],["Сумма","Найди сумму {4,5,6} циклом range-based for.","15","#include <vector>\nint main(){vector<int> v{4,5,6};int s=0;for(int x:v)s+=x;cout<<s<<endl;}"],["Последний","Выведи последний элемент {3,7,9}.","9","#include <vector>\nint main(){vector<int> v{3,7,9};cout<<v.back()<<endl;}"]]],["Алгоритмы стандартной библиотеки","Стандартные алгоритмы избавляют от повторного написания сортировки, поиска и подсчёта.","Алгоритмы работают с диапазонами итераторов. sort сортирует, find ищет, count считает, min_element и max_element находят крайние значения.","Изучи begin/end и диапазон [first,last). end указывает за последним элементом и не разыменовывается. Для собственного порядка sort принимает компаратор. Алгоритмы часто работают с разными контейнерами благодаря итераторам.","Неправильный компаратор может нарушить требования алгоритма. После изменения контейнера некоторые итераторы становятся недействительными. Не сортируй данные, если достаточно найти минимум.","Перед тем как писать цикл вручную, проверь, есть ли готовый алгоритм в <algorithm> или <numeric>. Это делает намерение очевиднее и уменьшает число ошибок.","#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main(){vector<int> v{7,2,5};sort(v.begin(),v.end());cout<<v.front()<<' '<<v.back()<<endl;}","2 7",[["Сортировка","Отсортируй {9,2,5} и выведи первый и последний элементы.","2 9","#include <vector>\n#include <algorithm>\nint main(){vector<int> v{9,2,5};sort(v.begin(),v.end());cout<<v.front()<<' '<<v.back()<<endl;}"],["Поиск","Найди 4 в {1,4,7}; выведи 1, если найдено.","1","#include <vector>\n#include <algorithm>\nint main(){vector<int> v{1,4,7};auto it=find(v.begin(),v.end(),4);cout<<(it!=v.end())<<endl;}"],["Минимум","Найди минимум в {8,3,6}.","3","#include <vector>\n#include <algorithm>\nint main(){vector<int> v{8,3,6};cout<<*min_element(v.begin(),v.end())<<endl;}"]]],["Классы и инкапсуляция","Класс помогает объекту защищать собственное состояние и предоставлять небольшой понятный интерфейс.","private скрывает внутренние поля, public задаёт контракт. Конструктор создаёт объект в корректном состоянии, const-метод обещает не менять его наблюдаемое состояние.","Разбери поля, методы, список инициализации, const-методы и инварианты. Не делай поля public автоматически. Объект должен отвечать за корректность своих данных.","Если все поля открыты, любой участок программы может нарушить инвариант. Не добавляй getter и setter для каждого поля без причины; проектируй операции по смыслу.","Публичный интерфейс класса должен быть маленьким. Проверяй аргументы конструктора и не допускай некорректных состояний.","#include <iostream>\nusing namespace std;\nclass Counter{int value;public:Counter():value(0){} void add(int n){value+=n;} int get()const{return value;}};\nint main(){Counter c;c.add(5);cout<<c.get()<<endl;}","5",[["Счёт","Создай класс с закрытым balance, пополни на 6 и выведи 16.","16","class Account{int balance;public:Account(int n):balance(n){}void add(int n){balance+=n;}int get()const{return balance;}};\nint main(){Account a(10);a.add(6);cout<<a.get()<<endl;}"],["Конструктор","Создай Box с конструктором и методом get, выведи 9.","9","class Box{int v;public:Box(int n):v(n){}int get()const{return v;}};\nint main(){Box b(9);cout<<b.get()<<endl;}"],["Проверка","Не принимай отрицательное пополнение: баланс 5, добавь -3.","5","class Account{int b;public:Account(int n):b(n){}void add(int n){if(n>0)b+=n;}int get()const{return b;}};\nint main(){Account a(5);a.add(-3);cout<<a.get()<<endl;}"]]],["RAII и умные указатели","Ресурсы — память, файлы и блокировки — должны освобождаться даже при раннем выходе и ошибках.","RAII связывает ресурс со временем жизни объекта. Конструктор получает ресурс, деструктор освобождает. unique_ptr выражает единоличное владение, shared_ptr — совместное.","Изучи std::unique_ptr, std::make_unique, std::shared_ptr и std::weak_ptr. Для файлов используй fstream, для динамических массивов vector. Чем меньше ручного new/delete, тем проще контролировать время жизни.","Утечка возникает, когда ресурс не освобождается; висячий указатель — когда объект уже уничтожен; двойное освобождение — когда ресурс освобождают дважды. shared_ptr не нужен просто «на всякий случай».","Сначала используй стандартные RAII-типы. Если пишешь собственный владеющий класс, изучи правило нуля, правило пяти и перемещение ресурсов.","#include <iostream>\n#include <memory>\nusing namespace std;\nint main(){auto value=make_unique<int>(42);cout<<*value<<endl;}","42",[["Unique pointer","Создай unique_ptr<int> со значением 25 и выведи его.","25","#include <memory>\nint main(){auto p=make_unique<int>(25);cout<<*p<<endl;}"],["Вектор","Создай vector из двух чисел и выведи сумму.","9","#include <vector>\nint main(){vector<int> v{4,5};cout<<v[0]+v[1]<<endl;}"],["Объект","Создай локальную переменную 6 и выведи квадрат.","36","int main(){int x=6;cout<<x*x<<endl;}"]]],["Исключения в C++","Ошибки ввода, файлов и вычислений нужно превращать в контролируемые ситуации.","try/catch перехватывает исключения, throw передаёт ошибку. RAII гарантирует освобождение ресурсов при раскрутке стека.","Используй стандартные типы исключений, например std::runtime_error и std::invalid_argument. Перехватывай по const reference. На границе приложения преобразуй техническую ошибку в понятное сообщение.","Не игнорируй исключения и не перехватывай всё подряд. Не бросай исключения из деструктора. Для обычного выбора ветки используй условие, а не throw.","Разделяй проверку входа, вычисление и отображение ошибки. Сохраняй технический контекст для отладки, но не раскрывай его пользователю без необходимости.","#include <iostream>\n#include <stdexcept>\nusing namespace std;\nint main(){try{throw runtime_error(\"problem\");}catch(const exception& e){cout<<\"Handled\"<<endl;}}","Handled",[["Перехват","Брось runtime_error и поймай через const exception&, выведи CAUGHT.","CAUGHT","#include <stdexcept>\nint main(){try{throw runtime_error(\"x\");}catch(const exception& e){cout<<\"CAUGHT\"<<endl;}}"],["Деление","Перед делением проверь, что делитель не равен нулю; 12 / 3.","4","int main(){int a=12,b=3;if(b!=0)cout<<a/b<<endl;}"],["Восстановление","Поймай runtime_error и выведи RECOVERED.","RECOVERED","#include <stdexcept>\nint main(){try{throw runtime_error(\"x\");}catch(const runtime_error& e){cout<<\"RECOVERED\"<<endl;}}"]]]],"html":[["Семантический HTML","Страница должна иметь понятную структуру для человека, браузера, поисковика и вспомогательных технологий.","HTML описывает смысл контента. header, nav, main, section, article, aside и footer обозначают разные области документа.","Начинай с doctype, указывай lang у html, charset и title в head. Заголовки создают иерархию. Кнопка выполняет действие, ссылка ведёт на ресурс, списки и таблицы должны отражать соответствующие данные.","Не выбирай элемент только по внешнему виду. Не используй таблицы для раскладки и не делай кликабельный div вместо кнопки. Семантика помогает клавиатурной навигации и скринридерам.","Проверь страницу без CSS: её структура всё ещё должна быть понятной. Для содержательных изображений нужен осмысленный alt, для ссылок — ясный текст назначения.","<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Статья</title></head>\n<body><header><h1>Заметки</h1></header><main><article><h2>Первый шаг</h2><p>Учимся строить страницы.</p></article></main><footer>КодЛаб</footer></body></html>","Предпросмотр: семантическая HTML-страница",[["Структура","Создай документ с doctype, html lang='ru', head, title и body.",["<!doctype html>","lang=\"ru\"","<title>","<body>"]],["Семантика","Добавь header, main, footer и article внутри main.",["<header>","<main>","<footer>","<article>"]],["Ссылка","Добавь ссылку с href='/about' и текстом О проекте.",["href=\"/about\"","О проекте"]]]],["Формы и пользовательский ввод","Формы используются для поиска, регистрации, обратной связи и настроек.","form объединяет элементы ввода. label связывается с input через for и id. name задаёт имя поля при отправке, type определяет вид значения.","Изучи text, email, number, checkbox, radio, select, textarea, required, min, max и minlength. submit отправляет форму; type=button выполняет действие без отправки. Клиентская проверка улучшает удобство, но сервер проверяет данные повторно.","Placeholder не заменяет label. Не доверяй данным пользователя. У радиокнопок одной группы должно быть одинаковое name. Не считай браузерную валидацию защитой сервера.","Делай форму доступной с клавиатуры, показывай ошибку рядом с полем и объясняй, как её исправить. Сохраняй введённые значения при ошибке проверки.","<form>\n<label for=\"email\">Почта</label>\n<input id=\"email\" name=\"email\" type=\"email\" required>\n<button type=\"submit\">Отправить</button>\n</form>","Предпросмотр: форма с email",[["Связь label","Создай label for='name' и input id='name'.",["for=\"name\"","id=\"name\""]],["Проверка","Добавь required и type='email' к полю.",["required","type=\"email\""]],["Отправка","Создай form и кнопку type='submit'.",["<form","type=\"submit\""]]]],["Каскад, специфичность и box model","Понимание каскада помогает менять дизайн предсказуемо, не добавляя бесконечные переопределения.","Браузер выбирает стиль по происхождению правила, важности, специфичности и порядку. Box model описывает content, padding, border и margin.","Изучи селекторы тегов, классов, id, атрибутов и псевдоклассов. box-sizing:border-box включает padding и border в заданную ширину. Наследуемые свойства вроде color и font-family переходят к потомкам.","Не лечи каждый конфликт через !important. Не делай селекторы чрезмерно длинными. Без border-box итоговая ширина может оказаться больше width.","Начни с простых правил, используй классы и CSS-переменные для повторяющихся значений. Проверяй computed styles в инструментах разработчика.","* { box-sizing: border-box; }\n.card { width: 320px; padding: 20px; border: 1px solid #444; }\n.card h2 { color: #eee; }","Предпросмотр: карточка с предсказуемой шириной",[["Класс","Создай .card с padding:20px.",[".card","padding: 20px"]],["Box sizing","Добавь box-sizing:border-box для всех элементов.",["box-sizing","border-box"]],["Наследование","Задай body свойство font-family.",["body","font-family"]]]],["Типографика и визуальная иерархия","Читаемость зависит от размеров, длины строки, межстрочного интервала и понятной иерархии.","Заголовки, основной текст, подписи и элементы управления должны иметь различимую роль. rem масштабируется относительно корневого размера шрифта, ch помогает ограничить длину строки.","Используй line-height, font-weight, letter-spacing и max-width. Для адаптивного заголовка подходит clamp(). Учитывай контраст текста и не фиксируй высоту блоков, содержащих текст.","Слишком много гарнитур и размеров создают визуальный шум. Маленький контрастный текст всё равно неудобен. Длинные строки утомляют при чтении.","Создай небольшую шкалу размеров и несколько текстовых ролей. Проверь страницу на узком экране и при увеличении масштаба браузера.","body { font-family: system-ui, sans-serif; line-height: 1.6; }\nh1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; }\n.article { max-width: 65ch; }","Предпросмотр: адаптивная типографика",[["Интервал","Для body задай line-height:1.6.",["body","line-height: 1.6"]],["Длина строки","Для .article задай max-width:65ch.",[".article","max-width: 65ch"]],["Адаптивный заголовок","Используй clamp() для font-size h1.",["h1","clamp("]]]],["Flexbox: одномерная компоновка","Flexbox подходит для навигации, панелей инструментов, карточек и выравнивания элементов в строку или колонку.","Flex-контейнер управляет главной и поперечной осями. justify-content распределяет элементы по главной оси, align-items выравнивает по поперечной.","Изучи flex-direction, gap, flex-wrap, flex-grow, flex-shrink и flex-basis. Направление меняет смысл главной оси. Для переноса элементов включай wrap.","Не путай justify-content и align-items. Не пытайся строить сложную двумерную сетку вложенными flex-контейнерами, если Grid проще.","Сначала определи ось и поведение на узком экране. Используй gap вместо случайных margin между соседями.",".toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }\n.actions { display: flex; flex-wrap: wrap; gap: 8px; }","Предпросмотр: гибкая панель",[["Контейнер","Для .row задай display:flex.",[".row","display: flex"]],["Распределение","Добавь justify-content:space-between.",["justify-content: space-between"]],["Перенос","Добавь flex-wrap:wrap и gap:12px.",["flex-wrap: wrap","gap: 12px"]]]],["Grid: двумерные макеты","Grid строит сетки из строк и колонок без ручной подгонки размеров.","grid-template-columns задаёт колонки, gap — промежутки, repeat и minmax помогают создавать адаптивные шаблоны.","Изучи fr, repeat(), minmax(), auto-fit и auto-fill. fr распределяет свободное пространство. Для карточек часто подходит repeat(auto-fit,minmax(220px,1fr)).","Фиксированное число колонок может ломаться на телефонах. Минимальная ширина должна учитывать реальное содержимое. Не используй Grid для простой линейной навигации, если Flexbox проще.","Начни с областей страницы: шапка, боковая панель, контент и подвал. Затем определи, как они перестраиваются на узком экране.",".cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }","Предпросмотр: адаптивная сетка",[["Grid","Для .cards задай display:grid.",[".cards","display: grid"]],["Две колонки","Создай grid-template-columns:repeat(2,1fr).",["grid-template-columns","repeat(2, 1fr)"]],["Промежуток","Добавь gap:16px.",["gap: 16px"]]]],["Адаптивная вёрстка и mobile-first","Сайт должен оставаться удобным на маленьких экранах, планшетах и широких мониторах.","Адаптивность строится на гибких размерах, переносе, Grid/Flex и media queries. Mobile-first означает базовые стили для узкого экрана и расширения через min-width.","Используй %, minmax(), max-width, clamp() и относительные единицы. Добавляй точки перелома там, где контенту становится тесно, а не под конкретную модель телефона.","Не задавай ширину всего макета в фиксированных пикселях. Не прячь важные функции на мобильном экране. Проверяй горизонтальную прокрутку и длинные слова.","Проверяй реальные размеры окна, увеличенный текст и клавиатурную навигацию. У интерактивных элементов должны быть удобные области нажатия.",".layout { display: grid; grid-template-columns: 1fr; gap: 20px; }\n@media (min-width: 800px) { .layout { grid-template-columns: 260px 1fr; } }","Предпросмотр: перестраиваемый макет",[["Базовый макет","Создай .layout с одной колонкой.",[".layout","grid-template-columns: 1fr"]],["Media query","Добавь @media с min-width:800px.",["@media","min-width: 800px"]],["Гибкая ширина","Используй max-width и width:100%.",["max-width","width: 100%"]]]],["Доступность интерфейса","Доступность позволяет пользоваться сайтом людям с разными устройствами, возможностями и способами навигации.","Семантические элементы, подписи форм, альтернативный текст, контраст и видимый фокус помогают большему числу людей. Клавиатура — обязательный способ взаимодействия, а не дополнительная опция.","Используй правильный элемент для действия, связывай label и input, задавай alt изображениям, сохраняй логичный порядок фокуса. Не удаляй outline без замены заметным состоянием :focus-visible.","Не обозначай ошибку только цветом. Не делай интерактивные div без клавиатурной поддержки. Не добавляй aria-атрибуты, если нативный HTML уже выражает нужную семантику.","Проверяй сайт клавишей Tab, увеличением масштаба и контрастом. Текст ссылки должен объяснять назначение, а сообщение об ошибке — способ исправления.","button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }\nimg { max-width: 100%; height: auto; }\n<label for=\"name\">Имя</label><input id=\"name\">","Предпросмотр: доступные элементы интерфейса",[["Фокус","Добавь :focus-visible и outline для кнопки.",[":focus-visible","outline:"]],["Alt","Добавь осмысленный alt изображению.",["<img","alt="]],["Label","Свяжи label и input через for/id.",["for=","id="]]]]]};
-function addCurriculum(trackId, items) {
-  const track = TRACKS.find(t => t.id === trackId);
-  if (!track) return;
-  items.forEach((item) => {
-    const n = track.lessons.length + 1;
-    const id = (trackId === 'python' ? 'py' : trackId) + '-' + n;
-    const safe = (v) => String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    const theory = '<p>' + safe(item[1]) + '</p>'
-      + '<h4>Ключевая идея</h4><p>' + safe(item[2]) + '</p>'
-      + '<h4>Как это работает</h4><p>' + safe(item[3]) + '</p>'
-      + '<h4>Ошибки и границы применения</h4><p>' + safe(item[4]) + '</p>'
-      + '<h4>Инженерная практика</h4><p>' + safe(item[5]) + '</p>'
-      + '<h4>Самопроверка</h4><p>Объясни концепцию своими словами, измени пример под новую задачу и напиши решение самостоятельно. Проверь обычный сценарий, пустые или граничные данные и ошибочный ввод. Если решение не работает, прочитай сообщение об ошибке и найди строку, где нарушено ожидание.</p>';
-    const tasks = item[8].map((t,i) => trackId === 'html'
-      ? {id:id+'-'+(i+1),n:i+1,title:t[0],desc:t[1],starter:'',hint:'Напиши код с нуля. Проверь, что в нём есть: '+t[2].join(', ')+'.',checks:t[2].map(need=>({need,label:need})),expected:''}
-      : {id:id+'-'+(i+1),n:i+1,title:t[0],desc:t[1],starter:'',expected:t[2],hint:t[3]});
-    if (trackId === 'cpp') {
-      const topic = item[0].toLowerCase();
-      tasks.forEach((task,i) => {
-        if (topic.includes('ссылк')) task.must = ['&'];
-        else if (topic.includes('указател')) task.must = ['*'];
-        else if (topic.includes('vector')) task.must = ['vector'];
-        else if (topic.includes('алгоритм')) task.must = [i===0?'sort':i===1?'find':'min_element'];
-        else if (topic.includes('класс')) task.must = ['class'];
-        else if (topic.includes('raii')) task.must = [i===0?'unique_ptr':i===1?'vector':'int'];
-        else if (topic.includes('исключен')) task.must = ['try','catch'];
-        else if (topic.includes('итоговый')) task.must = [i===0?'vector':i===1?'find':'empty'];
-        task.structuralOnly = true;
-      });
-    }
-    track.lessons.push({id,n,title:item[0],use:item[1],theory,examples:[{code:item[6],out:item[7]}],tasks,duration:'20–30 минут'});
-  });
-}
-addCurriculum('python', CURRICULUM_DATA.python);
-addCurriculum('cpp', CURRICULUM_DATA.cpp);
-addCurriculum('html', CURRICULUM_DATA.html);
-
-const CAPSTONE_DATA={"python":[["Итоговый проект: приложение для управления задачами","Финальная работа курса объединяет функции, коллекции, JSON, файлы, исключения, тесты и архитектуру. Это уже не короткая игра, а небольшое приложение с данными и несколькими сценариями.","Раздели приложение на модель задачи, функции управления и интерфейс командной строки. Каждая операция должна иметь чёткий вход и результат: добавить, показать, завершить, удалить и сохранить.","Храни задачи как список словарей или dataclass-объектов. Для сохранения используй JSON, для чтения проверяй структуру и обрабатывай отсутствие файла. Вынеси операции в функции и добавь тесты на пустой список, повторное завершение, неверный индекс и пустое название.","Не смешивай ввод пользователя с логикой приложения. Не перезаписывай файл до проверки данных. Не считай JSON доверенным. Не добавляй функции, которые невозможно проверить отдельно.","Разработай по этапам: модель данных, операции, сохранение, интерфейс, тесты, журналирование и README. В README укажи запуск, команды, формат хранения и известные ограничения. Это полноценный учебный проект, который можно дальше расширять.","tasks = []\ndef add(title):\n    tasks.append({'title': title, 'done': False})\ndef finish(index):\n    tasks[index]['done'] = True\nadd('Learn Python')\nfinish(0)\nprint(tasks[0]['title'], tasks[0]['done'])","Learn Python True",[["Добавить задачу","Создай список задач, добавь Learn и выведи название.","Learn","tasks=[]\ntasks.append({'title':'Learn','done':False})\nprint(tasks[0]['title'])"],["Завершить задачу","Измени done на True и выведи статус.","True","task={'title':'Build','done':False}\ntask['done']=True\nprint(task['done'])"],["Сохранить JSON","Сериализуй список из двух задач и выведи число элементов после чтения.","2","import json\ntasks=[{'title':'A'},{'title':'B'}]\nrestored=json.loads(json.dumps(tasks))\nprint(len(restored))"]]]],"cpp":[["Итоговый проект: консольный каталог","Финальная работа объединяет собственные типы, классы, vector, алгоритмы, функции и обработку ошибок.","Создай консольный каталог предметов: добавление, поиск, список и подсчёт общей стоимости. Отдели модель предмета от операций над каталогом и от ввода пользователя.","Представь предмет структурой или классом с названием и ценой. Храни набор в vector. Для поиска используй алгоритм или отдельную функцию. Проверь пустое название, отрицательную цену и пустой каталог. Затем добавь сохранение в файл и тесты.","Не смешивай cin с логикой поиска и подсчёта. Проверяй состояние потока после чтения. Не делай все поля открытыми, если это позволяет создавать некорректные предметы.","Планируй этапами: тип данных, операции, интерфейс, проверки, тесты и README. Проект должен собираться из чистого каталога, иметь ясные инструкции и не зависеть от одного компьютера.","#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\nstruct Item { string name; int price; };\nint main(){vector<Item> items{{\"Book\",300},{\"Pen\",50}};int total=0;for(const auto& x:items)total+=x.price;cout<<total<<endl;}","350",[["Сумма каталога","Создай два предмета стоимостью 100 и 250, выведи сумму.","350","#include <vector>\n#include <string>\nstruct Item{string name;int price;};\nint main(){vector<Item> items{{\"A\",100},{\"B\",250}};int s=0;for(const auto& x:items)s+=x.price;cout<<s<<endl;}"],["Поиск","Найди число 7 в vector {2,7,9} через find и выведи FOUND.","FOUND","#include <vector>\n#include <algorithm>\nint main(){vector<int> v{2,7,9};if(find(v.begin(),v.end(),7)!=v.end())cout<<\"FOUND\"<<endl;}"],["Пустой каталог","Создай пустой vector и выведи EMPTY, если он пуст.","EMPTY","#include <vector>\nint main(){vector<int> v;if(v.empty())cout<<\"EMPTY\"<<endl;}"]]]],"html":[["Итоговый проект: адаптивное портфолио","Итоговая работа собирает семантическую разметку, формы, CSS-сетку, адаптивность, доступность и визуальную систему.","Сделай портфолио с представлением, навыками, проектами и способом связи. Контент должен оставаться понятным без CSS, а оформление — работать на узком и широком экране.","Используй header/nav/main/section/footer, карточки проектов на Grid, гибкую навигацию на Flexbox, CSS-переменные, типографическую шкалу и media queries. Для контактной формы добавь label и корректные типы полей. Проверь фокус, контраст, alt и отсутствие горизонтальной прокрутки.","Не копируй шаблон целиком. Проверь каждую ссылку, контраст, клавиатурный фокус и мобильную версию. Не помещай важный текст в изображения и не используй цвет как единственный сигнал.","Разбей работу на этапы: контент и семантика, базовая сетка, мобильная версия, интерактивные состояния, доступность и оптимизация. В README опиши структуру проекта и способы запуска.","<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Портфолио</title></head><body><header><h1>Алекс — разработчик</h1></header><main><section><h2>Проекты</h2><article><h3>КодЛаб</h3><p>Учебная платформа.</p></article></section></main><footer>Контакты</footer></body></html>","Предпросмотр: каркас портфолио",[["Viewport","Добавь meta viewport и CSS media query.",["name=\"viewport\"","@media"]],["Проекты","Создай section с заголовком и article.",["<section","<article","<h2>"]],["Семантика","Добавь header, main и footer.",["<header>","<main>","<footer>"]]]]]};
-addCurriculum('python',CAPSTONE_DATA.python);
-addCurriculum('cpp',CAPSTONE_DATA.cpp);
-addCurriculum('html',CAPSTONE_DATA.html);
-TRACKS.forEach(t=>{
-  t.hours=t.lessons.length+' уроков · последовательная программа';
-  if(t.id==='python')t.desc='От основ синтаксиса до приложений с файлами, базами данных, API, тестами и итоговым проектом.';
-  if(t.id==='cpp')t.desc='От базового синтаксиса до STL, классов, шаблонов и итогового проекта. Для продвинутых тем потребуется полноценный компилятор C++.';
-  if(t.id==='html')t.desc='Введение в веб-разработку: семантический HTML, современный CSS, адаптивность, доступность и портфолио.';
-  t.lessons.forEach(l=>{if(!l.duration)l.duration='20–30 минут';});
-});
-
-
 
 /* ---------- Раннеры ---------- */
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;const to=setTimeout(()=>{s.remove();rej(new Error('Превышено время загрузки '+src));},25000);s.onload=()=>{clearTimeout(to);res();};s.onerror=()=>{clearTimeout(to);rej(new Error('Не удалось загрузить '+src));};document.head.appendChild(s);});}
@@ -3057,7 +3021,7 @@ function findLesson(lessonId){
 function lessonDone(l){ return l.tasks.every(t=>solved.has(t.id)); }
 function stripTags(s){ return String(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim(); }
 /* ---------- Навигация ---------- */
-const pages={home:'Главная',courses:'Обучение',lessons:'Уроки',practice:'Практика кода',projects:'Мои проекты',profile:'Профиль'};
+const pages={home:'Главная',courses:'Каталог курсов',lessons:'Уроки',practice:'Практика кода',projects:'Мои проекты',profile:'Профиль'};
 function showPage(name){
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
@@ -3077,7 +3041,6 @@ function toggleSidebar(){const sb=document.getElementById('sidebar');if(sb.class
 function startLearning(){try{const nxt=nextLesson();if(nxt&&nxt.lesson){openLessonById(nxt.lesson.id);return;}}catch(e){}showPage('lessons');}
 document.addEventListener('click',e=>{const gp=e.target.closest('[data-go]');if(gp){showPage(gp.dataset.go);return;}const pp=e.target.closest('[data-page]');if(pp){showPage(pp.dataset.page);return;}});
 const _startBtn=document.getElementById('startBtn');if(_startBtn)_startBtn.addEventListener('click',startLearning);
-const _homeCreate=document.getElementById('homeCreateProject');if(_homeCreate)_homeCreate.addEventListener('click',()=>{const name=(document.getElementById('homeProjectName').value||'').trim()||'Без названия';const lang=document.getElementById('homeProjectLang').value;const p=addProject(name,lang,'');document.getElementById('homeProjectName').value='';openProject(p.id);showPage('projects');});
 const _menuBtn=document.getElementById('menuToggle');if(_menuBtn)_menuBtn.addEventListener('click',e=>{e.stopPropagation();toggleSidebar();});
 const _closeBtn=document.getElementById('sidebarClose');if(_closeBtn)_closeBtn.addEventListener('click',closeSidebar);
 const _overlay=document.getElementById('sidebarOverlay');if(_overlay)_overlay.addEventListener('click',closeSidebar);
@@ -3141,13 +3104,42 @@ function openTrack(trackId){
 document.getElementById('catalog').addEventListener('click',e=>{
   const c=e.target.closest('.course'); if(c) openTrack(c.dataset.track);
 });
-
+document.getElementById('homeGrid').addEventListener('click',e=>{
+  const c=e.target.closest('.course'); if(c) openTrack(c.dataset.track);
+});
 function openLessonById(lessonId){
   const f=findLesson(lessonId); if(!f) return;
   renderLessons(f.track.id,true,lessonId);
   showPage('lessons');
 }
-
+document.getElementById('continuePlay').addEventListener('click',()=>{
+  const nxt=nextLesson();
+  if(!nxt) return;
+  openLessonById(nxt.lesson.id);
+});
+/* ---------- Поиск уроков на главной ---------- */
+function lessonSearchResults(q){
+  q=(q||'').trim().toLowerCase();
+  if(q.length<2) return [];
+  const out=[];
+  for(const t of TRACKS) for(const l of t.lessons){
+    if(l.title.toLowerCase().includes(q)) out.push({track:t,lesson:l});
+  }
+  return out.slice(0,8);
+}
+function renderLessonSearch(){
+  const inp=document.getElementById('lessonSearch'); if(!inp) return;
+  const box=document.getElementById('searchResults'); if(!box) return;
+  const res=lessonSearchResults(inp.value);
+  if(!inp.value.trim()){ box.innerHTML=''; return; }
+  if(!res.length){ box.innerHTML='<div class="empty-state">Ничего не нашлось. Попробуй другое слово — например, «цикл» или «строки».</div>'; return; }
+  box.innerHTML=res.map(r=>'<div class="search-item" data-open-lesson="'+r.lesson.id+'"><b>'+esc(r.track.name)+' · Урок '+r.lesson.n+': '+esc(r.lesson.title)+'</b><span>Открыть →</span></div>').join('');
+}
+document.getElementById('lessonSearch').addEventListener('input',renderLessonSearch);
+document.getElementById('searchResults').addEventListener('click',e=>{
+  const it=e.target.closest('[data-open-lesson]'); if(!it) return;
+  openLessonById(it.dataset.openLesson);
+});
 function nextLesson(){
   for(const t of TRACKS) for(const l of t.lessons) if(!lessonDone(l)) return {track:t,lesson:l};
   return null;
@@ -3159,7 +3151,6 @@ let currentLessonId=null;
 const EXAMPLE_STDIN={'py-3':'Миша\n5\n3','py-12':'7','lua-2':'Миша\n5\n3','c-2':'5 3','c-6':'7','cpp-3':'5 3'};
 function checkSVG(){ return '<svg class="checkmark" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>'; }
 function freeStarter(lang){
-  if(lang==='python'||lang==='cpp'||lang==='html') return '';
   if(lang==='python') return '# Пиши любой код на Python\nprint("Привет, мир!")';
   if(lang==='cpp') return '#include <iostream>\nusing namespace std;\nint main() {\n    cout << "Привет, мир!" << endl;\n    return 0;\n}';
   if(lang==='sql') return '-- Пиши любой SQL-запрос\nSELECT name, age FROM students;';
@@ -3179,7 +3170,6 @@ function taskHTML(t, lesson, lang){
   const isHTML=lang==='html';
   const hasStdin=(lang==='python'||lang==='cpp'||lang==='lua'||lang==='c')&&t.stdin!==undefined;
   const isDone=solved.has(t.id);
-  const structuralCpp=lang==='cpp'&&lesson.n>8;
   let h='<div class="task" data-task="'+t.id+'">'
     +'<div class="task-title">Задание '+lesson.n+'.'+t.n+'. '+esc(t.title)+'</div>'
     +'<p>'+esc(t.desc)+'</p>';
@@ -3190,11 +3180,10 @@ function taskHTML(t, lesson, lang){
   h+='<textarea spellcheck="false" data-code="'+t.id+'">'+esc(t.starter)+'</textarea>';
   if(hasStdin) h+='<div class="stdin-row"><label>Ввод программы:</label><input data-stdin="'+t.id+'" value="'+esc(t.stdin)+'"></div>';
   h+='<div class="run-row" style="justify-content:flex-start">'
-    +(isHTML?'<button class="secondary" data-show="'+t.id+'">Предпросмотр</button>':structuralCpp?'':'<button class="secondary" data-run="'+t.id+'">▶ Запустить</button>')
+    +(isHTML?'<button class="secondary" data-show="'+t.id+'">Предпросмотр</button>':'<button class="secondary" data-run="'+t.id+'">▶ Запустить</button>')
     +'<button class="primary" data-check="'+t.id+'">Проверить</button>'
     +'<button class="secondary" data-hint="'+t.id+'">Показать подсказку</button></div>';
   if(isHTML) h+='<iframe class="html-preview" data-preview="'+t.id+'" sandbox="allow-scripts" style="display:none"></iframe>';
-  else if(structuralCpp) h+='<div class="term"><span class="term-empty">Для этой темы проверяется структура кода. Полноценную компиляцию выполни в компиляторе C++.</span></div>';
   else h+='<div class="term" data-term="'+t.id+'"><span class="term-empty">Запусти код, чтобы увидеть вывод программы.</span></div>';
   h+='<div class="check-result'+(isDone?' ok':'')+'" id="res-'+t.id+'">'+(isDone?checkSVG()+'Верно ✓ Задание решено.':'')+'</div>';
   h+='</div>';
@@ -3281,7 +3270,7 @@ function renderLessons(trackId, autoPreload, selectedLessonId){
     +'<div class="lesson-overline"><span>'+esc(t.name).toUpperCase()+'</span><i></i><span>УРОК '+String(l.n).padStart(2,'0')+'</span></div>'
     +'<h2>'+esc(l.title)+'</h2>'
     +'<p class="lesson-lead">'+esc(stripTags(l.theory).split(/[.!?]/)[0]||l.title)+'.</p>'
-    +'<div class="lesson-mastfoot"><span class="lesson-duration">'+(l.duration||l.tasks.length+' практических задания')+'</span><span class="lesson-progress-label" data-badge="'+l.id+'">'+(done?'Завершён ✓':cnt+' из '+l.tasks.length+' выполнено')+'</span></div>'
+    +'<div class="lesson-mastfoot"><span class="lesson-duration">'+l.tasks.length+' практических задания</span><span class="lesson-progress-label" data-badge="'+l.id+'">'+(done?'Завершён ✓':cnt+' из '+l.tasks.length+' выполнено')+'</span></div>'
     +'<div class="lesson-progress-line"><i style="width:'+Math.round(cnt/l.tasks.length*100)+'%"></i></div>'
     +'</header><div class="lesson-content">';
   if(l.use) html+='<aside class="lesson-purpose"><span>ЗАЧЕМ ЭТО НУЖНО</span><p>'+esc(l.use)+'</p></aside>';
@@ -3290,9 +3279,7 @@ function renderLessons(trackId, autoPreload, selectedLessonId){
     html+='<section class="lesson-examples"><div class="lesson-section-heading"><span>02</span><h3>Посмотри на примере</h3></div>';
     l.examples.forEach((ex,ei)=>{
       html+='<div class="lesson-example">'+codeViewHTML(ex.code);
-      if(t.id==='cpp' && l.n>8){
-        html+='<div class="example-out">Учебный пример для изучения. Встроенный запуск поддерживает только часть возможностей C++; для этой темы используй полноценный компилятор.</div>';
-      }else if(t.id==='html'){
+      if(t.id==='html'){
         html+='<iframe class="html-preview" data-ex-preview="'+l.id+'-'+ei+'" sandbox="allow-scripts"></iframe>';
       }else{
         html+='<div class="example-actions"><button class="secondary" data-run-example="'+l.id+'-'+ei+'">▶ Выполнить пример</button><span>Результат</span></div><div class="example-out" id="ex-out-'+l.id+'-'+ei+'">'+esc(ex.out)+'</div>';
@@ -3307,31 +3294,6 @@ function renderLessons(trackId, autoPreload, selectedLessonId){
     html+='<section class="lesson-practice"><div class="lesson-section-heading"><span>'+(l.mini?'04':'03')+'</span><h3>Теперь твоя очередь</h3></div><p class="lesson-practice-intro">Выполни задания, чтобы закрепить тему.</p>';
     l.tasks.forEach(task=>{html+=taskHTML(task,l,t.id);});
     html+='</section>';
-  }
-  const sourceSets = {
-    python: [
-      ['Официальное руководство Python','https://docs.python.org/3/tutorial/'],
-      ['Стандартная библиотека Python','https://docs.python.org/3/library/'],
-      ['Тестирование unittest','https://docs.python.org/3/library/unittest.html'],
-      ['Асинхронность asyncio','https://docs.python.org/3/library/asyncio.html']
-    ],
-    cpp: [
-      ['LearnCpp — последовательный учебник','https://www.learncpp.com/'],
-      ['cppreference — справочник языка и STL','https://en.cppreference.com/w/'],
-      ['Microsoft Learn — C++ и стандартная библиотека','https://learn.microsoft.com/en-us/cpp/']
-    ],
-    html: [
-      ['MDN Curriculum — программа frontend-разработчика','https://developer.mozilla.org/en-US/curriculum/'],
-      ['MDN — семантический HTML','https://developer.mozilla.org/en-US/curriculum/core/semantic-html/'],
-      ['MDN — основы CSS','https://developer.mozilla.org/en-US/curriculum/core/css-fundamentals/'],
-      ['MDN — доступность HTML','https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML']
-    ]
-  };
-  const sources = sourceSets[t.id] || [];
-  if(sources.length){
-    html += '<section class="lesson-sources"><div class="lesson-section-heading"><span>↗</span><h3>Проверенные материалы</h3></div><p>Используй эти руководства и справочники, чтобы углубить тему и сверить детали.</p><div class="source-links">'
-      + sources.map(src=>'<a href="'+src[1]+'" target="_blank" rel="noopener noreferrer">'+esc(src[0])+' ↗</a>').join('')
-      + '</div></section>';
   }
   html+='</div><footer class="lesson-navigation">'
     +'<button class="lesson-nav-button prev" data-prev-lesson="'+(index>0?t.lessons[index-1].id:'')+'" '+(index===0?'disabled':'')+'><span>←</span><small>ПРЕДЫДУЩИЙ</small><b>'+(index>0?esc(t.lessons[index-1].title):'Начало курса')+'</b></button>'
@@ -3480,21 +3442,6 @@ async function checkTask(taskId){
   const ta=document.querySelector('[data-code="'+taskId+'"]');
   const resEl=document.getElementById('res-'+taskId);
   const code=ta?ta.value:'';
-  if(lang==='cpp' && lesson.n>8 && task.structuralOnly){
-    const required=task.must||[];
-    const missing=required.filter(token=>!code.includes(token));
-    resEl.classList.remove('ok','bad');
-    if(!code.trim() || missing.length){
-      resEl.classList.add('bad');
-      resEl.textContent='В коде пока не найдена нужная конструкция'+(missing.length?': '+missing.join(', '):'.')+' Проверь условие и напиши решение полностью.';
-    }else{
-      markSolved(task, lesson, resEl);
-      resEl.textContent='Структура найдена. Это не компиляция: проверь программу в полноценном компиляторе C++.';
-    }
-    scrollToRes(taskId);
-    return;
-  }
-
   if(lang==='ts'){
     const miss=tsMustCheck(task, code);
     if(miss){
@@ -3702,14 +3649,54 @@ function updateProgress(animate){
   }
 }
 /* ---------- Практика кода ---------- */
-const PRACTICE_STARTERS={python:'',cpp:'',html:''};
+const PRACTICE_STARTERS={
+  js:`const name = "Мир";
+const message = "Привет, " + name + "!";
+
+console.log(message);
+
+for (let i = 1; i <= 3; i++) {
+  console.log("Шаг " + i);
+}`,
+  python:`name = "Мир"
+print("Привет, " + name + "!")
+
+for i in range(1, 4):
+    print("Шаг", i)`,
+  cpp:`#include <iostream>
+using namespace std;
+int main() {
+    cout << "Привет, мир!" << endl;
+    for (int i = 1; i <= 3; i++) {
+        cout << "Шаг " << i << endl;
+    }
+    return 0;
+}`,
+  html:`<!DOCTYPE html>
+<html>
+<head>
+  <title>Моя страница</title>
+  <style>
+    h1 { color: #ff5b55; }
+  </style>
+</head>
+<body>
+  <h1>Привет!</h1>
+  <p>Это моя страница.</p>
+</body>
+</html>`
+,  sql:`-- Пиши любой SQL-запрос\nSELECT name, age FROM students;`,
+  lua:`-- Пиши любой код на Lua\nprint("Привет, мир!")`,
+  c:`#include <stdio.h>\n#include <iostream>\nusing namespace std;\nint main() {\n    cout << "Привет, мир!" << endl;\n    printf("%d\\n", 2 + 3);\n    return 0;\n}`, 
+  ts:TS_FREE_STARTER,
+};
 const PRACTICE_FILES={js:'script.js',python:'main.py',cpp:'main.cpp',html:'index.html',c:'main.c',sql:'query.sql',lua:'main.lua',ts:'main.ts'};
-let practiceLang='python';
+let practiceLang='js';
 document.querySelectorAll('[data-plang]').forEach(btn=>btn.addEventListener('click',()=>{
   document.querySelectorAll('[data-plang]').forEach(x=>x.classList.remove('active'));
   btn.classList.add('active');
   practiceLang=btn.dataset.plang;
-  document.getElementById('code').value='';
+  document.getElementById('code').value=PRACTICE_STARTERS[practiceLang];
   document.getElementById('practiceFileName').textContent=PRACTICE_FILES[practiceLang];
   /* Ленивая загрузка раннера: при первом выборе языка в практике. */
   if(CDN_LANGS.indexOf(practiceLang)>=0 && langState[practiceLang]!=='ready') preloadOne(practiceLang);
@@ -3728,8 +3715,8 @@ document.querySelectorAll('[data-plang]').forEach(btn=>btn.addEventListener('cli
     'HTML и CSS показываются живым предпросмотром рядом.';
 }));
 document.getElementById('resetCode').addEventListener('click',()=>{
-  document.getElementById('code').value='';
-  document.getElementById('output').textContent='Редактор очищен.';
+  document.getElementById('code').value=PRACTICE_STARTERS[practiceLang];
+  document.getElementById('output').textContent='Код восстановлен.';
 });
 document.getElementById('runCode').addEventListener('click',async ()=>{
   const code=document.getElementById('code').value;
