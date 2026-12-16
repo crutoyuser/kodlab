@@ -423,6 +423,14 @@ body.focus-mode .topbar{display:none}
 @media(max-width:760px){#projects .proj-form{grid-template-columns:1fr}#projects .proj-form button{width:100%}.studio-home{margin-top:42px}.studio-create{padding:18px}}
 @media(prefers-reduced-motion:reduce){.studio-home{animation:none}}
 </style>
+<style id="kodlab-source-links">
+.lesson-sources{margin-top:38px;padding-top:24px;border-top:1px solid #292f35}
+.lesson-sources>p{font-size:12px;line-height:1.7;color:#8f99a2;margin:-5px 0 14px}
+.source-links{display:flex;flex-wrap:wrap;gap:8px}
+.source-links a{font-size:11px;color:#c1c8ce;text-decoration:none;border:1px solid #30373e;border-radius:8px;padding:9px 11px;background:#121619;transition:border-color .18s ease,background .18s ease}
+.source-links a:hover{border-color:#77828c;background:#191e22}
+@media(prefers-reduced-motion:reduce){.source-links a{transition:none}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -3299,6 +3307,31 @@ function renderLessons(trackId, autoPreload, selectedLessonId){
     html+='<section class="lesson-practice"><div class="lesson-section-heading"><span>'+(l.mini?'04':'03')+'</span><h3>Теперь твоя очередь</h3></div><p class="lesson-practice-intro">Выполни задания, чтобы закрепить тему.</p>';
     l.tasks.forEach(task=>{html+=taskHTML(task,l,t.id);});
     html+='</section>';
+  }
+  const sourceSets = {
+    python: [
+      ['Официальное руководство Python','https://docs.python.org/3/tutorial/'],
+      ['Стандартная библиотека Python','https://docs.python.org/3/library/'],
+      ['Тестирование unittest','https://docs.python.org/3/library/unittest.html'],
+      ['Асинхронность asyncio','https://docs.python.org/3/library/asyncio.html']
+    ],
+    cpp: [
+      ['LearnCpp — последовательный учебник','https://www.learncpp.com/'],
+      ['cppreference — справочник языка и STL','https://en.cppreference.com/w/'],
+      ['Microsoft Learn — C++ и стандартная библиотека','https://learn.microsoft.com/en-us/cpp/']
+    ],
+    html: [
+      ['MDN Curriculum — программа frontend-разработчика','https://developer.mozilla.org/en-US/curriculum/'],
+      ['MDN — семантический HTML','https://developer.mozilla.org/en-US/curriculum/core/semantic-html/'],
+      ['MDN — основы CSS','https://developer.mozilla.org/en-US/curriculum/core/css-fundamentals/'],
+      ['MDN — доступность HTML','https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML']
+    ]
+  };
+  const sources = sourceSets[t.id] || [];
+  if(sources.length){
+    html += '<section class="lesson-sources"><div class="lesson-section-heading"><span>↗</span><h3>Проверенные материалы</h3></div><p>Используй эти руководства и справочники, чтобы углубить тему и сверить детали.</p><div class="source-links">'
+      + sources.map(src=>'<a href="'+src[1]+'" target="_blank" rel="noopener noreferrer">'+esc(src[0])+' ↗</a>').join('')
+      + '</div></section>';
   }
   html+='</div><footer class="lesson-navigation">'
     +'<button class="lesson-nav-button prev" data-prev-lesson="'+(index>0?t.lessons[index-1].id:'')+'" '+(index===0?'disabled':'')+'><span>←</span><small>ПРЕДЫДУЩИЙ</small><b>'+(index>0?esc(t.lessons[index-1].title):'Начало курса')+'</b></button>'
