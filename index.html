@@ -772,8 +772,8 @@ local guess = io.read("*n")
 const TRACK_C={id:'c',name:'C',icon:'C',tag:'Начальный уровень',category:'code',hours:'6 уроков · 3–4 часа',desc:'Первый язык из семьи C: строгий, быстрый и честный. printf, типы, ввод, условия, циклы, функции и массивы — и своя игра «Угадай число».',lessons:[
 {id:'c-1',n:1,title:'Первая программа на C',use:'C — язык, на котором написаны операционные системы, игры и почти всё, что работает быстро: от драйверов до движков. Первая программа — это «Hello, world!», с которого начинали все программисты.',mini:{t:'Визитка',d:'Выведи о себе три строки: имя, город и любимое занятие. Поменяй текст на свой — программа сразу станет твоей.',code:`#include <stdio.h>
 int main() {
-    printf("Menya zovut Misha\n");
-    printf("Ya iz Kemerovo\n");
+    printf("Menya zovut Misha\\n");
+    printf("Ya iz Kemerovo\\n");
     printf("%d\\n", 13);
     // Добавь ещё одну строку: любимое занятие
     return 0;
@@ -781,7 +781,7 @@ int main() {
 int main() {
     printf("Hello C!\\n");
     printf("%d\\n", 2 + 3);
-    printf("Privet, KodLab!\n");
+    printf("Privet, KodLab!\\n");
     return 0;
 }`,out:`Hello C!
 5
@@ -799,7 +799,7 @@ int main() {
 {id:'c-1-3',n:3,title:'Привет по-русски',desc:'Выведи текст «Привет, КодЛаб!» — для вывода используем printf и латинский текст.',starter:`int main() {
     // Выведи «Привет, КодЛаб!»
     return 0;
-}`,expected:'Privet, KodLab!',hint:'printf("Privet, KodLab!\n");'}
+}`,expected:'Privet, KodLab!',hint:'printf("Privet, KodLab!\\n");'}
 ]},
 {id:'c-2',n:2,title:'Переменные и типы, ввод (scanf)',use:'Переменные — как ячейки в таблице: в игре это здоровье и счёт персонажа, в магазине — цена и остаток товара, в банковском приложении — баланс на карте. А ввод scanf — это уши программы: через него пользователь вводит числа для калькулятора или ответ в тесте.',mini:{t:'Калькулятор сдачи',d:'Посчитай сдачу: цена товара 250, покупатель дал 500. Поменяй цену и сумму — и калькулятор посчитает заново.',code:`#include <stdio.h>
 int main() {
@@ -841,9 +841,9 @@ int main() {
 int main() {
     int age = 13;
     if (age >= 14) {
-        printf("Mozhno oformit samozanyatost\n");
+        printf("Mozhno oformit samozanyatost\\n");
     } else {
-        printf("Poka rano\n");
+        printf("Poka rano\\n");
     }
     // Поменяй возраст на 14 и проверь второй вариант
     return 0;
@@ -851,15 +851,15 @@ int main() {
 int main() {
     int n = 8;
     if (n > 5) {
-        printf("Bolshe pyati\n");
+        printf("Bolshe pyati\\n");
     } else {
-        printf("Malo\n");
+        printf("Malo\\n");
     }
     int x = 7;
     if (x % 2 == 0) {
-        printf("Chyotnoe\n");
+        printf("Chyotnoe\\n");
     } else {
-        printf("Nechyotnoe\n");
+        printf("Nechyotnoe\\n");
     }
     return 0;
 }`,out:`Bolshe pyati
@@ -869,19 +869,19 @@ int main() {
     int n = 10;
     // if (n > 5) ... else ...
     return 0;
-}`,expected:'Bolshe pyati',hint:'if (n > 5) {\n    printf("Bolshe pyati\n");\n} else {\n    printf("Malo\n");\n}'},
+}`,expected:'Bolshe pyati',hint:'if (n > 5) {\n    printf("Bolshe pyati\\n");\n} else {\n    printf("Malo\\n");\n}'},
 {id:'c-3-2',n:2,title:'Можно или рано',desc:'age = 13. Если age больше или равно 14 — выведи «Можно», иначе — «Рано».',starter:`#include <stdio.h>
 int main() {
     int age = 13;
     // if (age >= 14) ... else ...
     return 0;
-}`,expected:'Rano',hint:'if (age >= 14) {\n    printf("Mozhno\n");\n} else {\n    printf("Rano\n");\n}'},
+}`,expected:'Rano',hint:'if (age >= 14) {\n    printf("Mozhno\\n");\n} else {\n    printf("Rano\\n");\n}'},
 {id:'c-3-3',n:3,title:'Чётное или нечётное',desc:'x = 7. Если x чётное — выведи «Чётное», иначе — «Нечётное».',starter:`#include <stdio.h>
 int main() {
     int x = 7;
     // Проверь остаток от деления на 2: x % 2 == 0
     return 0;
-}`,expected:'Nechyotnoe',hint:'if (x % 2 == 0) {\n    printf("Chyotnoe\n");\n} else {\n    printf("Nechyotnoe\n");\n}'}
+}`,expected:'Nechyotnoe',hint:'if (x % 2 == 0) {\n    printf("Chyotnoe\\n");\n} else {\n    printf("Nechyotnoe\\n");\n}'}
 ]},
 {id:'c-4',n:4,title:'Циклы for и while',use:'Циклы делают одно и то же много раз: лента новостей подгружает посты, игра пересчитывает кадры 60 раз в секунду, а будильник проверяет время каждую минуту.',mini:{t:'Таблица умножения',d:'Выведи таблицу умножения на 3 от 1 до 5, а потом сделай такую же для числа 7.',code:`#include <stdio.h>
 int main() {
@@ -940,7 +940,7 @@ int add(int a, int b) {
     return a + b;
 }
 void greet() {
-    printf("Privet, Alex!\n");
+    printf("Privet, Alex!\\n");
 }
 int main() {
     printf("%d\\n", add(5, 7));
@@ -963,7 +963,7 @@ void greet() {
 int main() {
     greet();
     return 0;
-}`,expected:'Privet, Alex!',hint:'void greet() {\n    printf("Privet, Alex!\n");\n}'},
+}`,expected:'Privet, Alex!',hint:'void greet() {\n    printf("Privet, Alex!\\n");\n}'},
 {id:'c-5-3',n:3,title:'Чётное или нет — через функцию',desc:'Напиши функцию void checkEven(int x), которая выводит «Чётное», если x чётное, и «Нечётное» — если нет. Вызови её с числом 8.',starter:`#include <stdio.h>
 void checkEven(int x) {
     // if (x % 2 == 0) ... else ...
@@ -971,22 +971,22 @@ void checkEven(int x) {
 int main() {
     checkEven(8);
     return 0;
-}`,expected:'Chyotnoe',hint:'void checkEven(int x) {\n    if (x % 2 == 0) {\n        printf("Chyotnoe\n");\n    } else {\n        printf("Nechyotnoe\n");\n    }\n}'}
+}`,expected:'Chyotnoe',hint:'void checkEven(int x) {\n    if (x % 2 == 0) {\n        printf("Chyotnoe\\n");\n    } else {\n        printf("Nechyotnoe\\n");\n    }\n}'}
 ]},
 {id:'c-6',n:6,title:'Массивы, строки и игра «Угадай число»',use:'Массивы хранят списки: оценки в дневнике, товары в корзине, игроков в команде. Строки — это весь текст вокруг: сообщения, имена, названия. А игра «Угадай число» — первая настоящая программа, в которой есть всё сразу: ввод, условия, цикл и функции.',mini:{t:'Угадай число',d:'Компьютер загадал число 7, а игрок угадывает его с подсказками «больше» и «меньше». Это твой первый мини-проект на C — собери его целиком.',code:`#include <stdio.h>
 int main() {
     int secret = 7;
     int guess = 0;
-    printf("Ya zagadal chislo ot 1 do 10. Ugaday!\n");
+    printf("Ya zagadal chislo ot 1 do 10. Ugaday!\\n");
     do {
         scanf("%d", &guess);
         if (guess < secret) {
-            printf("Zagadannoe chislo bolshe\n");
+            printf("Zagadannoe chislo bolshe\\n");
         } else if (guess > secret) {
-            printf("Zagadannoe chislo menshe\n");
+            printf("Zagadannoe chislo menshe\\n");
         }
     } while (guess != secret);
-    printf("Ugadal!\n");
+    printf("Ugadal!\\n");
     // Поменяй secret и попробуй угадать снова
     return 0;
 }`},theory:`<h4>Массив — список в одной коробке</h4><p>Массив — это несколько значений одного типа под одним именем: int scores[5] = {5, 4, 5, 3, 4};. Каждое значение лежит в своей ячейке, а номер ячейки называется <b>индексом</b>. Индексы начинаются с нуля: scores[0] — первая оценка (5), scores[1] — вторая (4), scores[4] — последняя. Чтобы узнать, сколько ячеек в массиве, используют sizeof: sizeof(scores) / sizeof(scores[0]) даст 5.</p><h4>Как это работает шаг за шагом</h4><p>Разберём int arr[3] = {10, 20, 30}; printf("%d\\n", arr[1]);. Создаётся массив из трёх ячеек: в нулевой лежит 10, в первой — 20, во второй — 30. Запись arr[1] берёт значение из ячейки с индексом 1 — это 20. Оно и выводится. А чтобы пройти по всем ячейкам, используют цикл for от 0 до 2 — и складывают, ищут или выводят всё подряд.</p><h4>Строка — массив символов</h4><p>Текст в C — это массив символов: char s[] = "CodeLab";. Это «строка» из 7 букв плюс невидимый нулевой символ в конце, который отмечает конец текста. Длину такой строки считает функция <b>strlen()</b> из библиотеки &lt;string.h&gt;: strlen(s) вернёт 7. А отдельный символ берут по индексу, как в массиве: s[0] — первая буква 'C', s[3] — четвёртая 'L'.</p><h4>Ограничения учебного запуска</h4><p>Тренажёр запускает базовый поднабор C через JSCPP, а не полноценный компилятор. Поэтому примеры используют латинский текст и стандартный ввод-вывод через printf и scanf. Так мы не смешиваем синтаксис C с командами C++.</p><h4>Собираем игру «Угадай число»</h4><p>Игра собирается из всего, что ты уже знаешь. Компьютер загадывает число: int secret = 7;. Игрок вводит догадку через scanf. Цикл <b>do { ... } while (guess != secret);</b> повторяет попытки, пока не угадано: do — «сделай», while — «пока». Внутри — условия: если догадка меньше загаданного, программа подсказывает «больше», если больше — «меньше». Когда догадка совпала, цикл заканчивается, и программа поздравляет: «Угадал!».</p><h4>Пример из жизни</h4><p>Массив — как ряд ящиков в шкафу: у каждого свой номер, и ты достаёшь вещь по номеру, а не ищешь по всему дому. Строка — как слово, набранное на печатной машинке: каждая буква — на своей клавише, а в конце — стопор. А игра «Угадай число» — как «горячо-холодно»: с каждой подсказкой ты всё ближе к ответу.</p><h4>Типичные ошибки</h4><ul><li><b>Индекс с единицы</b>: первый элемент — arr[0], а не arr[1]. Индекс 5 в массиве из 5 элементов — за пределами, там мусор или ошибка.</li><li><b>Русские буквы в char[]</b>: в этом тренажёре надёжнее использовать латинские символы. В полноценной среде работа с текстом зависит от кодировки.</li><li><b>Забыл &lt;string.h&gt;</b>: без него strlen не работает.</li><li><b>Бесконечный do-while</b>: если внутри цикла не читать новый ввод, условие никогда не изменится, и игра зависнет.</li></ul><h4>Запомни</h4><p>Массив: int a[5] = {...}; первый элемент — a[0]. sizeof(a) / sizeof(a[0]) — число элементов. Строка: char s[] = "CodeLab";, strlen(s) — длина (нужен &lt;string.h&gt;). do { ... } while (...) — цикл «сделай, пока». В этом тренажёре для надёжности используй латинские строки: это ограничение JSCPP, а не самого языка C.</p>`,examples:[{code:`#include <stdio.h>
@@ -995,11 +995,11 @@ int main() {
     int guess;
     scanf("%d", &guess);
     if (guess == secret) {
-        printf("Ugadal!\n");
+        printf("Ugadal!\\n");
     } else if (guess < secret) {
-        printf("Zagadannoe chislo bolshe\n");
+        printf("Zagadannoe chislo bolshe\\n");
     } else {
-        printf("Zagadannoe chislo menshe\n");
+        printf("Zagadannoe chislo menshe\\n");
     }
     return 0;
 }`,out:`Ugadal!`}],
@@ -1024,7 +1024,7 @@ int main() {
     int guess;
     // Считай guess, сравни с secret и выведи ответ
     return 0;
-}`,stdin:'7',expected:'Ugadal!',hint:'scanf("%d", &guess);\nif (guess == secret) {\n    printf("Ugadal!\n");\n} else if (guess < secret) {\n    printf("Zagadannoe chislo bolshe\n");\n} else {\n    printf("Zagadannoe chislo menshe\n");\n}'}
+}`,stdin:'7',expected:'Ugadal!',hint:'scanf("%d", &guess);\nif (guess == secret) {\n    printf("Ugadal!\\n");\n} else if (guess < secret) {\n    printf("Zagadannoe chislo bolshe\\n");\n} else {\n    printf("Zagadannoe chislo menshe\\n");\n}'}
 ]}
 ]};
 var TS_TRACK = {id:'ts',name:'TypeScript',icon:'TS',tag:'Для начинающих',category:'code',hours:'4 урока · 2–3 часа',desc:'JavaScript с типами: аннотации, интерфейсы, функции и классы. Типы ловят ошибки ещё до запуска.',lessons:[
@@ -3091,7 +3091,7 @@ function taskHTML(t, lesson, lang){
   h+='<div class="run-row" style="justify-content:flex-start">'
     +(isHTML?'<button class="secondary" data-show="'+t.id+'">Предпросмотр</button>':'<button class="secondary" data-run="'+t.id+'">▶ Запустить</button>')
     +'<button class="primary" data-check="'+t.id+'">Проверить</button>'
-    +'<button class="secondary" data-hint="'+t.id+'">Показать решение</button></div>';
+    +'<button class="secondary" data-hint="'+t.id+'">Показать подсказку</button></div>';
   if(isHTML) h+='<iframe class="html-preview" data-preview="'+t.id+'" sandbox="allow-scripts" style="display:none"></iframe>';
   else h+='<div class="term" data-term="'+t.id+'"><span class="term-empty">Запусти код, чтобы увидеть вывод программы.</span></div>';
   h+='<div class="check-result'+(isDone?' ok':'')+'" id="res-'+t.id+'">'+(isDone?checkSVG()+'Верно ✓ Задание решено.':'')+'</div>';
