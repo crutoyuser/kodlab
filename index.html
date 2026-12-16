@@ -473,14 +473,7 @@ body.focus-mode .topbar{display:none}
   </div>
   
   <div class="editor-wrap">
-    <div class="editor-panel"><div class="editor-head"><span><span style="color:var(--red)">●</span> <span id="practiceFileName">script.js</span></span><div class="dots"><i></i><i></i><i></i></div></div><textarea id="code" spellcheck="false">const name = "Мир";
-const message = "Привет, " + name + "!";
-
-console.log(message);
-
-for (let i = 1; i <= 3; i++) {
-  console.log("Шаг " + i);
-}</textarea></div>
+    <div class="editor-panel"><div class="editor-head"><span><span style="color:var(--red)">●</span> <span id="practiceFileName">script.js</span></span><div class="dots"><i></i><i></i><i></i></div></div><textarea id="code" spellcheck="false"></textarea></div>
     <div class="editor-panel"><div class="editor-head"><span>Результат выполнения</span><span style="color:var(--green)">● Готов</span></div><div class="output" id="output">Здесь появится результат запуска программы.</div><iframe id="practicePreview" class="html-preview" style="display:none" sandbox="allow-scripts"></iframe></div>
   </div>
   <div class="stdin-row" id="practiceStdinRow" style="display:none"><label>Ввод программы:</label><input id="practiceStdin" placeholder="каждая строка — отдельный ввод"></div>
@@ -3646,54 +3639,14 @@ function updateProgress(animate){
   }
 }
 /* ---------- Практика кода ---------- */
-const PRACTICE_STARTERS={
-  js:`const name = "Мир";
-const message = "Привет, " + name + "!";
-
-console.log(message);
-
-for (let i = 1; i <= 3; i++) {
-  console.log("Шаг " + i);
-}`,
-  python:`name = "Мир"
-print("Привет, " + name + "!")
-
-for i in range(1, 4):
-    print("Шаг", i)`,
-  cpp:`#include <iostream>
-using namespace std;
-int main() {
-    cout << "Привет, мир!" << endl;
-    for (int i = 1; i <= 3; i++) {
-        cout << "Шаг " << i << endl;
-    }
-    return 0;
-}`,
-  html:`<!DOCTYPE html>
-<html>
-<head>
-  <title>Моя страница</title>
-  <style>
-    h1 { color: #ff5b55; }
-  </style>
-</head>
-<body>
-  <h1>Привет!</h1>
-  <p>Это моя страница.</p>
-</body>
-</html>`
-,  sql:`-- Пиши любой SQL-запрос\nSELECT name, age FROM students;`,
-  lua:`-- Пиши любой код на Lua\nprint("Привет, мир!")`,
-  c:`#include <stdio.h>\n#include <iostream>\nusing namespace std;\nint main() {\n    cout << "Привет, мир!" << endl;\n    printf("%d\\n", 2 + 3);\n    return 0;\n}`, 
-  ts:TS_FREE_STARTER,
-};
+const PRACTICE_STARTERS={};
 const PRACTICE_FILES={js:'script.js',python:'main.py',cpp:'main.cpp',html:'index.html',c:'main.c',sql:'query.sql',lua:'main.lua',ts:'main.ts'};
 let practiceLang='js';
 document.querySelectorAll('[data-plang]').forEach(btn=>btn.addEventListener('click',()=>{
   document.querySelectorAll('[data-plang]').forEach(x=>x.classList.remove('active'));
   btn.classList.add('active');
   practiceLang=btn.dataset.plang;
-  document.getElementById('code').value=PRACTICE_STARTERS[practiceLang];
+  document.getElementById('code').value='';
   document.getElementById('practiceFileName').textContent=PRACTICE_FILES[practiceLang];
   /* Ленивая загрузка раннера: при первом выборе языка в практике. */
   if(CDN_LANGS.indexOf(practiceLang)>=0 && langState[practiceLang]!=='ready') preloadOne(practiceLang);
@@ -3712,8 +3665,8 @@ document.querySelectorAll('[data-plang]').forEach(btn=>btn.addEventListener('cli
     'HTML и CSS показываются живым предпросмотром рядом.';
 }));
 document.getElementById('resetCode').addEventListener('click',()=>{
-  document.getElementById('code').value=PRACTICE_STARTERS[practiceLang];
-  document.getElementById('output').textContent='Код восстановлен.';
+  document.getElementById('code').value='';
+  document.getElementById('output').textContent='Поле очищено.';
 });
 document.getElementById('runCode').addEventListener('click',async ()=>{
   const code=document.getElementById('code').value;
@@ -3783,8 +3736,22 @@ const PROJ_EXT={python:'.py',cpp:'.cpp',js:'.js',html:'.html',c:'.c',sql:'.sql',
 const PROJ_MIME={python:'text/x-python',cpp:'text/x-c++src',js:'text/javascript',html:'text/html',c:'text/x-csrc',sql:'text/x-sql',lua:'text/x-lua',ts:'text/x-typescript'};
 const PROJ_LANG_NAME={python:'Python',cpp:'C++',js:'JavaScript',html:'HTML / CSS',c:'C',sql:'SQL',lua:'Lua',ts:'TypeScript'};
 let projects=[];
-try{ projects=JSON.parse(localStorage.getItem(PROJ_KEY)||'[]'); }catch(e){ projects=[]; }
-function saveProjects(){ try{ localStorage.setItem(PROJ_KEY,JSON.stringify(projects)); }catch(e){} }
+try{
+  projects=JSON.parse(localStorage.getItem(PROJ_KEY)||'[]');
+  if(!Array.isArray(projects)) projects=[];
+  // Удаляем оставшийся демонстрационный проект «Калькулятор», не трогая остальные работы.
+  const cleanProjects=projects.filter(p=>String(p.name||'').trim().toLowerCase()!=='калькулятор');
+  if(cleanProjects.length!==projects.length){ projects=cleanProjects; localStorage.setItem(PROJ_KEY,JSON.stringify(projects)); }
+}catch(e){ projects=[]; }
+function saveProjects(){
+  try{
+    localStorage.setItem(PROJ_KEY,JSON.stringify(projects));
+    return true;
+  }catch(e){
+    console.error('Не удалось сохранить проекты:',e);
+    return false;
+  }
+}
 let currentProj=null;
 let projErrLine=null;
 let saveTimer=null;
@@ -3847,6 +3814,13 @@ function saveCurrentProject(){
   const d=new Date(currentProj.updated);
   document.getElementById('projSavedNote').textContent='Сохранено '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
 }
+window.addEventListener('pagehide',()=>{
+  clearTimeout(saveTimer);
+  saveCurrentProject();
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden') saveCurrentProject();
+});
 document.getElementById('projectsGrid').addEventListener('click',e=>{
   const c=e.target.closest('[data-proj]'); if(c) openProject(c.dataset.proj);
 });
@@ -3869,7 +3843,8 @@ document.getElementById('projCode').addEventListener('input',()=>{
   projErrLine=null;
   renderProjHighlight();
   clearTimeout(saveTimer);
-  saveTimer=setTimeout(saveCurrentProject,600);
+  saveTimer=setTimeout(saveCurrentProject,250);
+  saveCurrentProject();
 });
 document.getElementById('projCode').addEventListener('scroll',()=>{
   const ta=document.getElementById('projCode');
