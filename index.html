@@ -2277,6 +2277,20 @@ function addCurriculum(trackId, items) {
     const tasks = item[8].map((t,i) => trackId === 'html'
       ? {id:id+'-'+(i+1),n:i+1,title:t[0],desc:t[1],starter:'',hint:'Напиши код с нуля. Проверь, что в нём есть: '+t[2].join(', ')+'.',checks:t[2].map(need=>({need,label:need})),expected:''}
       : {id:id+'-'+(i+1),n:i+1,title:t[0],desc:t[1],starter:'',expected:t[2],hint:t[3]});
+    if (trackId === 'cpp') {
+      const topic = item[0].toLowerCase();
+      tasks.forEach((task,i) => {
+        if (topic.includes('ссылк')) task.must = ['&'];
+        else if (topic.includes('указател')) task.must = ['*'];
+        else if (topic.includes('vector')) task.must = ['vector'];
+        else if (topic.includes('алгоритм')) task.must = [i===0?'sort':i===1?'find':'min_element'];
+        else if (topic.includes('класс')) task.must = ['class'];
+        else if (topic.includes('raii')) task.must = [i===0?'unique_ptr':i===1?'vector':'int'];
+        else if (topic.includes('исключен')) task.must = ['try','catch'];
+        else if (topic.includes('итоговый')) task.must = [i===0?'vector':i===1?'find':'empty'];
+        task.structuralOnly = true;
+      });
+    }
     track.lessons.push({id,n,title:item[0],use:item[1],theory,examples:[{code:item[6],out:item[7]}],tasks,duration:'20–30 минут'});
   });
 }
@@ -2291,7 +2305,7 @@ addCurriculum('html',CAPSTONE_DATA.html);
 TRACKS.forEach(t=>{
   t.hours=t.lessons.length+' уроков · последовательная программа';
   if(t.id==='python')t.desc='От основ синтаксиса до приложений с файлами, базами данных, API, тестами и итоговым проектом.';
-  if(t.id==='cpp')t.desc='От базового синтаксиса до STL, управления ресурсами, классов, алгоритмов и итогового проекта.';
+  if(t.id==='cpp')t.desc='От базового синтаксиса до STL, классов, шаблонов и итогового проекта. Для продвинутых тем потребуется полноценный компилятор C++.';
   if(t.id==='html')t.desc='Введение в веб-разработку: семантический HTML, современный CSS, адаптивность, доступность и портфолио.';
   t.lessons.forEach(l=>{if(!l.duration)l.duration='20–30 минут';});
 });
@@ -3157,6 +3171,7 @@ function taskHTML(t, lesson, lang){
   const isHTML=lang==='html';
   const hasStdin=(lang==='python'||lang==='cpp'||lang==='lua'||lang==='c')&&t.stdin!==undefined;
   const isDone=solved.has(t.id);
+  const structuralCpp=lang==='cpp'&&lesson.n>8;
   let h='<div class="task" data-task="'+t.id+'">'
     +'<div class="task-title">Задание '+lesson.n+'.'+t.n+'. '+esc(t.title)+'</div>'
     +'<p>'+esc(t.desc)+'</p>';
@@ -3167,10 +3182,11 @@ function taskHTML(t, lesson, lang){
   h+='<textarea spellcheck="false" data-code="'+t.id+'">'+esc(t.starter)+'</textarea>';
   if(hasStdin) h+='<div class="stdin-row"><label>Ввод программы:</label><input data-stdin="'+t.id+'" value="'+esc(t.stdin)+'"></div>';
   h+='<div class="run-row" style="justify-content:flex-start">'
-    +(isHTML?'<button class="secondary" data-show="'+t.id+'">Предпросмотр</button>':'<button class="secondary" data-run="'+t.id+'">▶ Запустить</button>')
+    +(isHTML?'<button class="secondary" data-show="'+t.id+'">Предпросмотр</button>':structuralCpp?'':'<button class="secondary" data-run="'+t.id+'">▶ Запустить</button>')
     +'<button class="primary" data-check="'+t.id+'">Проверить</button>'
     +'<button class="secondary" data-hint="'+t.id+'">Показать подсказку</button></div>';
   if(isHTML) h+='<iframe class="html-preview" data-preview="'+t.id+'" sandbox="allow-scripts" style="display:none"></iframe>';
+  else if(structuralCpp) h+='<div class="term"><span class="term-empty">Для этой темы проверяется структура кода. Полноценную компиляцию выполни в компиляторе C++.</span></div>';
   else h+='<div class="term" data-term="'+t.id+'"><span class="term-empty">Запусти код, чтобы увидеть вывод программы.</span></div>';
   h+='<div class="check-result'+(isDone?' ok':'')+'" id="res-'+t.id+'">'+(isDone?checkSVG()+'Верно ✓ Задание решено.':'')+'</div>';
   h+='</div>';
@@ -3266,7 +3282,9 @@ function renderLessons(trackId, autoPreload, selectedLessonId){
     html+='<section class="lesson-examples"><div class="lesson-section-heading"><span>02</span><h3>Посмотри на примере</h3></div>';
     l.examples.forEach((ex,ei)=>{
       html+='<div class="lesson-example">'+codeViewHTML(ex.code);
-      if(t.id==='html'){
+      if(t.id==='cpp' && l.n>8){
+        html+='<div class="example-out">Учебный пример для изучения. Встроенный запуск поддерживает только часть возможностей C++; для этой темы используй полноценный компилятор.</div>';
+      }else if(t.id==='html'){
         html+='<iframe class="html-preview" data-ex-preview="'+l.id+'-'+ei+'" sandbox="allow-scripts"></iframe>';
       }else{
         html+='<div class="example-actions"><button class="secondary" data-run-example="'+l.id+'-'+ei+'">▶ Выполнить пример</button><span>Результат</span></div><div class="example-out" id="ex-out-'+l.id+'-'+ei+'">'+esc(ex.out)+'</div>';
@@ -3429,6 +3447,21 @@ async function checkTask(taskId){
   const ta=document.querySelector('[data-code="'+taskId+'"]');
   const resEl=document.getElementById('res-'+taskId);
   const code=ta?ta.value:'';
+  if(lang==='cpp' && lesson.n>8 && task.structuralOnly){
+    const required=task.must||[];
+    const missing=required.filter(token=>!code.includes(token));
+    resEl.classList.remove('ok','bad');
+    if(!code.trim() || missing.length){
+      resEl.classList.add('bad');
+      resEl.textContent='В коде пока не найдена нужная конструкция'+(missing.length?': '+missing.join(', '):'.')+' Проверь условие и напиши решение полностью.';
+    }else{
+      markSolved(task, lesson, resEl);
+      resEl.textContent='Структура найдена. Это не компиляция: проверь программу в полноценном компиляторе C++.';
+    }
+    scrollToRes(taskId);
+    return;
+  }
+
   if(lang==='ts'){
     const miss=tsMustCheck(task, code);
     if(miss){
