@@ -445,7 +445,7 @@ body.focus-mode .topbar{display:none}
 </section>
 
 <section class="page" id="courses">
-  <div class="eyebrow">БИБЛИОТЕКА ЗНАНИЙ</div><h1 class="page-title">Каталог курсов</h1><p class="page-sub">Выбирай направление и двигайся от основ к собственным проектам. Главный язык — Python, второй — C++, а ещё SQL, Lua, C и TypeScript.</p>
+  <div class="eyebrow">БИБЛИОТЕКА ЗНАНИЙ</div><h1 class="page-title">Каталог курсов</h1><p class="page-sub">Выбирай направление и двигайся от основ к собственным проектам. Основные направления: Python, C++ и введение в HTML/CSS.</p>
   <div class="filters"><button class="filter active" data-filter="all">Все направления</button><button class="filter" data-filter="web">Веб-разработка</button><button class="filter" data-filter="code">Языки программирования</button></div>
   <div class="course-grid" id="catalog"></div>
 </section>
@@ -462,25 +462,13 @@ body.focus-mode .topbar{display:none}
 <section class="page" id="practice">
   <div class="eyebrow">ПРОБУЙ САМ</div><h1 class="page-title">Практика кода</h1><p class="page-sub">Песочница: выбери язык, пиши любой код и запускай его. Для Python и C++ нужен интернет при первом запуске — языки подгружаются с CDN.</p>
   <div class="filters" id="practiceLangs">
-    <button class="filter active" data-plang="js">JavaScript</button>
-    <button class="filter" data-plang="python">Python</button>
+    <button class="filter active" data-plang="python">Python</button>
     <button class="filter" data-plang="cpp">C++</button>
-    <button class="filter" data-plang="c">C</button>
-    <button class="filter" data-plang="sql">SQL</button>
-    <button class="filter" data-plang="lua">Lua</button>
-    <button class="filter" data-plang="ts">TypeScript</button>
     <button class="filter" data-plang="html">HTML / CSS</button>
   </div>
   
   <div class="editor-wrap">
-    <div class="editor-panel"><div class="editor-head"><span><span style="color:var(--red)">●</span> <span id="practiceFileName">script.js</span></span><div class="dots"><i></i><i></i><i></i></div></div><textarea id="code" spellcheck="false">const name = "Мир";
-const message = "Привет, " + name + "!";
-
-console.log(message);
-
-for (let i = 1; i <= 3; i++) {
-  console.log("Шаг " + i);
-}</textarea></div>
+    <div class="editor-panel"><div class="editor-head"><span><span style="color:var(--red)">●</span> <span id="practiceFileName">main.py</span></span><div class="dots"><i></i><i></i><i></i></div></div><textarea id="code" spellcheck="false" placeholder="Начни писать код с нуля..."></textarea></div>
     <div class="editor-panel"><div class="editor-head"><span>Результат выполнения</span><span style="color:var(--green)">● Готов</span></div><div class="output" id="output">Здесь появится результат запуска программы.</div><iframe id="practicePreview" class="html-preview" style="display:none" sandbox="allow-scripts"></iframe></div>
   </div>
   <div class="stdin-row" id="practiceStdinRow" style="display:none"><label>Ввод программы:</label><input id="practiceStdin" placeholder="каждая строка — отдельный ввод"></div>
@@ -2284,6 +2272,12 @@ TS_TRACK,
 LUA_TRACK,
 ];
 
+/* В каталоге и на главной оставляем только три основных направления. */
+for (let i = TRACKS.length - 1; i >= 0; i--) {
+  if (!['python','cpp','html'].includes(TRACKS[i].id)) TRACKS.splice(i, 1);
+}
+
+
 /* ---------- Раннеры ---------- */
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;const to=setTimeout(()=>{s.remove();rej(new Error('Превышено время загрузки '+src));},25000);s.onload=()=>{clearTimeout(to);res();};s.onerror=()=>{clearTimeout(to);rej(new Error('Не удалось загрузить '+src));};document.head.appendChild(s);});}
 const PYODIDE_URL='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
@@ -3691,7 +3685,7 @@ int main() {
   ts:TS_FREE_STARTER,
 };
 const PRACTICE_FILES={js:'script.js',python:'main.py',cpp:'main.cpp',html:'index.html',c:'main.c',sql:'query.sql',lua:'main.lua',ts:'main.ts'};
-let practiceLang='js';
+let practiceLang='python';
 document.querySelectorAll('[data-plang]').forEach(btn=>btn.addEventListener('click',()=>{
   document.querySelectorAll('[data-plang]').forEach(x=>x.classList.remove('active'));
   btn.classList.add('active');
