@@ -8,7 +8,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{--bg:#101113;--panel:#17191d;--panel2:#1d2025;--line:#2a2d33;--text:#f3f3f1;--muted:#92969f;--red:#ff5b55;--red2:#e94b45;--green:#8bd6a4;--yellow:#f0c879;--radius:18px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:block;min-height:100vh}.sidebar{position:fixed;left:0;top:0;bottom:0;width:260px;height:100vh;padding:27px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;background:#121316;z-index:60;transform:translateX(-105%);visibility:hidden;transition:transform .32s ease,visibility .32s;box-shadow:15px 0 40px #0008}.sidebar.open{transform:translateX(0);visibility:visible}.sidebar-overlay{position:fixed;inset:0;background:#0009;opacity:0;pointer-events:none;transition:opacity .3s;z-index:55}.sidebar-overlay.open{opacity:1;pointer-events:auto}.sidebar-close{margin-left:auto;width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:#bfc2c8;font-size:14px;flex:none}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 34px}.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--red);display:grid;place-items:center;color:#151515;font-weight:900;font-size:19px;box-shadow:0 7px 24px #ff5b552b}.brand-name{font-weight:800;letter-spacing:-.7px;font-size:19px}.brand-name span{color:var(--red)}.nav-label{font-size:10px;letter-spacing:1.6px;color:#686d76;font-weight:800;padding:0 12px;margin:10px 0 10px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#a7aab1;text-align:left;padding:12px 13px;border-radius:11px;display:flex;gap:12px;align-items:center;font-size:13px;font-weight:650;transition:.2s}.nav button:hover{background:#202228;color:white}.nav button.active{background:#2a2021;color:#fff}.nav button.active .nav-icon{color:var(--red)}.nav-icon{width:18px;text-align:center;font-size:16px;color:#858a94}.main{min-width:0;padding:0 42px 60px;max-width:1500px;width:100%;margin:auto}.topbar{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:34px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:#eee;font-weight:650}.top-actions{display:flex;align-items:center;gap:14px}.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:#bfc2c8}.avatar{width:37px;height:37px;border-radius:10px;background:#34373d;display:grid;place-items:center;font-size:12px;font-weight:800;border:1px solid #4a4e56}.mobile-brand{display:none}.page{display:none;animation:enter .35s ease}.page.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}.eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--red);font-weight:800}.hero{display:grid;grid-template-columns:1.35fr .8fr;gap:20px;margin-bottom:22px}.hero-main{padding:32px 34px;border:1px solid #383033;border-radius:22px;background:radial-gradient(ellipse at 90% 10%,#482625 0,transparent 43%),linear-gradient(120deg,#211a1c,#191a1e 65%);position:relative;overflow:hidden;min-height:260px}.hero-main:after{content:"</>";position:absolute;right:24px;bottom:-27px;font:700 150px 'DM Mono',monospace;color:#ffffff08;transform:rotate(-9deg);pointer-events:none}.hero-main .primary{position:relative;z-index:2}h1{font-size:clamp(29px,4vw,43px);line-height:1.1;letter-spacing:-1.8px;margin:13px 0 12px;max-width:500px}.hero-main p{font-size:13px;color:#b2afb2;max-width:420px;line-height:1.7;margin:0 0 22px}.primary{border:0;background:var(--red);color:#171313;border-radius:10px;padding:12px 17px;font-size:12px;font-weight:850;transition:.2s}.primary:hover{background:#ff7771;transform:translateY(-1px)}.secondary{border:1px solid #45474d;background:#222429;color:#eee;border-radius:10px;padding:11px 15px;font-size:12px;font-weight:750}.hero-stats{border:1px solid var(--line);border-radius:22px;padding:23px;background:var(--panel);display:flex;flex-direction:column;justify-content:space-between}.stats-heading{font-size:12px;font-weight:800}.stats-number{font-size:38px;font-weight:800;letter-spacing:-2px;margin-top:10px}.stats-number span{font-size:13px;color:var(--muted);letter-spacing:0;font-weight:600}.progress{height:6px;background:#30333a;border-radius:2px;overflow:hidden;margin:13px 0 8px}.progress i{display:block;height:100%;width:0%;background:var(--red);border-radius:2px;transition:width .6s ease}.stats-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.stats-foot b{color:var(--green)}.section-head{display:flex;justify-content:space-between;align-items:center;margin:31px 0 14px}.section-head h2{font-size:17px;letter-spacing:-.5px;margin:0}.text-link{color:var(--red);font-size:11px;font-weight:800;background:none;border:0}.continue-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px 22px}.course-meta{font-size:10px;color:var(--muted);letter-spacing:.7px;text-transform:uppercase}.continue-card h3{font-size:15px;margin:7px 0 6px}.continue-card p{font-size:11px;color:var(--muted);margin:0}.continue-right{display:flex;align-items:center;gap:20px}.mini-progress{width:110px}.mini-progress span{font-size:10px;color:var(--muted)}.mini-progress .progress{margin:7px 0 0}.play{width:42px;height:42px;border-radius:13px;border:0;background:#332223;color:var(--red);font-size:16px}.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.course{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:18px;transition:.2s}.course:hover{border-color:#555057;transform:translateY(-2px)}.course-top{display:flex;justify-content:space-between;align-items:center}.course-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:700 15px 'DM Mono';background:#24262c;color:#f1a09b}.tag{font-size:9px;color:#b9bdc5;border:1px solid #363941;padding:5px 8px;border-radius:10px}.course h3{font-size:14px;margin:16px 0 6px}.course p{font-size:11px;color:var(--muted);line-height:1.5;margin:0;min-height:34px}.course-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:17px;color:var(--muted);font-size:10px}.course-bottom b{color:#eee}.page-title{font-size:29px;letter-spacing:-1.1px;margin:8px 0}.page-sub{font-size:12px;color:var(--muted);margin:0 0 24px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filter{border:1px solid var(--line);background:var(--panel);color:#aeb1b9;border-radius:10px;padding:8px 13px;font-size:11px}.filter.active{background:#332223;border-color:#75413f;color:#ffaaa5}.editor-wrap{display:grid;grid-template-columns:1fr 1fr;gap:13px}.editor-panel{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#15171b}.editor-head{height:45px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:11px;color:#bfc2c8}.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:3px;background:#555}.editor-panel textarea{width:100%;height:270px;resize:vertical;border:0;outline:0;background:#15171b;color:#d8dce4;padding:17px;font:12px/1.8 'DM Mono',monospace;tab-size:2}.output{padding:17px;min-height:270px;color:#d8dce4;font:12px/1.7 'DM Mono',monospace;white-space:pre-wrap}.run-row{display:flex;justify-content:flex-end;gap:9px;margin-top:12px}.notice{font-size:10px;color:var(--muted);line-height:1.6;margin-top:12px}.empty-state{border:1px dashed #41444b;border-radius:16px;padding:34px;text-align:center;color:var(--muted);font-size:12px}.profile-card{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:24px;display:flex;gap:18px;align-items:center}.big-avatar{width:60px;height:60px;border-radius:18px;background:#392526;color:#ffaaa5;display:grid;place-items:center;font-size:20px;font-weight:850}.profile-card h3{margin:0 0 4px}.profile-card p{margin:0;color:var(--muted);font-size:11px}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:#292c32;border:1px solid #484c55;border-radius:12px;padding:11px 16px;font-size:12px;transition:.25s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}.menu-toggle{display:block}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:block;min-height:100vh}.sidebar{position:fixed;left:0;top:0;bottom:0;width:260px;height:100vh;padding:27px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;background:#121316;z-index:60;transform:translateX(-105%);visibility:hidden;transition:transform .32s ease,visibility .32s;box-shadow:15px 0 40px #0008}.sidebar.open{transform:translateX(0);visibility:visible}.sidebar-overlay{position:fixed;inset:0;background:#0009;opacity:0;pointer-events:none;transition:opacity .3s;z-index:55}.sidebar-overlay.open{opacity:1;pointer-events:auto}.sidebar-close{margin-left:auto;width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:#bfc2c8;font-size:14px;flex:none}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 34px}.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--red);display:grid;place-items:center;color:#151515;font-weight:900;font-size:19px;box-shadow:0 7px 24px #ff5b552b}.brand-name{font-weight:800;letter-spacing:-.7px;font-size:19px}.brand-name span{color:var(--red)}.nav-label{font-size:10px;letter-spacing:1.6px;color:#686d76;font-weight:800;padding:0 12px;margin:10px 0 10px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#a7aab1;text-align:left;padding:12px 13px;border-radius:11px;display:flex;gap:12px;align-items:center;font-size:13px;font-weight:650;transition:.2s}.nav button:hover{background:#202228;color:white}.nav button.active{background:#2a2021;color:#fff}.nav button.active .nav-icon{color:var(--red)}.nav-icon{width:18px;text-align:center;font-size:16px;color:#858a94}.main{min-width:0;padding:0 42px 60px;max-width:1500px;width:100%;margin:auto}.topbar{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:34px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:#eee;font-weight:650}.top-actions{display:flex;align-items:center;gap:14px}.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:#bfc2c8}.avatar{width:37px;height:37px;border-radius:10px;background:#34373d;display:grid;place-items:center;font-size:12px;font-weight:800;border:1px solid #4a4e56}.mobile-brand{display:none}.page{display:none;animation:enter .35s ease}.page.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}.eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--red);font-weight:800}.hero{display:grid;grid-template-columns:1.35fr .8fr;gap:20px;margin-bottom:22px}.hero-main{padding:32px 34px;border:1px solid #383033;border-radius:22px;background:#191a1e;position:relative;overflow:hidden;min-height:260px}.hero-main:after{content:"</>";position:absolute;right:24px;bottom:-27px;font:700 150px 'DM Mono',monospace;color:#ffffff08;transform:rotate(-9deg);pointer-events:none}.hero-main .primary{position:relative;z-index:2}h1{font-size:clamp(29px,4vw,43px);line-height:1.1;letter-spacing:-1.8px;margin:13px 0 12px;max-width:500px}.hero-main p{font-size:13px;color:#b2afb2;max-width:420px;line-height:1.7;margin:0 0 22px}.primary{border:0;background:var(--red);color:#171313;border-radius:10px;padding:12px 17px;font-size:12px;font-weight:850;transition:.2s}.primary:hover{background:#ff7771;transform:translateY(-1px)}.secondary{border:1px solid #45474d;background:#222429;color:#eee;border-radius:10px;padding:11px 15px;font-size:12px;font-weight:750}.hero-stats{border:1px solid var(--line);border-radius:22px;padding:23px;background:var(--panel);display:flex;flex-direction:column;justify-content:space-between}.stats-heading{font-size:12px;font-weight:800}.stats-number{font-size:38px;font-weight:800;letter-spacing:-2px;margin-top:10px}.stats-number span{font-size:13px;color:var(--muted);letter-spacing:0;font-weight:600}.progress{height:6px;background:#30333a;border-radius:2px;overflow:hidden;margin:13px 0 8px}.progress i{display:block;height:100%;width:0%;background:var(--red);border-radius:2px;transition:width .6s ease}.stats-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.stats-foot b{color:var(--green)}.section-head{display:flex;justify-content:space-between;align-items:center;margin:31px 0 14px}.section-head h2{font-size:17px;letter-spacing:-.5px;margin:0}.text-link{color:var(--red);font-size:11px;font-weight:800;background:none;border:0}.continue-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px 22px}.course-meta{font-size:10px;color:var(--muted);letter-spacing:.7px;text-transform:uppercase}.continue-card h3{font-size:15px;margin:7px 0 6px}.continue-card p{font-size:11px;color:var(--muted);margin:0}.continue-right{display:flex;align-items:center;gap:20px}.mini-progress{width:110px}.mini-progress span{font-size:10px;color:var(--muted)}.mini-progress .progress{margin:7px 0 0}.play{width:42px;height:42px;border-radius:13px;border:0;background:#332223;color:var(--red);font-size:16px}.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.course{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:18px;transition:.2s}.course:hover{border-color:#555057;transform:translateY(-2px)}.course-top{display:flex;justify-content:space-between;align-items:center}.course-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:700 15px 'DM Mono';background:#24262c;color:#f1a09b}.tag{font-size:9px;color:#b9bdc5;border:1px solid #363941;padding:5px 8px;border-radius:10px}.course h3{font-size:14px;margin:16px 0 6px}.course p{font-size:11px;color:var(--muted);line-height:1.5;margin:0;min-height:34px}.course-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:17px;color:var(--muted);font-size:10px}.course-bottom b{color:#eee}.page-title{font-size:29px;letter-spacing:-1.1px;margin:8px 0}.page-sub{font-size:12px;color:var(--muted);margin:0 0 24px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filter{border:1px solid var(--line);background:var(--panel);color:#aeb1b9;border-radius:10px;padding:8px 13px;font-size:11px}.filter.active{background:#332223;border-color:#75413f;color:#ffaaa5}.editor-wrap{display:grid;grid-template-columns:1fr 1fr;gap:13px}.editor-panel{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#15171b}.editor-head{height:45px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:11px;color:#bfc2c8}.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:3px;background:#555}.editor-panel textarea{width:100%;height:270px;resize:vertical;border:0;outline:0;background:#15171b;color:#d8dce4;padding:17px;font:12px/1.8 'DM Mono',monospace;tab-size:2}.output{padding:17px;min-height:270px;color:#d8dce4;font:12px/1.7 'DM Mono',monospace;white-space:pre-wrap}.run-row{display:flex;justify-content:flex-end;gap:9px;margin-top:12px}.notice{font-size:10px;color:var(--muted);line-height:1.6;margin-top:12px}.empty-state{border:1px dashed #41444b;border-radius:16px;padding:34px;text-align:center;color:var(--muted);font-size:12px}.profile-card{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:24px;display:flex;gap:18px;align-items:center}.big-avatar{width:60px;height:60px;border-radius:18px;background:#392526;color:#ffaaa5;display:grid;place-items:center;font-size:20px;font-weight:850}.profile-card h3{margin:0 0 4px}.profile-card p{margin:0;color:var(--muted);font-size:11px}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:#292c32;border:1px solid #484c55;border-radius:12px;padding:11px 16px;font-size:12px;transition:.25s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}.menu-toggle{display:block}
 .hero-code{margin-top:20px;font:12px/1.7 'DM Mono',monospace;color:var(--green);background:#00000040;border:1px solid #2a2d33;border-radius:10px;padding:11px 14px;min-height:42px;max-width:430px;position:relative;z-index:1}
 .caret{display:inline-block;width:8px;height:14px;background:var(--red);vertical-align:-2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -51,7 +51,7 @@ body{background:#0b0c0e}
 .brand-name span{color:#aeb4bb}
 .nav button.active{background:#202328;color:#f2f3f4}
 .nav button.active .nav-icon,.eyebrow,.text-link{color:#b6bbc1}
-.hero-main{background:linear-gradient(135deg,#171a1e 0%,#111316 72%);border-color:#292e34}
+.hero-main{background:#171a1e;border-color:#292e34}
 .hero-main:after{color:#ffffff07}
 .primary{background:#d5d8dc;color:#111315}
 .primary:hover{background:#eceef0}
@@ -246,6 +246,64 @@ body.focus-mode .topbar{display:none}
   *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0ms !important;transition-duration:.01ms !important}
   .reveal,.hero-anim{opacity:1;transform:none}
   .page{animation:none}
+}
+</style>
+
+<style id="kodlab-learning-ux">
+@media (min-width:701px){
+  .sidebar{transform:translateX(0);visibility:visible;width:244px;box-shadow:none}
+  .sidebar-close,.menu-toggle,.sidebar-overlay{display:none!important}
+  .main{width:calc(100% - 244px);max-width:1500px;margin-left:244px;margin-right:0;padding-left:42px;padding-right:42px}
+}
+@media (max-width:1000px) and (min-width:701px){
+  .sidebar{width:218px}
+  .main{width:calc(100% - 218px);margin-left:218px;padding-left:24px;padding-right:24px}
+}
+@media (max-width:700px){
+  .sidebar{transform:translateX(-105%);visibility:hidden;box-shadow:15px 0 40px #0008}
+  .sidebar.open{transform:translateX(0);visibility:visible}
+  .main{width:100%;margin:0;padding:0 17px 40px}
+  .sidebar-close,.menu-toggle{display:block!important}
+}
+.lesson-body{padding-top:6px}
+.lesson p,.lesson ul{font-size:15px;line-height:1.82;color:#c9cdd3}
+.lesson h4{font-size:17px;line-height:1.35;margin:0 0 8px;color:#eef0f2;letter-spacing:-.25px}
+.theory-content{max-width:860px}
+.theory-step{padding:17px 0 14px;border-bottom:1px solid #25292e}
+.theory-step:last-child{border-bottom:0}
+.theory-step p{max-width:78ch;margin:8px 0}
+.theory-step li{margin:6px 0}
+.lesson-block-title{font-size:18px;font-weight:800;letter-spacing:-.3px;margin:20px 0 6px;color:#eceeef}
+.use-block{margin:12px 0 20px;padding:14px 16px;background:#171c1a;border:1px solid #303b34;border-radius:12px}
+.use-title{font-size:12px;color:#b8c3ba;letter-spacing:.5px;font-weight:800;margin-bottom:6px}
+.use-block p{margin:0;color:#d4d8d4}
+.mini-block{margin:20px 0;padding:16px;border-radius:12px}
+.practice-intro{margin:22px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+.practice-intro-title{font-size:18px;font-weight:800;color:#eceeef}
+.practice-intro p{font-size:14px;color:var(--muted);margin:5px 0 0}
+.example-result-label,.task-editor-label{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:800;margin:10px 0 5px}
+.example-out{font-size:13px;min-height:42px}
+.task{padding-top:18px}
+.task-title{font-size:15px;margin-bottom:5px}
+.task>p{font-size:14px}
+.task-tabs{gap:8px;flex-wrap:wrap}
+.ttab,.secondary,.primary,.lesson-toggle,.focus-back,.ttrack,.filter,.play,.icon-btn{min-height:40px}
+.ttab{padding:9px 13px}
+.task textarea{min-height:130px;font-size:13px;line-height:1.75}
+.run-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.run-row button{min-height:42px}
+@media(max-width:700px){
+  .lesson{padding:16px}
+  .lesson-body{padding-top:8px}
+  .lesson p,.lesson ul,.use-block p,.practice-intro p{font-size:14px}
+  .lesson h4{font-size:16px}
+  .task textarea{min-height:150px}
+  .task-tabs .ttab{flex:1 1 auto}
+  .run-row button{flex:1 1 auto}
+  .track-map{padding:9px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .sidebar,.sidebar-overlay,.page,.lesson,.course,.primary,.secondary{transition:none!important;animation:none!important}
 }
 </style>
 </head>
@@ -713,25 +771,21 @@ local guess = io.read("*n")
 ]};
 const TRACK_C={id:'c',name:'C',icon:'C',tag:'Начальный уровень',category:'code',hours:'6 уроков · 3–4 часа',desc:'Первый язык из семьи C: строгий, быстрый и честный. printf, типы, ввод, условия, циклы, функции и массивы — и своя игра «Угадай число».',lessons:[
 {id:'c-1',n:1,title:'Первая программа на C',use:'C — язык, на котором написаны операционные системы, игры и почти всё, что работает быстро: от драйверов до движков. Первая программа — это «Hello, world!», с которого начинали все программисты.',mini:{t:'Визитка',d:'Выведи о себе три строки: имя, город и любимое занятие. Поменяй текст на свой — программа сразу станет твоей.',code:`#include <stdio.h>
-#include <iostream>
-using namespace std;
 int main() {
-    cout << "Меня зовут Миша" << endl;
-    cout << "Я из Кемерово" << endl;
+    printf("Menya zovut Misha\\n");
+    printf("Ya iz Kemerovo\\n");
     printf("%d\\n", 13);
     // Добавь ещё одну строку: любимое занятие
     return 0;
-}`},theory:`<h4>Что такое C</h4><p>C — один из самых старых и самых важных языков программирования. Ему больше 50 лет, а на нём до сих пор пишут операционные системы, игры и программы, где важна скорость. C строже Python: здесь нужно указывать типы переменных, а каждая команда заканчивается точкой с запятой. Зато C учит думать точно: компьютер выполняет ровно то, что написано.</p><h4>Разбираем первую программу</h4><p>Каждая программа на C начинается со строки <b>#include &lt;stdio.h&gt;</b> — она подключает библиотеку для ввода и вывода. Дальше <b>int main() { ... }</b> — главная функция, с неё начинается выполнение. Внутри — команды, каждая заканчивается точкой с запятой. А <b>return 0;</b> в конце означает «программа закончилась без ошибок».</p><h4>Команда printf</h4><p>Вывод на экран делает <b>printf</b> — «print formatted», то есть «вывести с форматированием». В кавычках пишут текст, а <b>\\n</b> внутри кавычек — это перевод строки: после него следующий вывод начнётся с новой строки. Чтобы вывести число, используют подстановку <b>%d</b>: printf("%d\\n", 2 + 3) сначала считает 2 + 3, а потом выводит 5. Знак %d — это «дырка», куда вставляется целое число.</p><h4>Честно про запуск</h4><p>Здесь используется упрощённый запуск для учебных примеров (интерпретатор JSCPP прямо в браузере). Он понимает основы C — ввод-вывод, переменные, условия, циклы, массивы, функции, — но это не полный компилятор. Есть одна особенность, которую важно знать сразу: в этом запуске <b>printf не понимает русские буквы</b> в кавычках — получится ошибка. Поэтому русский текст мы выводим командой <b>cout</b> из библиотеки &lt;iostream&gt; — она с кириллицей работает отлично. В настоящем компиляторе printf справляется с русским текстом сам, а здесь мы просто используем обе команды вместе: числа и форматирование — printf, русский текст — cout. Для учёбы этого достаточно.</p><h4>Пример из жизни</h4><p>Программа на C — как инструкция к сборке мебели: каждый шаг пронумерован, ничего лишнего, и если пропустить шаг, ничего не соберётся. Python в этом смысле — как рассказ другу: можно говорить свободнее. C требует точности, но за это даёт скорость.</p><h4>Типичные ошибки</h4><ul><li><b>Забыли точку с запятой</b>: в C каждая команда заканчивается ;. Без неё — ошибка.</li><li><b>Забыли #include &lt;stdio.h&gt;</b>: без него printf не работает.</li><li><b>Русский текст в printf</b>: printf("Привет") в упрощённом запуске даст ошибку. Русский текст — только через cout.</li><li><b>Пробел после запятой в printf пропадает</b>: printf("%d, %d", 1, 2) выведет «1,2» без пробела — упрощённый запуск убирает пробелы после запятых. Если пробел нужен — выводи через cout.</li><li><b>Забыли return 0;</b>: в этом запуске main без return 0 не завершается — всегда пиши его в конце.</li><li><b>Кавычки не те</b>: текст — в двойных кавычках ". Одинарные ' — только для одного символа (об этом — в уроке 2).</li></ul><h4>Запомни</h4><p>#include &lt;stdio.h&gt; — подключить ввод-вывод. int main() — начало программы. printf("...\\n") — вывести, %d — вставить целое число. Русский текст — через cout. Каждая команда — с точкой с запятой, в конце — return 0;</p>`,examples:[{code:`#include <stdio.h>
-#include <iostream>
-using namespace std;
+}`},theory:`<h4>Что такое C</h4><p>C — один из самых старых и самых важных языков программирования. Ему больше 50 лет, а на нём до сих пор пишут операционные системы, игры и программы, где важна скорость. C строже Python: здесь нужно указывать типы переменных, а каждая команда заканчивается точкой с запятой. Зато C учит думать точно: компьютер выполняет ровно то, что написано.</p><h4>Разбираем первую программу</h4><p>Каждая программа на C начинается со строки <b>#include &lt;stdio.h&gt;</b> — она подключает библиотеку для ввода и вывода. Дальше <b>int main() { ... }</b> — главная функция, с неё начинается выполнение. Внутри — команды, каждая заканчивается точкой с запятой. А <b>return 0;</b> в конце означает «программа закончилась без ошибок».</p><h4>Команда printf</h4><p>Вывод на экран делает <b>printf</b> — «print formatted», то есть «вывести с форматированием». В кавычках пишут текст, а <b>\\n</b> внутри кавычек — это перевод строки: после него следующий вывод начнётся с новой строки. Чтобы вывести число, используют подстановку <b>%d</b>: printf("%d\\n", 2 + 3) сначала считает 2 + 3, а потом выводит 5. Знак %d — это «дырка», куда вставляется целое число.</p><h4>Ограничения учебного запуска</h4><p>Для запуска C-кода в браузере используется JSCPP — компактный учебный интерпретатор. Это не полноценный промышленный компилятор C, поэтому курс опирается на базовый поднабор языка: stdio.h, main, printf, scanf, переменные, условия, циклы, массивы и функции. В заданиях используется латинский текст: отображение кириллицы ограничено возможностями интерпретатора. В настоящей разработке программы на C собирают полноценными компиляторами, например GCC или Clang.</p><h4>Пример из жизни</h4><p>Программа на C — как инструкция к сборке мебели: каждый шаг пронумерован, ничего лишнего, и если пропустить шаг, ничего не соберётся. Python в этом смысле — как рассказ другу: можно говорить свободнее. C требует точности, но за это даёт скорость.</p><h4>Типичные ошибки</h4><ul><li><b>Забыли точку с запятой</b>: в C каждая команда заканчивается ;. Без неё — ошибка.</li><li><b>Забыли #include &lt;stdio.h&gt;</b>: без него printf не работает.</li><li><b>Ограничения учебного интерпретатора</b>: если пример работает не так, как ожидается, проверь, не использована ли возможность вне учебного поднабора JSCPP.</li><li><b>Пробел после запятой в printf пропадает</b>: printf("%d, %d", 1, 2) выведет «1,2» без пробела — упрощённый запуск убирает пробелы после запятых. Если нужен пробел, добавь его в строку формата: printf("%d, %d\\n", a, b).</li><li><b>Забыли return 0;</b>: в этом запуске main без return 0 не завершается — всегда пиши его в конце.</li><li><b>Кавычки не те</b>: текст — в двойных кавычках ". Одинарные ' — только для одного символа (об этом — в уроке 2).</li></ul><h4>Запомни</h4><p>#include &lt;stdio.h&gt; — подключить ввод-вывод. int main() — начало программы. printf("...\\n") — вывести, %d — вставить целое число. Для вывода используй printf; учебные строки записаны латиницей. Каждая команда — с точкой с запятой, в конце — return 0;</p>`,examples:[{code:`#include <stdio.h>
 int main() {
     printf("Hello C!\\n");
     printf("%d\\n", 2 + 3);
-    cout << "Привет, КодЛаб!" << endl;
+    printf("Privet, KodLab!\\n");
     return 0;
 }`,out:`Hello C!
 5
-Привет, КодЛаб!`}],tasks:[
+Privet, KodLab!`}],tasks:[
 {id:'c-1-1',n:1,title:'Привет, C!',desc:'Выведи текст «Hello C!» через printf.',starter:`#include <stdio.h>
 int main() {
     // Выведи «Hello C!»
@@ -742,12 +796,10 @@ int main() {
     // Выведи 2 + 3
     return 0;
 }`,expected:'5',hint:'printf("%d\\n", 2 + 3);'},
-{id:'c-1-3',n:3,title:'Привет по-русски',desc:'Выведи текст «Привет, КодЛаб!» — русский текст выводим через cout.',starter:`#include <iostream>
-using namespace std;
-int main() {
+{id:'c-1-3',n:3,title:'Привет по-русски',desc:'Выведи текст «Привет, КодЛаб!» — для вывода используем printf и латинский текст.',starter:`int main() {
     // Выведи «Привет, КодЛаб!»
     return 0;
-}`,expected:'Привет, КодЛаб!',hint:'cout << "Привет, КодЛаб!" << endl;'}
+}`,expected:'Privet, KodLab!',hint:'printf("Privet, KodLab!\\n");'}
 ]},
 {id:'c-2',n:2,title:'Переменные и типы, ввод (scanf)',use:'Переменные — как ячейки в таблице: в игре это здоровье и счёт персонажа, в магазине — цена и остаток товара, в банковском приложении — баланс на карте. А ввод scanf — это уши программы: через него пользователь вводит числа для калькулятора или ответ в тесте.',mini:{t:'Калькулятор сдачи',d:'Посчитай сдачу: цена товара 250, покупатель дал 500. Поменяй цену и сумму — и калькулятор посчитает заново.',code:`#include <stdio.h>
 int main() {
@@ -786,60 +838,50 @@ int main() {
 }`,stdin:'14',expected:'15',hint:'scanf("%d", &age);\nprintf("%d\\n", age + 1);'}
 ]},
 {id:'c-3',n:3,title:'Условия if / else',use:'Условия принимают решения за нас: если на карте хватает денег — оплата проходит, если пароль неверный — вход запрещён, если на улице дождь — приложение советует взять зонт.',mini:{t:'Проверка возраста',d:'Проверь возраст: с 14 лет можно оформить самозанятость с согласия родителей, а раньше — нет. Проверь оба варианта, поменяв число.',code:`#include <stdio.h>
-#include <iostream>
-using namespace std;
 int main() {
     int age = 13;
     if (age >= 14) {
-        cout << "Можно оформить самозанятость" << endl;
+        printf("Mozhno oformit samozanyatost\\n");
     } else {
-        cout << "Пока рано" << endl;
+        printf("Poka rano\\n");
     }
     // Поменяй возраст на 14 и проверь второй вариант
     return 0;
 }`},theory:`<h4>Зачем нужны условия</h4><p>Пока что программы делали одно и то же при каждом запуске. Условие позволяет программе самой решать: если правда — сделать одно, если нет — другое. Слово <b>if</b> («если») проверяет утверждение, а слово <b>else</b> («иначе») говорит, что делать, когда утверждение неверно. Это как развилка на дороге: программа выбирает путь в зависимости от ситуации.</p><h4>Как пишется условие</h4><p>Конструкция выглядит так: <b>if (n &gt; 5) { ... } else { ... }</b>. Условие — в круглых скобках, а команды — в фигурных скобках. Фигурные скобки показывают, какие строки относятся к if, а какие — к else. В C отступы — только для красоты, главное — скобки. Но отступы всё равно ставь: так код читается легче.</p><h4>Операторы сравнения</h4><p>Для проверки используют операторы сравнения: &gt; — больше, &lt; — меньше, &gt;= — больше или равно, &lt;= — меньше или равно, == — равно, != — не равно. Важно: один знак = присваивает значение, а два == сравнивают. Ошибка «один знак вместо двух» — самая частая у новичков: if (age = 14) — это не проверка, а попытка присвоить, и программа сделает не то.</p><h4>Несколько условий: else if</h4><p>Если вариантов больше двух, используют <b>else if</b> — «а если»: if (score &gt;= 90) — «отлично», else if (score &gt;= 70) — «хорошо», else — «нужно подтянуть». Компьютер проверяет сверху вниз и выполняет только первый верный вариант, а остальные пропускает.</p><h4>Остаток от деления и чётность</h4><p>Оператор % возвращает остаток от деления. Чётное число делится на 2 без остатка: 8 % 2 == 0 — правда, а 7 % 2 == 0 — неправда (остаток 1). Поэтому проверка x % 2 == 0 — стандартный способ узнать, чётное число или нет.</p><h4>Пример из жизни</h4><p>Условие — как правило в игре: «если у тебя больше 5 очков — ты прошёл уровень, иначе — попробуй ещё раз». Программа не знает заранее, сколько очков наберёт игрок, поэтому проверяет это в момент игры.</p><h4>Типичные ошибки</h4><ul><li><b>Один знак = вместо ==</b>: if (age = 14) — ошибка, нужно if (age == 14).</li><li><b>Забыл фигурные скобки</b>: без них к if относится только одна строка, а остальные выполнятся всегда.</li><li><b>Точка с запятой после if</b>: if (n &gt; 5); — эта точка с запятой «съедает» условие, и код в скобках выполнится всегда.</li><li><b>Сравниваешь не то</b>: проверяй именно то, что нужно, — например, age &gt;= 14, а не age &gt; 14, если 14 тоже подходит.</li></ul><h4>Запомни</h4><p>if проверяет, else — «иначе», else if — «а если». Условие — в круглых скобках, команды — в фигурных. == сравнивает, = присваивает. x % 2 == 0 — проверка на чётность.</p>`,examples:[{code:`#include <stdio.h>
-#include <iostream>
-using namespace std;
 int main() {
     int n = 8;
     if (n > 5) {
-        cout << "Больше пяти" << endl;
+        printf("Bolshe pyati\\n");
     } else {
-        cout << "Мало" << endl;
+        printf("Malo\\n");
     }
     int x = 7;
     if (x % 2 == 0) {
-        cout << "Чётное" << endl;
+        printf("Chyotnoe\\n");
     } else {
-        cout << "Нечётное" << endl;
+        printf("Nechyotnoe\\n");
     }
     return 0;
-}`,out:`Больше пяти
-Нечётное`}],tasks:[
+}`,out:`Bolshe pyati
+Nechyotnoe`}],tasks:[
 {id:'c-3-1',n:1,title:'Больше пяти?',desc:'n = 10. Если n больше 5 — выведи «Больше пяти», иначе — «Мало».',starter:`#include <stdio.h>
-#include <iostream>
-using namespace std;
 int main() {
     int n = 10;
     // if (n > 5) ... else ...
     return 0;
-}`,expected:'Больше пяти',hint:'if (n > 5) {\n    cout << "Больше пяти" << endl;\n} else {\n    cout << "Мало" << endl;\n}'},
+}`,expected:'Bolshe pyati',hint:'if (n > 5) {\n    printf("Bolshe pyati\\n");\n} else {\n    printf("Malo\\n");\n}'},
 {id:'c-3-2',n:2,title:'Можно или рано',desc:'age = 13. Если age больше или равно 14 — выведи «Можно», иначе — «Рано».',starter:`#include <stdio.h>
-#include <iostream>
-using namespace std;
 int main() {
     int age = 13;
     // if (age >= 14) ... else ...
     return 0;
-}`,expected:'Рано',hint:'if (age >= 14) {\n    cout << "Можно" << endl;\n} else {\n    cout << "Рано" << endl;\n}'},
+}`,expected:'Rano',hint:'if (age >= 14) {\n    printf("Mozhno\\n");\n} else {\n    printf("Rano\\n");\n}'},
 {id:'c-3-3',n:3,title:'Чётное или нечётное',desc:'x = 7. Если x чётное — выведи «Чётное», иначе — «Нечётное».',starter:`#include <stdio.h>
-#include <iostream>
-using namespace std;
 int main() {
     int x = 7;
     // Проверь остаток от деления на 2: x % 2 == 0
     return 0;
-}`,expected:'Нечётное',hint:'if (x % 2 == 0) {\n    cout << "Чётное" << endl;\n} else {\n    cout << "Нечётное" << endl;\n}'}
+}`,expected:'Nechyotnoe',hint:'if (x % 2 == 0) {\n    printf("Chyotnoe\\n");\n} else {\n    printf("Nechyotnoe\\n");\n}'}
 ]},
 {id:'c-4',n:4,title:'Циклы for и while',use:'Циклы делают одно и то же много раз: лента новостей подгружает посты, игра пересчитывает кадры 60 раз в секунду, а будильник проверяет время каждую минуту.',mini:{t:'Таблица умножения',d:'Выведи таблицу умножения на 3 от 1 до 5, а потом сделай такую же для числа 7.',code:`#include <stdio.h>
 int main() {
@@ -849,11 +891,9 @@ int main() {
     // Сделай такую же таблицу для числа 7
     return 0;
 }`},theory:`<h4>Зачем нужны циклы</h4><p>Цикл повторяет одни и те же команды много раз, чтобы не писать одно и то же сто раз. Нужно вывести числа от 1 до 100? Без цикла — сто строк printf, с циклом — три строки. Цикл — это способ сказать компьютеру: «делай это, пока не закончатся повторения».</p><h4>Цикл for</h4><p>Самый частый цикл в C — <b>for</b>. Запись for (int i = 1; i &lt;= 5; i++) означает: «перебирай i от 1 до 5». Внутри круглых скобок три части через точку с запятой: <b>начало</b> (int i = 1 — создать счётчик), <b>условие</b> (i &lt;= 5 — пока оно верно, цикл продолжается), <b>шаг</b> (i++ — увеличить i на 1 после каждого круга). Запись i++ — это сокращение для i = i + 1.</p><h4>Как это работает шаг за шагом</h4><p>Возьмём for (int i = 1; i &lt;= 3; i++). Сначала i = 1, условие 1 &lt;= 3 верно — выполняется тело цикла, printf выводит 1. Потом i++ делает i = 2, условие верно — выводит 2. Потом i = 3 — выводит 3. Потом i++ делает i = 4, условие 4 &lt;= 3 уже неверно — цикл заканчивается. Обрати внимание: здесь i &lt;= 5, а не i &lt; 5 — в C верхнюю границу пишут явно, и число 5 входит в перебор.</p><h4>Суммирование в цикле</h4><p>Частый приём — накапливать результат в переменной. Создаёшь sum = 0 до цикла, а внутри цикла пишешь sum += i — каждый раз прибавляешь очередное число. После цикла в sum лежит сумма всех чисел. Это как копилка: кладёшь по монетке, а в конце считаешь, сколько накопилось. Запись sum += i — сокращение для sum = sum + i.</p><h4>Цикл while</h4><p>Второй вид цикла — <b>while</b>: «повторяй, пока условие верно». Например, while (n &gt; 0) печатает n и уменьшает его на 1. Цикл while опасен тем, что если условие никогда не станет ложным, цикл будет крутиться вечно — это называется бесконечный цикл. Поэтому внутри while обязательно должно быть что-то, что меняет условие: n-- или другая команда.</p><h4>Пример из жизни</h4><p>Цикл for — как раздача тетрадей в классе: «каждому по одной» — одно и то же действие для каждого ученика. А суммирование в цикле — как подсчёт денег в копилке: открываешь, достаёшь по монетке и складываешь.</p><h4>Типичные ошибки</h4><ul><li><b>Перепутал &lt; и &lt;=</b>: for (i = 1; i &lt; 5; i++) даст 1, 2, 3, 4 — без пятёрки. Нужно i &lt;= 5, если пятёрка нужна.</li><li><b>Забыл i++</b>: без шага счётчик не меняется, и цикл for крутится вечно.</li><li><b>Бесконечный while</b>: while (n &gt; 0) без n-- внутри — страница зависнет. Всегда проверяй, что условие когда-нибудь станет ложным.</li><li><b>Точка с запятой после for</b>: for (i = 1; i &lt;= 5; i++); — цикл выполнится «вхолостую», а тело после него — один раз.</li></ul><h4>Запомни</h4><p>for (начало; условие; шаг) — цикл с известным числом повторений. i++ — увеличить на 1, sum += i — прибавить к сумме. while — «пока условие верно», внутри обязательно меняй условие.</p>`,examples:[{code:`#include <stdio.h>
-#include <iostream>
-using namespace std;
 int main() {
     for (int i = 1; i <= 3; i++) {
-        cout << "Повтор " << i << endl;
+        printf("Povtor %d\n", i);
     }
     int sum = 0;
     for (int i = 1; i <= 10; i++) {
@@ -861,9 +901,9 @@ int main() {
     }
     printf("%d\\n", sum);
     return 0;
-}`,out:`Повтор 1
-Повтор 2
-Повтор 3
+}`,out:`Povtor 1
+Povtor 2
+Povtor 3
 55`}],tasks:[
 {id:'c-4-1',n:1,title:'Числа от 1 до 5',desc:'Выведи числа от 1 до 5 — каждое с новой строки — циклом for.',starter:`#include <stdio.h>
 int main() {
@@ -896,20 +936,18 @@ int main() {
     // Добавь функцию mul для умножения и выведи её результат
     return 0;
 }`},theory:`<h4>Зачем нужны функции</h4><p>Функция — это кусок кода с именем, который делает одно дело. Вместо того чтобы десять раз писать одни и те же строки, ты один раз пишешь функцию, а дальше просто вызываешь её по имени. Функции делают программу короче, понятнее и надёжнее: ошибку исправляешь в одном месте, а работает везде.</p><h4>Как пишется функция</h4><p>Функция состоит из трёх частей: <b>тип результата</b>, <b>имя</b> и <b>параметры в круглых скобках</b>. Например, int add(int a, int b) — «функция add возвращает целое число и принимает два целых числа a и b». Внутри фигурных скобок — команды, а <b>return</b> возвращает результат тому, кто вызвал функцию. Функцию пишут <b>до main</b>, а вызывают внутри main: add(5, 7) вернёт 12.</p><h4>Как это работает шаг за шагом</h4><p>Разберём printf("%d\\n", add(5, 7));. Сначала вызывается add(5, 7): числа 5 и 7 попадают в параметры a и b. Внутри функции считается a + b = 12, и return 12 возвращает это значение обратно. Потом printf получает 12 и выводит его. Функция — как калькулятор: кладёшь числа, получаешь ответ.</p><h4>Функции без результата: void</h4><p>Не все функции что-то возвращают. Если функция просто что-то делает — например, печатает приветствие, — её тип пишут <b>void</b> («пусто»): void greet() { ... }. У такой функции нет return с числом — она просто выполняет команды и заканчивается. Вызывают её так же по имени: greet();.</p><h4>Параметры и аргументы</h4><p>Числа в скобках при описании функции называются <b>параметрами</b> (int a, int b), а числа при вызове — <b>аргументами</b> (add(5, 7)). Аргументы подставляются в параметры по порядку: первый — в первый, второй — во второй. Поэтому add(5, 7) и add(7, 5) для сложения дадут одно и то же, а для вычитания — разное.</p><h4>Пример из жизни</h4><p>Функция — как рецепт в кулинарной книге: один раз записан, а готовят по нему много раз. Параметры — это ингредиенты: тот же рецепт с другими продуктами даст другое блюдо. А main — это повар, который вызывает рецепты по очереди.</p><h4>Типичные ошибки</h4><ul><li><b>Функция после main</b>: в C функцию нужно описать до того места, где её вызывают. Пиши свои функции выше main.</li><li><b>Забыл return</b>: функция int без return не вернёт значение — будет ошибка или мусор.</li><li><b>Перепутал порядок аргументов</b>: sub(5, 7) — это 5 − 7 = −2, а не 2. Порядок важен.</li><li><b>Вызвал функцию, но не использовал результат</b>: add(5, 7); без printf ничего не покажет — результат нужно вывести или сохранить в переменную.</li></ul><h4>Запомни</h4><p>Функция: тип, имя, параметры. return возвращает результат. void — функция без результата. Функции пишут до main, вызывают по имени с аргументами в скобках.</p>`,examples:[{code:`#include <stdio.h>
-#include <iostream>
-using namespace std;
 int add(int a, int b) {
     return a + b;
 }
 void greet() {
-    cout << "Привет, Alex!" << endl;
+    printf("Privet, Alex!\\n");
 }
 int main() {
     printf("%d\\n", add(5, 7));
     greet();
     return 0;
 }`,out:`12
-Привет, Alex!`}],tasks:[
+Privet, Alex!`}],tasks:[
 {id:'c-5-1',n:1,title:'Сложение через функцию',desc:'Напиши функцию add(int a, int b), которая возвращает a + b, и выведи add(5, 7).',starter:`#include <stdio.h>
 int add(int a, int b) {
     // Верни a + b
@@ -919,60 +957,52 @@ int main() {
     return 0;
 }`,expected:'12',hint:'int add(int a, int b) {\n    return a + b;\n}'},
 {id:'c-5-2',n:2,title:'Приветствие-функция',desc:'Напиши функцию void greet(), которая выводит «Привет, Alex!», и вызови её в main.',starter:`#include <stdio.h>
-#include <iostream>
-using namespace std;
 void greet() {
     // Выведи «Привет, Alex!»
 }
 int main() {
     greet();
     return 0;
-}`,expected:'Привет, Alex!',hint:'void greet() {\n    cout << "Привет, Alex!" << endl;\n}'},
+}`,expected:'Privet, Alex!',hint:'void greet() {\n    printf("Privet, Alex!\\n");\n}'},
 {id:'c-5-3',n:3,title:'Чётное или нет — через функцию',desc:'Напиши функцию void checkEven(int x), которая выводит «Чётное», если x чётное, и «Нечётное» — если нет. Вызови её с числом 8.',starter:`#include <stdio.h>
-#include <iostream>
-using namespace std;
 void checkEven(int x) {
     // if (x % 2 == 0) ... else ...
 }
 int main() {
     checkEven(8);
     return 0;
-}`,expected:'Чётное',hint:'void checkEven(int x) {\n    if (x % 2 == 0) {\n        cout << "Чётное" << endl;\n    } else {\n        cout << "Нечётное" << endl;\n    }\n}'}
+}`,expected:'Chyotnoe',hint:'void checkEven(int x) {\n    if (x % 2 == 0) {\n        printf("Chyotnoe\\n");\n    } else {\n        printf("Nechyotnoe\\n");\n    }\n}'}
 ]},
 {id:'c-6',n:6,title:'Массивы, строки и игра «Угадай число»',use:'Массивы хранят списки: оценки в дневнике, товары в корзине, игроков в команде. Строки — это весь текст вокруг: сообщения, имена, названия. А игра «Угадай число» — первая настоящая программа, в которой есть всё сразу: ввод, условия, цикл и функции.',mini:{t:'Угадай число',d:'Компьютер загадал число 7, а игрок угадывает его с подсказками «больше» и «меньше». Это твой первый мини-проект на C — собери его целиком.',code:`#include <stdio.h>
-#include <iostream>
-using namespace std;
 int main() {
     int secret = 7;
     int guess = 0;
-    cout << "Я загадал число от 1 до 10. Угадай!" << endl;
+    printf("Ya zagadal chislo ot 1 do 10. Ugaday!\\n");
     do {
         scanf("%d", &guess);
         if (guess < secret) {
-            cout << "Загаданное число больше" << endl;
+            printf("Zagadannoe chislo bolshe\\n");
         } else if (guess > secret) {
-            cout << "Загаданное число меньше" << endl;
+            printf("Zagadannoe chislo menshe\\n");
         }
     } while (guess != secret);
-    cout << "Угадал!" << endl;
+    printf("Ugadal!\\n");
     // Поменяй secret и попробуй угадать снова
     return 0;
-}`},theory:`<h4>Массив — список в одной коробке</h4><p>Массив — это несколько значений одного типа под одним именем: int scores[5] = {5, 4, 5, 3, 4};. Каждое значение лежит в своей ячейке, а номер ячейки называется <b>индексом</b>. Индексы начинаются с нуля: scores[0] — первая оценка (5), scores[1] — вторая (4), scores[4] — последняя. Чтобы узнать, сколько ячеек в массиве, используют sizeof: sizeof(scores) / sizeof(scores[0]) даст 5.</p><h4>Как это работает шаг за шагом</h4><p>Разберём int arr[3] = {10, 20, 30}; printf("%d\\n", arr[1]);. Создаётся массив из трёх ячеек: в нулевой лежит 10, в первой — 20, во второй — 30. Запись arr[1] берёт значение из ячейки с индексом 1 — это 20. Оно и выводится. А чтобы пройти по всем ячейкам, используют цикл for от 0 до 2 — и складывают, ищут или выводят всё подряд.</p><h4>Строка — массив символов</h4><p>Текст в C — это массив символов: char s[] = "CodeLab";. Это «строка» из 7 букв плюс невидимый нулевой символ в конце, который отмечает конец текста. Длину такой строки считает функция <b>strlen()</b> из библиотеки &lt;string.h&gt;: strlen(s) вернёт 7. А отдельный символ берут по индексу, как в массиве: s[0] — первая буква 'C', s[3] — четвёртая 'L'.</p><h4>Важное ограничение</h4><p>Упрощённый запуск (JSCPP) не понимает русские буквы в переменных типа char: символ char — это один байт, а русская буква занимает два байта и «не помещается». Поэтому в этом уроке работаем с латинскими словами в переменных, а русский текст выводим только через cout — он с кириллицей работает отлично. В настоящем компиляторе таких ограничений нет.</p><h4>Собираем игру «Угадай число»</h4><p>Игра собирается из всего, что ты уже знаешь. Компьютер загадывает число: int secret = 7;. Игрок вводит догадку через scanf. Цикл <b>do { ... } while (guess != secret);</b> повторяет попытки, пока не угадано: do — «сделай», while — «пока». Внутри — условия: если догадка меньше загаданного, программа подсказывает «больше», если больше — «меньше». Когда догадка совпала, цикл заканчивается, и программа поздравляет: «Угадал!».</p><h4>Пример из жизни</h4><p>Массив — как ряд ящиков в шкафу: у каждого свой номер, и ты достаёшь вещь по номеру, а не ищешь по всему дому. Строка — как слово, набранное на печатной машинке: каждая буква — на своей клавише, а в конце — стопор. А игра «Угадай число» — как «горячо-холодно»: с каждой подсказкой ты всё ближе к ответу.</p><h4>Типичные ошибки</h4><ul><li><b>Индекс с единицы</b>: первый элемент — arr[0], а не arr[1]. Индекс 5 в массиве из 5 элементов — за пределами, там мусор или ошибка.</li><li><b>Русские буквы в char[]</b>: char s[] = "Привет"; в упрощённом запуске даст ошибку. Латинские слова — в переменных, русский текст — только через cout.</li><li><b>Забыл &lt;string.h&gt;</b>: без него strlen не работает.</li><li><b>Бесконечный do-while</b>: если внутри цикла не читать новый ввод, условие никогда не изменится, и игра зависнет.</li></ul><h4>Запомни</h4><p>Массив: int a[5] = {...}; первый элемент — a[0]. sizeof(a) / sizeof(a[0]) — число элементов. Строка: char s[] = "CodeLab";, strlen(s) — длина (нужен &lt;string.h&gt;). do { ... } while (...) — цикл «сделай, пока». Кириллица — только через cout.</p>`,examples:[{code:`#include <stdio.h>
-#include <iostream>
-using namespace std;
+}`},theory:`<h4>Массив — список в одной коробке</h4><p>Массив — это несколько значений одного типа под одним именем: int scores[5] = {5, 4, 5, 3, 4};. Каждое значение лежит в своей ячейке, а номер ячейки называется <b>индексом</b>. Индексы начинаются с нуля: scores[0] — первая оценка (5), scores[1] — вторая (4), scores[4] — последняя. Чтобы узнать, сколько ячеек в массиве, используют sizeof: sizeof(scores) / sizeof(scores[0]) даст 5.</p><h4>Как это работает шаг за шагом</h4><p>Разберём int arr[3] = {10, 20, 30}; printf("%d\\n", arr[1]);. Создаётся массив из трёх ячеек: в нулевой лежит 10, в первой — 20, во второй — 30. Запись arr[1] берёт значение из ячейки с индексом 1 — это 20. Оно и выводится. А чтобы пройти по всем ячейкам, используют цикл for от 0 до 2 — и складывают, ищут или выводят всё подряд.</p><h4>Строка — массив символов</h4><p>Текст в C — это массив символов: char s[] = "CodeLab";. Это «строка» из 7 букв плюс невидимый нулевой символ в конце, который отмечает конец текста. Длину такой строки считает функция <b>strlen()</b> из библиотеки &lt;string.h&gt;: strlen(s) вернёт 7. А отдельный символ берут по индексу, как в массиве: s[0] — первая буква 'C', s[3] — четвёртая 'L'.</p><h4>Ограничения учебного запуска</h4><p>Тренажёр запускает базовый поднабор C через JSCPP, а не полноценный компилятор. Поэтому примеры используют латинский текст и стандартный ввод-вывод через printf и scanf. Так мы не смешиваем синтаксис C с командами C++.</p><h4>Собираем игру «Угадай число»</h4><p>Игра собирается из всего, что ты уже знаешь. Компьютер загадывает число: int secret = 7;. Игрок вводит догадку через scanf. Цикл <b>do { ... } while (guess != secret);</b> повторяет попытки, пока не угадано: do — «сделай», while — «пока». Внутри — условия: если догадка меньше загаданного, программа подсказывает «больше», если больше — «меньше». Когда догадка совпала, цикл заканчивается, и программа поздравляет: «Угадал!».</p><h4>Пример из жизни</h4><p>Массив — как ряд ящиков в шкафу: у каждого свой номер, и ты достаёшь вещь по номеру, а не ищешь по всему дому. Строка — как слово, набранное на печатной машинке: каждая буква — на своей клавише, а в конце — стопор. А игра «Угадай число» — как «горячо-холодно»: с каждой подсказкой ты всё ближе к ответу.</p><h4>Типичные ошибки</h4><ul><li><b>Индекс с единицы</b>: первый элемент — arr[0], а не arr[1]. Индекс 5 в массиве из 5 элементов — за пределами, там мусор или ошибка.</li><li><b>Русские буквы в char[]</b>: в этом тренажёре надёжнее использовать латинские символы. В полноценной среде работа с текстом зависит от кодировки.</li><li><b>Забыл &lt;string.h&gt;</b>: без него strlen не работает.</li><li><b>Бесконечный do-while</b>: если внутри цикла не читать новый ввод, условие никогда не изменится, и игра зависнет.</li></ul><h4>Запомни</h4><p>Массив: int a[5] = {...}; первый элемент — a[0]. sizeof(a) / sizeof(a[0]) — число элементов. Строка: char s[] = "CodeLab";, strlen(s) — длина (нужен &lt;string.h&gt;). do { ... } while (...) — цикл «сделай, пока». В этом тренажёре для надёжности используй латинские строки: это ограничение JSCPP, а не самого языка C.</p>`,examples:[{code:`#include <stdio.h>
 int main() {
     int secret = 7;
     int guess;
     scanf("%d", &guess);
     if (guess == secret) {
-        cout << "Угадал!" << endl;
+        printf("Ugadal!\\n");
     } else if (guess < secret) {
-        cout << "Загаданное число больше" << endl;
+        printf("Zagadannoe chislo bolshe\\n");
     } else {
-        cout << "Загаданное число меньше" << endl;
+        printf("Zagadannoe chislo menshe\\n");
     }
     return 0;
-}`,out:`Угадал!`}],
+}`,out:`Ugadal!`}],
 stdinNote:'В примере ввод — «7», поэтому ответ «Угадал!».',
 tasks:[
 {id:'c-6-1',n:1,title:'Сколько элементов?',desc:'В массиве int arr[3] = {10, 20, 30}; выведи число элементов через sizeof.',starter:`#include <stdio.h>
@@ -989,14 +1019,12 @@ int main() {
     return 0;
 }`,expected:'7',hint:'printf("%d\\n", strlen(s));'},
 {id:'c-6-3',n:3,title:'Угадай число',desc:'Компьютер загадал 7. Считай догадку и выведи «Угадал!», если угадал, «Загаданное число больше» — если ввёл меньше, и «Загаданное число меньше» — если больше.',starter:`#include <stdio.h>
-#include <iostream>
-using namespace std;
 int main() {
     int secret = 7;
     int guess;
     // Считай guess, сравни с secret и выведи ответ
     return 0;
-}`,stdin:'7',expected:'Угадал!',hint:'scanf("%d", &guess);\nif (guess == secret) {\n    cout << "Угадал!" << endl;\n} else if (guess < secret) {\n    cout << "Загаданное число больше" << endl;\n} else {\n    cout << "Загаданное число меньше" << endl;\n}'}
+}`,stdin:'7',expected:'Ugadal!',hint:'scanf("%d", &guess);\nif (guess == secret) {\n    printf("Ugadal!\\n");\n} else if (guess < secret) {\n    printf("Zagadannoe chislo bolshe\\n");\n} else {\n    printf("Zagadannoe chislo menshe\\n");\n}'}
 ]}
 ]};
 var TS_TRACK = {id:'ts',name:'TypeScript',icon:'TS',tag:'Для начинающих',category:'code',hours:'4 урока · 2–3 часа',desc:'JavaScript с типами: аннотации, интерфейсы, функции и классы. Типы ловят ошибки ещё до запуска.',lessons:[
@@ -3036,10 +3064,16 @@ function freeStarter(lang){
   if(lang==='cpp') return '#include <iostream>\nusing namespace std;\nint main() {\n    cout << "Привет, мир!" << endl;\n    return 0;\n}';
   if(lang==='sql') return '-- Пиши любой SQL-запрос\nSELECT name, age FROM students;';
   if(lang==='lua') return '-- Пиши любой код на Lua\nprint("Привет, мир!")';
-  if(lang==='c') return '#include <stdio.h>\n#include <iostream>\nusing namespace std;\nint main() {\n    cout << "Привет, мир!" << endl;\n    printf("%d\\n", 2 + 3);\n    return 0;\n}';
+  if(lang==='c') return '#include <stdio.h>\nint main(void) {\n    printf("Privet, mir!\\n");\n    printf("%d\\n", 2 + 3);\n    return 0;\n}';
   if(lang==='ts') return TS_FREE_STARTER;
   if(lang==='html') return '<!DOCTYPE html>\n<html>\n<head>\n  <title>Моя страница</title>\n</head>\n<body>\n  <h1>Привет!</h1>\n  <p>Это моя страница.</p>\n</body>\n</html>';
   return '// Пиши любой код на JavaScript\nconsole.log("Привет, мир!");';
+}
+function formatTheory(theory){
+  const parts=String(theory||'').split(/(?=<h4>)/g).filter(x=>x.trim());
+  return '<div class="theory-content">'+parts.map(part=>{
+    return part.startsWith('<h4>')?'<section class="theory-step">'+part+'</section>':'<div class="theory-intro">'+part+'</div>';
+  }).join('')+'</div>';
 }
 function taskHTML(t, lesson, lang){
   const isHTML=lang==='html';
@@ -3049,14 +3083,15 @@ function taskHTML(t, lesson, lang){
     +'<div class="task-title">Задание '+lesson.n+'.'+t.n+'. '+esc(t.title)+'</div>'
     +'<p>'+esc(t.desc)+'</p>';
   if(hasStdin) h+='<div class="stdin-chip">Ввод для проверки: <b>'+esc(t.stdin).replace(/\n/g,' ⏎ ')+'</b> — программа запустится именно с этим вводом.</div>';
-  h+='<div class="task-tabs"><button class="ttab active" data-ttab="solve" data-task="'+t.id+'">Решение</button><button class="ttab" data-ttab="free" data-task="'+t.id+'">Свободный терминал</button></div>';
+  h+='<div class="task-tabs"><button class="ttab active" data-ttab="solve" data-task="'+t.id+'">Решить задание</button><button class="ttab" data-ttab="free" data-task="'+t.id+'">Свободная практика</button></div>';
   h+='<div class="ttab-body" data-pane="solve" data-task="'+t.id+'">';
+  h+='<div class="task-editor-label">Код для задания</div>';
   h+='<textarea spellcheck="false" data-code="'+t.id+'">'+esc(t.starter)+'</textarea>';
   if(hasStdin) h+='<div class="stdin-row"><label>Ввод программы:</label><input data-stdin="'+t.id+'" value="'+esc(t.stdin)+'"></div>';
   h+='<div class="run-row" style="justify-content:flex-start">'
-    +(isHTML?'<button class="secondary" data-show="'+t.id+'">Показать</button>':'<button class="secondary" data-run="'+t.id+'">▶ Запустить</button>')
+    +(isHTML?'<button class="secondary" data-show="'+t.id+'">Предпросмотр</button>':'<button class="secondary" data-run="'+t.id+'">▶ Запустить</button>')
     +'<button class="primary" data-check="'+t.id+'">Проверить</button>'
-    +'<button class="secondary" data-hint="'+t.id+'">Подсказка</button></div>';
+    +'<button class="secondary" data-hint="'+t.id+'">Показать подсказку</button></div>';
   if(isHTML) h+='<iframe class="html-preview" data-preview="'+t.id+'" sandbox="allow-scripts" style="display:none"></iframe>';
   else h+='<div class="term" data-term="'+t.id+'"><span class="term-empty">Запусти код, чтобы увидеть вывод программы.</span></div>';
   h+='<div class="check-result'+(isDone?' ok':'')+'" id="res-'+t.id+'">'+(isDone?checkSVG()+'Верно ✓ Задание решено.':'')+'</div>';
@@ -3065,7 +3100,7 @@ function taskHTML(t, lesson, lang){
   h+='<textarea spellcheck="false" data-free-code="'+t.id+'">'+esc(freeStarter(lang))+'</textarea>';
   if(lang==='python'||lang==='cpp'||lang==='lua'||lang==='c') h+='<div class="stdin-row"><label>Ввод программы:</label><input data-free-stdin="'+t.id+'" placeholder="каждая строка — отдельный ввод"></div>';
   h+='<div class="run-row" style="justify-content:flex-start">'
-    +(isHTML?'<button class="secondary" data-run-free="'+t.id+'">Показать</button>':'<button class="secondary" data-run-free="'+t.id+'">▶ Запустить</button>')
+    +(isHTML?'<button class="secondary" data-run-free="'+t.id+'">Предпросмотр</button>':'<button class="secondary" data-run-free="'+t.id+'">▶ Запустить</button>')
     +'</div>';
   if(isHTML) h+='<iframe class="html-preview" data-free-preview="'+t.id+'" sandbox="allow-scripts" style="display:none"></iframe>';
   else h+='<div class="term" data-free-term="'+t.id+'"><span class="term-empty">Напиши любой код и запусти его — без проверки.</span></div>';
@@ -3082,7 +3117,7 @@ function applyFocusUI(){
 function showTrackChoice(){
   lessonsFocus=false;
   document.getElementById('trackTitle').textContent='Выбери язык';
-  document.getElementById('trackSub').textContent='Один язык — один мир. Нажми на язык — и останешься только с его уроками, без всего лишнего.';
+  document.getElementById('trackSub').textContent='Выбери направление. В каждом курсе темы идут по порядку, а после объяснения есть примеры и задания.';
   document.getElementById('trackTabs').classList.add('choice');
   applyFocusUI();
   window.scrollTo({top:0,behavior:'smooth'});
@@ -3129,7 +3164,9 @@ function renderLessons(trackId, autoPreload){
     html+='<article class="lesson reveal'+(open?' open':'')+'" id="lesson-'+l.id+'" style="animation-delay:'+Math.min(idx*60,420)+'ms">'
       +'<div class="lesson-head" data-toggle="'+l.id+'"><div><div class="lesson-num">'+esc(t.name).toUpperCase()+' · УРОК '+l.n+'</div><h3>'+esc(l.title)+'</h3></div>'
       +'<span style="display:flex;gap:8px;align-items:center"><span class="lp'+(done?' done':'')+'" data-badge="'+l.id+'"><i><u style="width:'+Math.round(cnt/l.tasks.length*100)+'%"></u></i><b>'+(done?'Пройден ✓':cnt+' из '+l.tasks.length)+'</b></span><button class="lesson-toggle">'+(open?'Свернуть':'Развернуть')+'</button></span></div>'
-      +'<div class="lesson-body">'+l.theory;
+      +'<div class="lesson-body">'
+      +(l.use?'<div class="use-block"><div class="use-title">Зачем это нужно</div><p>'+esc(l.use)+'</p></div>':'')
+      +'<div class="lesson-block-title">Разберём тему</div>'+formatTheory(l.theory);
     l.examples.forEach((ex,ei)=>{
       if(t.id==='html'){
         html+=codeViewHTML(ex.code)
@@ -3138,12 +3175,12 @@ function renderLessons(trackId, autoPreload){
       }else{
         html+=codeViewHTML(ex.code)
           +'<div class="run-row" style="justify-content:flex-start"><button class="secondary" data-run-example="'+l.id+'-'+ei+'">▶ Выполнить пример</button></div>'
-          +'<div class="example-out" id="ex-out-'+l.id+'-'+ei+'">Нажми «Выполнить пример», чтобы увидеть результат.</div>'
+          +'<div class="example-result-label">Ожидаемый результат</div><div class="example-out" id="ex-out-'+l.id+'-'+ei+'">'+esc(ex.out)+'</div>'
           +(ex.stdinNote?'<div class="stdin-chip">'+esc(ex.stdinNote)+'</div>':'');
       }
     });
-    if(l.use) html+='<div class="use-block reveal" style="animation-delay:'+Math.min(idx*60+120,540)+'ms"><div class="use-title">Где это пригодится</div><p>'+esc(l.use)+'</p></div>';
     if(l.mini) html+='<div class="mini-block reveal" style="animation-delay:'+Math.min(idx*60+180,600)+'ms"><div class="mini-title">Собери сам: '+esc(l.mini.t)+'</div><p>'+esc(l.mini.d)+'</p>'+codeViewHTML(l.mini.code)+'<div class="run-row" style="justify-content:flex-start"><button class="secondary" data-mini-proj="'+l.id+'">Сделать проект из этого</button></div></div>';
+    if(l.tasks.length) html+='<div class="practice-intro"><div class="practice-intro-title">Теперь попробуй сам</div><p>Измени код, запусти его и сравни результат. Когда будешь готов, нажми «Проверить». Если застрял, открой решение-подсказку.</p></div>';
     l.tasks.forEach(task=>{ html+=taskHTML(task,l,t.id); });
     html+='</div></article>';
   });
