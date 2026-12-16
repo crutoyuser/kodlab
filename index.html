@@ -445,7 +445,7 @@ body.focus-mode .topbar{display:none}
 </section>
 
 <section class="page" id="courses">
-  <div class="eyebrow">БИБЛИОТЕКА ЗНАНИЙ</div><h1 class="page-title">Каталог курсов</h1><p class="page-sub">Выбирай направление и двигайся от основ к собственным проектам. Основные направления: Python, C++ и введение в HTML/CSS.</p>
+  <div class="eyebrow">БИБЛИОТЕКА ЗНАНИЙ</div><h1 class="page-title">Каталог курсов</h1><p class="page-sub">Выбирай направление и двигайся от основ к собственным проектам. Главный язык — Python, второй — C++, а ещё SQL, Lua, C и TypeScript.</p>
   <div class="filters"><button class="filter active" data-filter="all">Все направления</button><button class="filter" data-filter="web">Веб-разработка</button><button class="filter" data-filter="code">Языки программирования</button></div>
   <div class="course-grid" id="catalog"></div>
 </section>
@@ -462,13 +462,25 @@ body.focus-mode .topbar{display:none}
 <section class="page" id="practice">
   <div class="eyebrow">ПРОБУЙ САМ</div><h1 class="page-title">Практика кода</h1><p class="page-sub">Песочница: выбери язык, пиши любой код и запускай его. Для Python и C++ нужен интернет при первом запуске — языки подгружаются с CDN.</p>
   <div class="filters" id="practiceLangs">
-    <button class="filter active" data-plang="python">Python</button>
+    <button class="filter active" data-plang="js">JavaScript</button>
+    <button class="filter" data-plang="python">Python</button>
     <button class="filter" data-plang="cpp">C++</button>
+    <button class="filter" data-plang="c">C</button>
+    <button class="filter" data-plang="sql">SQL</button>
+    <button class="filter" data-plang="lua">Lua</button>
+    <button class="filter" data-plang="ts">TypeScript</button>
     <button class="filter" data-plang="html">HTML / CSS</button>
   </div>
   
   <div class="editor-wrap">
-    <div class="editor-panel"><div class="editor-head"><span><span style="color:var(--red)">●</span> <span id="practiceFileName">main.py</span></span><div class="dots"><i></i><i></i><i></i></div></div><textarea id="code" spellcheck="false" placeholder="Начни писать код с нуля..."></textarea></div>
+    <div class="editor-panel"><div class="editor-head"><span><span style="color:var(--red)">●</span> <span id="practiceFileName">script.js</span></span><div class="dots"><i></i><i></i><i></i></div></div><textarea id="code" spellcheck="false">const name = "Мир";
+const message = "Привет, " + name + "!";
+
+console.log(message);
+
+for (let i = 1; i <= 3; i++) {
+  console.log("Шаг " + i);
+}</textarea></div>
     <div class="editor-panel"><div class="editor-head"><span>Результат выполнения</span><span style="color:var(--green)">● Готов</span></div><div class="output" id="output">Здесь появится результат запуска программы.</div><iframe id="practicePreview" class="html-preview" style="display:none" sandbox="allow-scripts"></iframe></div>
   </div>
   <div class="stdin-row" id="practiceStdinRow" style="display:none"><label>Ввод программы:</label><input id="practiceStdin" placeholder="каждая строка — отдельный ввод"></div>
@@ -479,9 +491,6 @@ body.focus-mode .topbar{display:none}
 <section class="page" id="projects">
   <div class="eyebrow">ТВОИ РАБОТЫ</div><h1 class="page-title">Мои проекты</h1><p class="page-sub">Пиши свои программы, запускай их в той же среде, что и уроки, и забирай код себе файлом. Проекты хранятся в этом браузере.</p>
   <div id="projectsListView">
-    <div class="section-head"><h2>Шаблоны для старта</h2></div>
-    <p class="page-sub" style="margin-top:-8px">Начни не с пустого листа: открой шаблон, запусти его и доработай под себя.</p>
-    <div class="course-grid" id="templatesGrid"></div>
     <div class="proj-form">
       <input type="text" id="newProjName" placeholder="Название проекта, например: Моя игра" maxlength="60">
       <select id="newProjLang">
@@ -2272,12 +2281,6 @@ TS_TRACK,
 LUA_TRACK,
 ];
 
-/* В каталоге и на главной оставляем только три основных направления. */
-for (let i = TRACKS.length - 1; i >= 0; i--) {
-  if (!['python','cpp','html'].includes(TRACKS[i].id)) TRACKS.splice(i, 1);
-}
-
-
 /* ---------- Раннеры ---------- */
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;const to=setTimeout(()=>{s.remove();rej(new Error('Превышено время загрузки '+src));},25000);s.onload=()=>{clearTimeout(to);res();};s.onerror=()=>{clearTimeout(to);rej(new Error('Не удалось загрузить '+src));};document.head.appendChild(s);});}
 const PYODIDE_URL='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
@@ -3685,7 +3688,7 @@ int main() {
   ts:TS_FREE_STARTER,
 };
 const PRACTICE_FILES={js:'script.js',python:'main.py',cpp:'main.cpp',html:'index.html',c:'main.c',sql:'query.sql',lua:'main.lua',ts:'main.ts'};
-let practiceLang='python';
+let practiceLang='js';
 document.querySelectorAll('[data-plang]').forEach(btn=>btn.addEventListener('click',()=>{
   document.querySelectorAll('[data-plang]').forEach(x=>x.classList.remove('active'));
   btn.classList.add('active');
@@ -3801,77 +3804,6 @@ function renderProjects(){
   }).join('');
 }
 
-const PROJ_TEMPLATES=[
-{name:'Калькулятор',lang:'python',desc:'Считает сумму, разность, произведение и частное двух чисел. Введи числа и знак в поле «Ввод программы».',code:`# Калькулятор: введи в поле «Ввод программы» три строки:
-# первое число, второе число и знак (+ - * /)
-# Например:
-# 12
-# 4
-# +
-a = float(input("Первое число: "))
-b = float(input("Второе число: "))
-op = input("Знак (+ - * /): ")
-if op == "+":
-    print(a + b)
-elif op == "-":
-    print(a - b)
-elif op == "*":
-    print(a * b)
-elif op == "/":
-    print(a / b)
-else:
-    print("Не знаю такой знак")`},
-{name:'Угадай число',lang:'python',desc:'Компьютер загадывает число от 1 до 10, а ты угадываешь за 3 попытки. Вводи попытки в поле «Ввод программы» — по одной в строке.',code:`# Угадай число: компьютер загадал число от 1 до 10.
-# Введи свои попытки в поле «Ввод программы» — по одной в строке.
-# Например:
-# 5
-# 8
-# 7
-import random
-secret = random.randint(1, 10)
-print("Я загадал число от 1 до 10. Угадай его!")
-for attempt in range(1, 4):
-    guess = int(input("Попытка " + str(attempt) + ": "))
-    if guess == secret:
-        print("Угадал! Это " + str(secret))
-        break
-    elif guess < secret:
-        print("Больше!")
-    else:
-        print("Меньше!")
-else:
-    print("Не угадал. Было загадано " + str(secret))`},
-{name:'Страница-визитка',lang:'html',desc:'Личная страница: имя, о себе, любимые занятия и ссылки. Поменяй текст на свой — и страница готова.',code:`<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <title>Визитка — Миша</title>
-  <style>
-    body { font-family: sans-serif; background: #101113; color: #f3f3f1; margin: 0; padding: 24px; }
-    .card { max-width: 480px; margin: 0 auto; background: #17191d; border: 1px solid #2a2d33; border-radius: 16px; padding: 24px; }
-    h1 { margin: 0 0 8px; }
-    p { color: #92969f; line-height: 1.6; }
-    a { color: #aeb4bb; }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <h1>Миша</h1>
-    <p>Ученик 7 класса, учусь программировать. Люблю баскетбол и делаю сайты.</p>
-    <p>Мои проекты: <a href="#">КодЛаб</a> · <a href="#">ТинВорк</a></p>
-  </div>
-</body>
-</html>`}
-];
-function renderTemplates(){
-  const grid=document.getElementById('templatesGrid'); if(!grid) return;
-  grid.innerHTML=PROJ_TEMPLATES.map(function(tpl,i){
-    return '<article class="course reveal" data-template="'+i+'" style="animation-delay:'+Math.min(i*80,240)+'ms;cursor:pointer">'
-      +'<div class="course-top"><div class="course-icon">'+esc(PROJ_LANG_NAME[tpl.lang].slice(0,2))+'</div><span class="tag">Шаблон</span></div>'
-      +'<h3>'+esc(tpl.name)+'</h3><p>'+esc(tpl.desc)+'</p>'
-      +'<div class="course-bottom"><span>'+esc(PROJ_LANG_NAME[tpl.lang])+'</span><b>Использовать →</b></div></article>';
-  }).join('');
-}
 function addProject(name, lang, code){
   const p={id:'p'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36), name, lang, code, updated:Date.now()};
   projects.push(p); saveProjects(); return p;
@@ -3915,13 +3847,6 @@ function saveCurrentProject(){
   const d=new Date(currentProj.updated);
   document.getElementById('projSavedNote').textContent='Сохранено '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
 }
-document.getElementById('templatesGrid').addEventListener('click',e=>{
-  const c=e.target.closest('[data-template]'); if(!c) return;
-  const tpl=PROJ_TEMPLATES[+c.dataset.template]; if(!tpl) return;
-  const p=addProject(tpl.name, tpl.lang, tpl.code);
-  openProject(p.id);
-  toast('Шаблон «'+tpl.name+'» открыт — доработай его!');
-});
 document.getElementById('projectsGrid').addEventListener('click',e=>{
   const c=e.target.closest('[data-proj]'); if(c) openProject(c.dataset.proj);
 });
@@ -4040,7 +3965,6 @@ renderCatalog('all');
 renderHomeGrid();
 renderTotals();
 renderLessons('python', false);
-renderTemplates();
 updateProgress(false);
 applyUserName();
 typeTick();
