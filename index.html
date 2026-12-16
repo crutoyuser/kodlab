@@ -400,6 +400,29 @@ body.focus-mode .topbar{display:none}
 }
 @media(prefers-reduced-motion:reduce){.lesson-artwork,.outline-lesson{animation:none}.lesson-progress-line i,.lesson-nav-button{transition:none}}
 </style>
+<style id="kodlab-studio-cleanup">
+.studio-home{max-width:760px;margin:clamp(50px,12vh,140px) auto 0;animation:studioEnter .55s cubic-bezier(.2,.75,.25,1) both}
+.studio-home .page-title{font-size:clamp(34px,6vw,58px);letter-spacing:-2px;margin:14px 0 8px}
+.studio-create{max-width:560px;margin-top:34px;padding:25px;border:1px solid #2a3036;border-radius:16px;background:#121518;display:grid;gap:10px}
+.studio-create label{font:600 11px 'DM Mono',monospace;letter-spacing:.8px;color:#a2abb3;margin-top:5px}
+.studio-create input,.studio-create select{width:100%;min-height:48px;border:1px solid #30373e;border-radius:9px;background:#0d1013;color:#e9ecef;padding:0 14px}
+.studio-create button{margin-top:10px;min-height:48px;justify-content:center}
+.studio-secondary{margin-top:17px;border:0;background:none;color:#aab2ba;padding:10px 0;font-size:12px;cursor:pointer}
+.studio-secondary:hover{color:#fff}
+#projects .page-title{margin-bottom:24px}
+#projects .proj-form{max-width:850px;display:grid;grid-template-columns:minmax(180px,1fr) 190px auto;gap:10px;padding:18px;border:1px solid #292f35;border-radius:14px;background:#121518}
+#projects .proj-form input,#projects .proj-form select{min-width:0;background:#0d1013;border:1px solid #30373e;color:#e7eaed;border-radius:8px;padding:0 12px;min-height:44px}
+#projects .proj-form button{white-space:nowrap}
+#projects .course-grid{margin-top:20px}
+#projects .empty-state{max-width:850px;border:1px dashed #30373e;background:#111417;padding:28px;text-align:center;border-radius:12px;color:#909aa3}
+#practice .editor-wrap{margin-top:20px}
+#practice #code{min-height:430px;background:#0c0f12;color:#e8ebee;font:13px/1.8 'DM Mono',monospace;resize:vertical}
+#practice .editor-panel{border:1px solid #2a3036;background:#111417;border-radius:13px;overflow:hidden}
+#practice .editor-head{background:#15191d;border-bottom:1px solid #282e34}
+@keyframes studioEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){#projects .proj-form{grid-template-columns:1fr}#projects .proj-form button{width:100%}.studio-home{margin-top:42px}.studio-create{padding:18px}}
+@media(prefers-reduced-motion:reduce){.studio-home{animation:none}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -409,11 +432,9 @@ body.focus-mode .topbar{display:none}
   <div class="nav-label">ОБУЧЕНИЕ</div>
   <nav class="nav">
     <button class="active" data-page="home"><span class="nav-icon">⌂</span>Главная</button>
-    <button data-page="courses"><span class="nav-icon">▤</span>Каталог курсов</button>
-    <button data-page="lessons"><span class="nav-icon">▦</span>Уроки</button>
+    <button data-page="courses"><span class="nav-icon">▤</span>Обучение</button>
     <button data-page="practice"><span class="nav-icon">⌘</span>Практика кода</button>
     <button data-page="projects"><span class="nav-icon">▣</span>Мои проекты</button>
-    <button data-page="profile"><span class="nav-icon">◎</span>Профиль</button>
   </nav>
   
 </aside>
@@ -426,26 +447,19 @@ body.focus-mode .topbar{display:none}
 </header>
 
 <section class="page active" id="home">
-  <div class="hero">
-    <div class="hero-main"><div class="eyebrow hero-anim" style="animation-delay:.05s">ТВОЯ СРЕДА ДЛЯ РАЗВИТИЯ</div><h1 class="hero-anim" style="animation-delay:.15s">Создавай будущее<br>строка за строкой</h1><p class="hero-anim" style="animation-delay:.25s">Изучай программирование в своём темпе: понятные уроки, практика и инструменты для первых проектов.</p><button class="primary hero-anim" id="startBtn" style="animation-delay:.35s">Начать обучение <span>↗</span></button><div class="hero-code hero-anim" style="animation-delay:.45s"><span id="typeCode"></span><span class="caret"></span></div></div>
-    <div class="hero-stats"><div><div class="stats-heading">Твой прогресс</div><div class="stats-number"><span id="percent">0</span><span>% пройдено</span></div><div class="progress"><i id="mainProgress"></i></div></div><div class="stats-foot"><span>Продолжай учиться</span><b id="lessonCount">0 из 54 уроков</b></div></div>
+  <div class="studio-home">
+    <div class="eyebrow">CODE WORKSPACE</div><h1 class="page-title">Создай новый проект</h1>
+    <p class="page-sub">Выбери язык и начни писать код с чистого листа.</p>
+    <div class="studio-create">
+      <label for="homeProjectName">Название проекта</label><input type="text" id="homeProjectName" placeholder="Например, Мой первый проект" maxlength="60">
+      <label for="homeProjectLang">Язык программирования</label><select id="homeProjectLang"><option value="python">Python</option><option value="cpp">C++</option><option value="html">HTML / CSS</option></select>
+      <button class="primary" id="homeCreateProject">Создать проект <span>↗</span></button>
+    </div><button class="studio-secondary" data-page="projects">Открыть мои проекты</button>
   </div>
-  <div class="totals" id="totalsRow">
-    <div class="total"><b id="totalLangs">0</b><span>языков программирования</span></div>
-    <div class="total"><b id="totalLessons">0</b><span>уроков</span></div>
-    <div class="total"><b id="totalTasks">0</b><span>заданий с проверкой</span></div>
-  </div>
-  <div class="section-head"><h2>Продолжить обучение</h2></div>
-  <div class="continue-card"><div><div class="course-meta" id="continueMeta">PYTHON · УРОК 01</div><h3 id="continueTitle">Что такое код и программа</h3><p id="continueDesc">Первый шаг: узнай, что такое программа, и выведи свой первый текст на Python.</p></div><div class="continue-right"><div class="mini-progress"><span id="continueLessons">0 из 12 уроков</span><div class="progress"><i id="continueBar" style="width:0%"></i></div></div><button class="primary" id="continuePlay">Продолжить →</button></div></div>
-  <div class="section-head"><h2>Найти урок</h2></div>
-  <div class="search-row"><input type="text" id="lessonSearch" placeholder="Найти урок… например: циклы, списки, ввод" maxlength="80"></div>
-  <div class="search-res" id="searchResults"></div>
-  <div class="section-head"><h2>Все направления</h2></div>
-  <div class="course-grid" id="homeGrid"></div>
 </section>
 
 <section class="page" id="courses">
-  <div class="eyebrow">БИБЛИОТЕКА ЗНАНИЙ</div><h1 class="page-title">Каталог курсов</h1><p class="page-sub">Выбирай направление и двигайся от основ к собственным проектам. Главный язык — Python, второй — C++, а ещё SQL, Lua, C и TypeScript.</p>
+  <div class="eyebrow">ПРОГРАММА ОБУЧЕНИЯ</div><h1 class="page-title">Выбери направление</h1><p class="page-sub">Три последовательных курса: Python, C++ и введение в HTML/CSS.</p>
   <div class="filters"><button class="filter active" data-filter="all">Все направления</button><button class="filter" data-filter="web">Веб-разработка</button><button class="filter" data-filter="code">Языки программирования</button></div>
   <div class="course-grid" id="catalog"></div>
 </section>
@@ -460,71 +474,32 @@ body.focus-mode .topbar{display:none}
 </section>
 
 <section class="page" id="practice">
-  <div class="eyebrow">ПРОБУЙ САМ</div><h1 class="page-title">Практика кода</h1><p class="page-sub">Песочница: выбери язык, пиши любой код и запускай его. Для Python и C++ нужен интернет при первом запуске — языки подгружаются с CDN.</p>
-  <div class="filters" id="practiceLangs">
-    <button class="filter active" data-plang="js">JavaScript</button>
-    <button class="filter" data-plang="python">Python</button>
-    <button class="filter" data-plang="cpp">C++</button>
-    <button class="filter" data-plang="c">C</button>
-    <button class="filter" data-plang="sql">SQL</button>
-    <button class="filter" data-plang="lua">Lua</button>
-    <button class="filter" data-plang="ts">TypeScript</button>
-    <button class="filter" data-plang="html">HTML / CSS</button>
-  </div>
-  
+  <div class="eyebrow">ПЕСОЧНИЦА</div><h1 class="page-title">Практика кода</h1><p class="page-sub">Пустой редактор. Выбери язык, напиши программу самостоятельно и запусти её.</p>
+  <div class="filters" id="practiceLangs"><button class="filter active" data-plang="python">Python</button><button class="filter" data-plang="cpp">C++</button><button class="filter" data-plang="html">HTML / CSS</button></div>
   <div class="editor-wrap">
-    <div class="editor-panel"><div class="editor-head"><span><span style="color:var(--red)">●</span> <span id="practiceFileName">script.js</span></span><div class="dots"><i></i><i></i><i></i></div></div><textarea id="code" spellcheck="false">const name = "Мир";
-const message = "Привет, " + name + "!";
-
-console.log(message);
-
-for (let i = 1; i <= 3; i++) {
-  console.log("Шаг " + i);
-}</textarea></div>
+    <div class="editor-panel"><div class="editor-head"><span><span style="color:var(--red)">●</span> <span id="practiceFileName">main.py</span></span><div class="dots"><i></i><i></i><i></i></div></div><textarea id="code" spellcheck="false" placeholder="Пиши код с нуля…"></textarea></div>
     <div class="editor-panel"><div class="editor-head"><span>Результат выполнения</span><span style="color:var(--green)">● Готов</span></div><div class="output" id="output">Здесь появится результат запуска программы.</div><iframe id="practicePreview" class="html-preview" style="display:none" sandbox="allow-scripts"></iframe></div>
   </div>
   <div class="stdin-row" id="practiceStdinRow" style="display:none"><label>Ввод программы:</label><input id="practiceStdin" placeholder="каждая строка — отдельный ввод"></div>
-  <div class="run-row"><button class="secondary" id="resetCode">Сбросить</button><button class="primary" id="runCode">▶ Запустить код</button></div>
-  <p class="notice" id="practiceNotice">Код выполняется прямо в браузере. Используй только собственные учебные примеры.</p>
+  <div class="run-row"><button class="secondary" id="resetCode">Очистить</button><button class="primary" id="runCode">▶ Запустить код</button></div><p class="notice" id="practiceNotice">Python загружается при первом запуске. Для загрузки нужен интернет.</p>
 </section>
 
 <section class="page" id="projects">
-  <div class="eyebrow">ТВОИ РАБОТЫ</div><h1 class="page-title">Мои проекты</h1><p class="page-sub">Пиши свои программы, запускай их в той же среде, что и уроки, и забирай код себе файлом. Проекты хранятся в этом браузере.</p>
+  <div class="eyebrow">WORKSPACE</div><h1 class="page-title">Мои проекты</h1>
   <div id="projectsListView">
-    <div class="section-head"><h2>Шаблоны для старта</h2></div>
-    <p class="page-sub" style="margin-top:-8px">Начни не с пустого листа: открой шаблон, запусти его и доработай под себя.</p>
-    <div class="course-grid" id="templatesGrid"></div>
-    <div class="proj-form">
-      <input type="text" id="newProjName" placeholder="Название проекта, например: Моя игра" maxlength="60">
-      <select id="newProjLang">
-        <option value="python">Python</option>
-        <option value="cpp">C++</option>
-        <option value="c">C</option>
-        <option value="sql">SQL</option>
-        <option value="lua">Lua</option>
-        <option value="ts">TypeScript</option>
-        <option value="js">JavaScript</option>
-        <option value="html">HTML / CSS</option>
-      </select>
-      <button class="primary" id="createProj">+ Создать проект</button>
-    </div>
-    <div class="course-grid" id="projectsGrid"></div>
-    <div class="empty-state" id="projectsEmpty">Пока нет проектов. Придумай название, выбери язык — и создай свой первый проект.</div>
+    <div class="proj-form"><input type="text" id="newProjName" placeholder="Название проекта" maxlength="60">
+      <select id="newProjLang"><option value="python">Python</option><option value="cpp">C++</option><option value="html">HTML / CSS</option></select>
+      <button class="primary" id="createProj">+ Создать проект</button></div>
+    <div id="templatesGrid" hidden></div><div class="course-grid" id="projectsGrid"></div>
+    <div class="empty-state" id="projectsEmpty">Здесь пока нет проектов. Создай первый проект — редактор откроется с пустым файлом.</div>
   </div>
   <div id="projectEditorView" hidden>
-    <div class="run-row" style="justify-content:space-between;margin:0 0 14px">
-      <button class="secondary" id="backToProjects">← Все проекты</button>
-      <span class="saved-note" id="projSavedNote"></span>
-    </div>
-    <div class="lesson" style="margin-bottom:14px">
-      <input type="text" class="proj-name-input" id="projNameInput" maxlength="60">
-      <p style="margin:6px 0 0"><span class="badge" id="projLangBadge">Python</span></p>
-    </div>
-    <div class="code-editor"><pre id="projHl" aria-hidden="true"></pre><textarea id="projCode" spellcheck="false"></textarea></div>
+    <div class="run-row" style="justify-content:space-between;margin:0 0 14px"><button class="secondary" id="backToProjects">← Мои проекты</button><span class="saved-note" id="projSavedNote"></span></div>
+    <div class="lesson" style="margin-bottom:14px"><input type="text" class="proj-name-input" id="projNameInput" maxlength="60"><p style="margin:6px 0 0"><span class="badge" id="projLangBadge">Python</span></p></div>
+    <div class="code-editor"><pre id="projHl" aria-hidden="true"></pre><textarea id="projCode" spellcheck="false" placeholder="Начни писать код здесь…"></textarea></div>
     <div class="stdin-row" id="projStdinRow" style="display:none"><label>Ввод программы:</label><input id="projStdin" placeholder="каждая строка — отдельный ввод"></div>
     <div class="run-row"><button class="secondary" id="projRun">▶ Запустить</button><button class="secondary" id="projDownload">Скачать файл</button><button class="secondary" id="projDelete" style="color:#ffaaa5">Удалить</button></div>
-    <div class="term" id="projOutput"><span class="term-empty">Здесь появится вывод программы.</span></div>
-    <iframe id="projPreview" class="html-preview" style="display:none" sandbox="allow-scripts"></iframe>
+    <div class="term" id="projOutput"><span class="term-empty">Здесь появится вывод программы.</span></div><iframe id="projPreview" class="html-preview" style="display:none" sandbox="allow-scripts"></iframe>
   </div>
 </section>
 
@@ -1257,7 +1232,7 @@ console.log(dog.bark());`,out:`Рекс: гав!`}],tasks:[
 ]}
 ]};
 
-const TRACKS=[
+let TRACKS=[
 {id:'python',name:'Python',icon:'Py',tag:'Основной язык',category:'code',hours:'12 уроков · 6–8 часов',desc:'Главный язык платформы. От первой команды print до своей игры «Угадай число».',lessons:[
 {id:'py-1',n:1,title:'Что такое код и программа',use:'Программы работают везде: банкомат считает деньги, светофор переключается по программе, а будильник в телефоне срабатывает вовремя — всё это код, который кто-то написал.',mini:{t:'Визитка в консоли',d:'Выведи о себе три строки: имя, возраст и город. Это первая программа, которую ты написал сам.',code:`# Допиши свою визитку
 print("Меня зовут Миша")
@@ -2283,6 +2258,7 @@ SQL_TRACK,
 TS_TRACK,
 LUA_TRACK,
 ];
+TRACKS = TRACKS.filter(track=>['python','cpp','html'].includes(track.id));
 
 /* ---------- Раннеры ---------- */
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;const to=setTimeout(()=>{s.remove();rej(new Error('Превышено время загрузки '+src));},25000);s.onload=()=>{clearTimeout(to);res();};s.onerror=()=>{clearTimeout(to);rej(new Error('Не удалось загрузить '+src));};document.head.appendChild(s);});}
@@ -3021,7 +2997,7 @@ function findLesson(lessonId){
 function lessonDone(l){ return l.tasks.every(t=>solved.has(t.id)); }
 function stripTags(s){ return String(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim(); }
 /* ---------- Навигация ---------- */
-const pages={home:'Главная',courses:'Каталог курсов',lessons:'Уроки',practice:'Практика кода',projects:'Мои проекты',profile:'Профиль'};
+const pages={home:'Главная',courses:'Обучение',lessons:'Уроки',practice:'Практика кода',projects:'Мои проекты',profile:'Профиль'};
 function showPage(name){
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
@@ -3041,6 +3017,7 @@ function toggleSidebar(){const sb=document.getElementById('sidebar');if(sb.class
 function startLearning(){try{const nxt=nextLesson();if(nxt&&nxt.lesson){openLessonById(nxt.lesson.id);return;}}catch(e){}showPage('lessons');}
 document.addEventListener('click',e=>{const gp=e.target.closest('[data-go]');if(gp){showPage(gp.dataset.go);return;}const pp=e.target.closest('[data-page]');if(pp){showPage(pp.dataset.page);return;}});
 const _startBtn=document.getElementById('startBtn');if(_startBtn)_startBtn.addEventListener('click',startLearning);
+const _homeCreate=document.getElementById('homeCreateProject');if(_homeCreate)_homeCreate.addEventListener('click',()=>{const name=(document.getElementById('homeProjectName').value||'').trim()||'Без названия';const lang=document.getElementById('homeProjectLang').value;const p=addProject(name,lang,'');document.getElementById('homeProjectName').value='';openProject(p.id);showPage('projects');});
 const _menuBtn=document.getElementById('menuToggle');if(_menuBtn)_menuBtn.addEventListener('click',e=>{e.stopPropagation();toggleSidebar();});
 const _closeBtn=document.getElementById('sidebarClose');if(_closeBtn)_closeBtn.addEventListener('click',closeSidebar);
 const _overlay=document.getElementById('sidebarOverlay');if(_overlay)_overlay.addEventListener('click',closeSidebar);
@@ -3104,42 +3081,13 @@ function openTrack(trackId){
 document.getElementById('catalog').addEventListener('click',e=>{
   const c=e.target.closest('.course'); if(c) openTrack(c.dataset.track);
 });
-document.getElementById('homeGrid').addEventListener('click',e=>{
-  const c=e.target.closest('.course'); if(c) openTrack(c.dataset.track);
-});
+
 function openLessonById(lessonId){
   const f=findLesson(lessonId); if(!f) return;
   renderLessons(f.track.id,true,lessonId);
   showPage('lessons');
 }
-document.getElementById('continuePlay').addEventListener('click',()=>{
-  const nxt=nextLesson();
-  if(!nxt) return;
-  openLessonById(nxt.lesson.id);
-});
-/* ---------- Поиск уроков на главной ---------- */
-function lessonSearchResults(q){
-  q=(q||'').trim().toLowerCase();
-  if(q.length<2) return [];
-  const out=[];
-  for(const t of TRACKS) for(const l of t.lessons){
-    if(l.title.toLowerCase().includes(q)) out.push({track:t,lesson:l});
-  }
-  return out.slice(0,8);
-}
-function renderLessonSearch(){
-  const inp=document.getElementById('lessonSearch'); if(!inp) return;
-  const box=document.getElementById('searchResults'); if(!box) return;
-  const res=lessonSearchResults(inp.value);
-  if(!inp.value.trim()){ box.innerHTML=''; return; }
-  if(!res.length){ box.innerHTML='<div class="empty-state">Ничего не нашлось. Попробуй другое слово — например, «цикл» или «строки».</div>'; return; }
-  box.innerHTML=res.map(r=>'<div class="search-item" data-open-lesson="'+r.lesson.id+'"><b>'+esc(r.track.name)+' · Урок '+r.lesson.n+': '+esc(r.lesson.title)+'</b><span>Открыть →</span></div>').join('');
-}
-document.getElementById('lessonSearch').addEventListener('input',renderLessonSearch);
-document.getElementById('searchResults').addEventListener('click',e=>{
-  const it=e.target.closest('[data-open-lesson]'); if(!it) return;
-  openLessonById(it.dataset.openLesson);
-});
+
 function nextLesson(){
   for(const t of TRACKS) for(const l of t.lessons) if(!lessonDone(l)) return {track:t,lesson:l};
   return null;
@@ -3649,54 +3597,14 @@ function updateProgress(animate){
   }
 }
 /* ---------- Практика кода ---------- */
-const PRACTICE_STARTERS={
-  js:`const name = "Мир";
-const message = "Привет, " + name + "!";
-
-console.log(message);
-
-for (let i = 1; i <= 3; i++) {
-  console.log("Шаг " + i);
-}`,
-  python:`name = "Мир"
-print("Привет, " + name + "!")
-
-for i in range(1, 4):
-    print("Шаг", i)`,
-  cpp:`#include <iostream>
-using namespace std;
-int main() {
-    cout << "Привет, мир!" << endl;
-    for (int i = 1; i <= 3; i++) {
-        cout << "Шаг " << i << endl;
-    }
-    return 0;
-}`,
-  html:`<!DOCTYPE html>
-<html>
-<head>
-  <title>Моя страница</title>
-  <style>
-    h1 { color: #ff5b55; }
-  </style>
-</head>
-<body>
-  <h1>Привет!</h1>
-  <p>Это моя страница.</p>
-</body>
-</html>`
-,  sql:`-- Пиши любой SQL-запрос\nSELECT name, age FROM students;`,
-  lua:`-- Пиши любой код на Lua\nprint("Привет, мир!")`,
-  c:`#include <stdio.h>\n#include <iostream>\nusing namespace std;\nint main() {\n    cout << "Привет, мир!" << endl;\n    printf("%d\\n", 2 + 3);\n    return 0;\n}`, 
-  ts:TS_FREE_STARTER,
-};
+const PRACTICE_STARTERS={python:'',cpp:'',html:''};
 const PRACTICE_FILES={js:'script.js',python:'main.py',cpp:'main.cpp',html:'index.html',c:'main.c',sql:'query.sql',lua:'main.lua',ts:'main.ts'};
-let practiceLang='js';
+let practiceLang='python';
 document.querySelectorAll('[data-plang]').forEach(btn=>btn.addEventListener('click',()=>{
   document.querySelectorAll('[data-plang]').forEach(x=>x.classList.remove('active'));
   btn.classList.add('active');
   practiceLang=btn.dataset.plang;
-  document.getElementById('code').value=PRACTICE_STARTERS[practiceLang];
+  document.getElementById('code').value='';
   document.getElementById('practiceFileName').textContent=PRACTICE_FILES[practiceLang];
   /* Ленивая загрузка раннера: при первом выборе языка в практике. */
   if(CDN_LANGS.indexOf(practiceLang)>=0 && langState[practiceLang]!=='ready') preloadOne(practiceLang);
@@ -3715,8 +3623,8 @@ document.querySelectorAll('[data-plang]').forEach(btn=>btn.addEventListener('cli
     'HTML и CSS показываются живым предпросмотром рядом.';
 }));
 document.getElementById('resetCode').addEventListener('click',()=>{
-  document.getElementById('code').value=PRACTICE_STARTERS[practiceLang];
-  document.getElementById('output').textContent='Код восстановлен.';
+  document.getElementById('code').value='';
+  document.getElementById('output').textContent='Редактор очищен.';
 });
 document.getElementById('runCode').addEventListener('click',async ()=>{
   const code=document.getElementById('code').value;
