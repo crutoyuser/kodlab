@@ -76,7 +76,7 @@ body{background:#0b0c0e}
 .tmap-node{position:relative;z-index:1;flex:none;width:36px;height:36px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:10px;font-size:13px;font-weight:800;cursor:pointer}
 .tmap-node.done{background:var(--green);border-color:var(--green);color:#101311}
 .tmap-node.current{border-color:var(--green);color:var(--green)}
-#lessons.focus #trackTabs{display:none}\n#lessons.focus #trackMap{display:none}
+#lessons.focus #trackTabs{display:none}
 #lessons.focus .eyebrow{display:none}
 #lessons:not(.focus) #trackMap{display:none}
 #lessons:not(.focus) #lessonsList{display:none}
@@ -85,7 +85,7 @@ body{background:#0b0c0e}
 #trackTabs.choice .ttrack{font-size:16px;padding:18px 20px;text-align:left}
 .track-focus{margin-bottom:10px}
 .focus-back{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer}
-body.focus-mode .topbar{display:none}
+body.focus-mode .topbar{height:60px;margin-bottom:18px}
 .ttrack{border:1px solid var(--line);background:var(--panel);color:#aeb1b9;border-radius:10px;padding:9px 14px;font-size:12px;font-weight:700;transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .15s ease}
 .ttrack:hover{color:#fff;border-color:#4a4e56}
 .ttrack.active{background:#2a2d33;border-color:#555a63;color:#fff}
@@ -400,12 +400,24 @@ body.focus-mode .topbar{display:none}
 }
 @media(prefers-reduced-motion:reduce){.lesson-artwork,.outline-lesson{animation:none}.lesson-progress-line i,.lesson-nav-button{transition:none}}
 </style>
+<style>
+.quick-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;position:relative;z-index:1}
+.quick-actions button{margin:0;min-height:44px}
+#topAvatar{cursor:pointer}
+#searchResults button{width:100%;text-align:left;color:var(--text);font:inherit}
+.stdin-row textarea{flex:1;min-width:145px;min-height:66px;max-width:100%;width:auto;height:auto;resize:vertical;background:#15171b;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px;font:14px/1.5 monospace}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--red)!important;outline-offset:3px}
+.task,.lesson-content,.lesson-artwork,.editor-panel,.course,.hero-main{min-width:0;overflow-wrap:anywhere}
+@media(max-width:550px){.quick-actions button{width:100%;justify-content:center}.hero-main h1{font-size:clamp(26px,7vw,36px)}.task textarea{font-size:16px}.task .run-row{gap:7px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 <div class="app">
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="brand-mark">⌘</div><div class="brand-name">Код<span>Лаб</span></div><button class="sidebar-close" id="sidebarClose" title="Закрыть меню">✕</button></div>
+  <div class="brand"><div class="brand-mark">⌘</div><div class="brand-name">Код<span>Лаб</span></div><button class="sidebar-close" id="sidebarClose" aria-label="Закрыть меню" title="Закрыть меню">✕</button></div>
   <div class="nav-label">ОБУЧЕНИЕ</div>
   <nav class="nav">
     <button class="active" data-page="home"><span class="nav-icon">⌂</span>Главная</button>
@@ -419,39 +431,39 @@ body.focus-mode .topbar{display:none}
 </aside>
 <main class="main">
 <header class="topbar">
-  <button class="icon-btn menu-toggle" id="menuToggle">☰</button>
-  <div class="mobile-brand"><div class="brand-mark">⌘</div>Код<span style="color:var(--red)">Лаб</span></div>
+  <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Меню" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <div class="mobile-brand" role="button" tabindex="0" data-go="home" style="cursor:pointer"><div class="brand-mark">⌘</div>Код<span style="color:var(--red)">Лаб</span></div>
   <div class="crumb">Обучение <span style="color:#555">/</span> <b id="crumb">Главная</b></div>
-  <div class="top-actions"><div class="avatar" id="topAvatar">М</div></div>
+  <div class="top-actions"><div class="avatar" id="topAvatar" role="button" tabindex="0" aria-label="Мой профиль" data-page="profile">У</div></div>
 </header>
 
 <section class="page active" id="home">
   <div class="hero">
-    <div class="hero-main"><div class="eyebrow hero-anim" style="animation-delay:.05s">ТВОЯ СРЕДА ДЛЯ РАЗВИТИЯ</div><h1 class="hero-anim" style="animation-delay:.15s">Создавай будущее<br>строка за строкой</h1><p class="hero-anim" style="animation-delay:.25s">Изучай программирование в своём темпе: понятные уроки, практика и инструменты для первых проектов.</p><button class="primary hero-anim" id="startBtn" style="animation-delay:.35s">Начать обучение <span>↗</span></button><div class="hero-code hero-anim" style="animation-delay:.45s"><span id="typeCode"></span><span class="caret"></span></div></div>
-    <div class="hero-stats"><div><div class="stats-heading">Твой прогресс</div><div class="stats-number"><span id="percent">0</span><span>% пройдено</span></div><div class="progress"><i id="mainProgress"></i></div></div><div class="stats-foot"><span>Продолжай учиться</span><b id="lessonCount">0 из 54 уроков</b></div></div>
+    <div class="hero-main"><div class="eyebrow hero-anim" style="animation-delay:.05s">ПРОГРАММИРОВАНИЕ ДЛЯ НАЧИНАЮЩИХ</div><h1 class="hero-anim" style="animation-delay:.15s">Напиши свою<br>первую программу</h1><p class="hero-anim" style="animation-delay:.25s">Выбери урок или попробуй задание на JavaScript. Напиши код прямо здесь и проверь результат.</p><div class="quick-actions"><button class="primary hero-anim" id="startBtn" style="animation-delay:.35s">Начать обучение <span>↗</span></button><button class="secondary" id="quickJS">Попробовать JavaScript</button></div><div class="hero-code hero-anim" style="animation-delay:.45s"><span id="typeCode"></span><span class="caret"></span></div></div>
+    <div class="hero-stats"><div><div class="stats-heading">Твой прогресс</div><div class="stats-number"><span id="percent">0</span><span>% пройдено</span></div><div class="progress"><i id="mainProgress"></i></div></div><div class="stats-foot"><span id="doneTasks">Задания</span><b id="lessonCount">0 из 54 уроков</b></div></div>
   </div>
   <div class="totals" id="totalsRow">
-    <div class="total"><b id="totalLangs">0</b><span>языков программирования</span></div>
+    <div class="total"><b id="totalLangs">0</b><span>направлений</span></div>
     <div class="total"><b id="totalLessons">0</b><span>уроков</span></div>
     <div class="total"><b id="totalTasks">0</b><span>заданий с проверкой</span></div>
   </div>
   <div class="section-head"><h2>Продолжить обучение</h2></div>
   <div class="continue-card"><div><div class="course-meta" id="continueMeta">PYTHON · УРОК 01</div><h3 id="continueTitle">Что такое код и программа</h3><p id="continueDesc">Первый шаг: узнай, что такое программа, и выведи свой первый текст на Python.</p></div><div class="continue-right"><div class="mini-progress"><span id="continueLessons">0 из 12 уроков</span><div class="progress"><i id="continueBar" style="width:0%"></i></div></div><button class="primary" id="continuePlay">Продолжить →</button></div></div>
   <div class="section-head"><h2>Найти урок</h2></div>
-  <div class="search-row"><input type="text" id="lessonSearch" placeholder="Найти урок… например: циклы, списки, ввод" maxlength="80"></div>
+  <div class="search-row"><input type="text" id="lessonSearch" aria-label="Поиск по курсам и темам" placeholder="Например, JavaScript или циклы" maxlength="80"></div>
   <div class="search-res" id="searchResults"></div>
   <div class="section-head"><h2>Все направления</h2></div>
   <div class="course-grid" id="homeGrid"></div>
 </section>
 
 <section class="page" id="courses">
-  <div class="eyebrow">БИБЛИОТЕКА ЗНАНИЙ</div><h1 class="page-title">Каталог курсов</h1><p class="page-sub">Выбирай направление и двигайся от основ к собственным проектам. Главный язык — Python, второй — C++, а ещё SQL, Lua, C и TypeScript.</p>
+  <div class="eyebrow">БИБЛИОТЕКА ЗНАНИЙ</div><h1 class="page-title">Каталог курсов</h1><p class="page-sub">Выбирай направление и двигайся от основ к собственным проектам. Для первого занятия подойдут Python или JavaScript. В разделе веб-разработки есть и курс по HTML и CSS.</p>
   <div class="filters"><button class="filter active" data-filter="all">Все направления</button><button class="filter" data-filter="web">Веб-разработка</button><button class="filter" data-filter="code">Языки программирования</button></div>
   <div class="course-grid" id="catalog"></div>
 </section>
 
 <section class="page" id="lessons">
-  <div class="track-focus" id="trackFocus"><button class="focus-back" id="backToTracks">← Все языки</button></div>
+  <div class="track-focus" id="trackFocus"><button class="focus-back" data-go="home">Главная</button> <button class="focus-back" id="backToTracks">← Все языки</button></div>
   <div class="eyebrow">УЧИМСЯ ПО ШАГАМ</div><h1 class="page-title" id="trackTitle">Python</h1><p class="page-sub" id="trackSub"></p>
   <div class="track-tabs" id="trackTabs"></div>
   <div class="track-map" id="trackMap"></div>
@@ -460,7 +472,7 @@ body.focus-mode .topbar{display:none}
 </section>
 
 <section class="page" id="practice">
-  <div class="eyebrow">ПРОБУЙ САМ</div><h1 class="page-title">Практика кода</h1><p class="page-sub">Песочница: выбери язык, пиши любой код и запускай его. Для Python и C++ нужен интернет при первом запуске — языки подгружаются с CDN.</p>
+  <div class="eyebrow">ПРОБУЙ САМ</div><h1 class="page-title">Практика кода</h1><p class="page-sub">Для JavaScript и предпросмотра HTML и CSS достаточно браузера. Другим языкам при первой загрузке нужен интернет. Черновики хранятся в этом браузере.</p>
   <div class="filters" id="practiceLangs">
     <button class="filter active" data-plang="js">JavaScript</button>
     <button class="filter" data-plang="python">Python</button>
@@ -473,10 +485,10 @@ body.focus-mode .topbar{display:none}
   </div>
   
   <div class="editor-wrap">
-    <div class="editor-panel"><div class="editor-head"><span><span style="color:var(--red)">●</span> <span id="practiceFileName">script.js</span></span><div class="dots"><i></i><i></i><i></i></div></div><textarea id="code" spellcheck="false"></textarea></div>
-    <div class="editor-panel"><div class="editor-head"><span>Результат выполнения</span><span style="color:var(--green)">● Готов</span></div><div class="output" id="output">Здесь появится результат запуска программы.</div><iframe id="practicePreview" class="html-preview" style="display:none" sandbox="allow-scripts"></iframe></div>
+    <div class="editor-panel"><div class="editor-head"><span><span style="color:var(--red)">●</span> <span id="practiceFileName">script.js</span></span><div class="dots"><i></i><i></i><i></i></div></div><textarea id="code" aria-label="Код для практики" placeholder="Напиши код. Для запуска нажми Ctrl + Enter" spellcheck="false"></textarea></div>
+    <div class="editor-panel"><div class="editor-head"><span>Результат выполнения</span><span style="color:var(--green)">● Готов</span></div><div class="output" id="output" role="status">Здесь появится результат запуска программы.</div><iframe id="practicePreview" class="html-preview" style="display:none" sandbox="allow-scripts"></iframe></div>
   </div>
-  <div class="stdin-row" id="practiceStdinRow" style="display:none"><label>Ввод программы:</label><input id="practiceStdin" placeholder="каждая строка — отдельный ввод"></div>
+  <div class="stdin-row" id="practiceStdinRow" style="display:none"><label>Ввод программы:</label><textarea rows="2" aria-label="Ввод программы" id="practiceStdin" placeholder="Каждая строка — отдельный ввод"></textarea></div>
   <div class="run-row"><button class="secondary" id="resetCode">Сбросить</button><button class="primary" id="runCode">▶ Запустить код</button></div>
   <p class="notice" id="practiceNotice">Код выполняется прямо в браузере. Используй только собственные учебные примеры.</p>
 </section>
@@ -511,7 +523,7 @@ body.focus-mode .topbar{display:none}
       <p style="margin:6px 0 0"><span class="badge" id="projLangBadge">Python</span></p>
     </div>
     <div class="code-editor"><pre id="projHl" aria-hidden="true"></pre><textarea id="projCode" spellcheck="false"></textarea></div>
-    <div class="stdin-row" id="projStdinRow" style="display:none"><label>Ввод программы:</label><input id="projStdin" placeholder="каждая строка — отдельный ввод"></div>
+    <div class="stdin-row" id="projStdinRow" style="display:none"><label>Ввод программы:</label><textarea rows="2" aria-label="Ввод программы" id="projStdin" placeholder="Каждая строка — отдельный ввод"></textarea></div>
     <div class="run-row"><button class="secondary" id="projRun">▶ Запустить</button><button class="secondary" id="projDownload">Скачать файл</button><button class="secondary" id="projDelete" style="color:#ffaaa5">Удалить</button></div>
     <div class="term" id="projOutput"><span class="term-empty">Здесь появится вывод программы.</span></div>
     <iframe id="projPreview" class="html-preview" style="display:none" sandbox="allow-scripts"></iframe>
@@ -520,14 +532,14 @@ body.focus-mode .topbar{display:none}
 
 <section class="page" id="profile">
   <div class="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</div><h1 class="page-title">Профиль</h1><p class="page-sub">Информация об учебном профиле.</p>
-  <div class="profile-card"><div class="big-avatar" id="profileAvatar">М</div><div><h3 id="profileName">Миша</h3><p>Ученик · КодЛаб</p><p style="margin-top:8px">Начинающий разработчик</p></div></div>
+  <div class="profile-card"><div class="big-avatar" id="profileAvatar">У</div><div><h3 id="profileName">Ученик</h3><p>Ученик · КодЛаб</p><p style="margin-top:8px">Начинающий разработчик</p></div></div>
   <div class="name-form"><input type="text" id="nameInput" placeholder="Твоё имя" maxlength="30"><button class="primary" id="saveNameBtn">Сохранить имя</button></div>
   <p class="notice">Имя хранится только в этом браузере и показывается в профиле. Прогресс и проекты при смене имени не меняются.</p>
   
 </section>
 </main>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 <script>
 const NL=String.fromCharCode(10);
 const REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -536,7 +548,7 @@ function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t
 /* ---------- Имя в профиле ---------- */
 const NAME_KEY='kodlab_name';
 function getUserName(){
-  try{ const v=(localStorage.getItem(NAME_KEY)||'').trim(); return v||'Миша'; }catch(e){ return 'Миша'; }
+  try{ const v=(localStorage.getItem(NAME_KEY)||'').trim(); return v||'Ученик'; }catch(e){ return 'Ученик'; }
 }
 function applyUserName(){
   const name=getUserName();
@@ -549,7 +561,7 @@ function applyUserName(){
 document.getElementById('saveNameBtn').addEventListener('click',()=>{
   const v=(document.getElementById('nameInput').value||'').trim();
   if(!v){ toast('Введи имя — поле пустое'); return; }
-  try{ localStorage.setItem(NAME_KEY, v); }catch(e){}
+  try{ localStorage.setItem(NAME_KEY, v); }catch(e){ toast('Имя не сохранено. Проверь настройки браузера.'); return; }
   applyUserName();
   toast('Имя «'+v+'» сохранено');
 });
@@ -585,7 +597,7 @@ Python | 5000
 {id:'sql-1-3',n:3,title:'Только Кемерово',desc:'Выведи имена учеников, которые живут в Кемерово.',starter:`-- Выведи name из students, где city = 'Кемерово'
 `,expected:'Миша, Соня, Артём',expectedRows:[['Миша'],['Соня'],['Артём']],ordered:false,hint:"SELECT name FROM students WHERE city = 'Кемерово';"}
 ]},
-{id:'sql-2',n:2,title:'Сортировка и ограничение: ORDER BY и LIMIT',use:'Сортировка и ограничение — везде: топ-10 песен в чарте, самые дешёвые билеты, последние 5 сообщений в чате. Без ORDER BY база отдаёт строки в случайном порядке, а LIMIT оставляет только столько, сколько нужно.',mini:{t:'Топ-3 самых дорогих курса',d:'Выведи три самых дорогих курса по убыванию цены. Попробуй поменять LIMIT на 1 — останется только самый дорогой.',code:`SELECT title, price FROM courses ORDER BY price DESC LIMIT 3;`},theory:`<h4>ORDER BY — расставь по порядку</h4><p>ORDER BY ставит строки в нужном порядке. <b>SELECT title, price FROM courses ORDER BY price DESC</b> — «покажи курсы от дорогого к дешёвому». Слово DESC означает «по убыванию» (сначала большие), а ASC — «по возрастанию» (сначала маленькие). Если ничего не написать, считается ASC. ORDER BY всегда пишется после WHERE, в самом конце запроса.</p><h4>Сортировка по нескольким столбцам</h4><p>Можно сортировать сразу по двум столбцам: <b>ORDER BY age DESC, name ASC</b> — сначала по возрасту от старшего к младшему, а тех, у кого возраст одинаковый, — по имени от А до Я. База смотрит на второй столбец только тогда, когда первый не смог их различить.</p><h4>LIMIT — возьми только несколько</h4><p>LIMIT ограничивает, сколько строк показать: <b>LIMIT 3</b> — только первые три строки результата. Чаще всего LIMIT пишут вместе с ORDER BY: «топ-3 самых дорогих», «5 самых младших», «последние 10». Без ORDER BY LIMIT возьмёт первые попавшиеся строки — а это могут быть любые, порядок без сортировки никто не обещает.</p><h4>Как это работает шаг за шагом</h4><p>Разберём SELECT title FROM courses ORDER BY price ASC LIMIT 2. Шаг 1: берём таблицу courses. Шаг 2: ORDER BY price ASC — расставляем курсы по цене от дешёвого к дорогому: Математика 3000, Английский 4000, Python 5000, Робототехника 7000. Шаг 3: LIMIT 2 — отрезаем всё, кроме первых двух: Математика и Английский.</p><h4>Пример из жизни</h4><p>ORDER BY и LIMIT — как чарт песен: сначала все песни расставили по прослушиваниям (ORDER BY), а потом показали только первые десять (LIMIT 10). Одиннадцатая песня тоже существует — её просто не показали.</p><h4>Типичные ошибки</h4><ul><li><b>LIMIT без ORDER BY</b>: LIMIT 3 без сортировки вернёт любые три строки — «топ-3» из них не получится.</li><li><b>Неправильный порядок слов</b>: LIMIT пишется после ORDER BY. SELECT ... LIMIT 2 ORDER BY price — ошибка.</li><li><b>DESC не к тому столбцу</b>: в ORDER BY age DESC, name ASC слово DESC относится только к age, а name сортируется по возрастанию.</li><li><b>Сортировка по столбцу, которого нет в SELECT</b>: так можно — ORDER BY age работает, даже если в SELECT только name. Это не ошибка.</li></ul><h4>Запомни</h4><p>ORDER BY — сортировка: ASC по возрастанию, DESC по убыванию. LIMIT — сколько строк оставить. LIMIT без ORDER BY — случайные строки. Порядок в запросе: SELECT, FROM, WHERE, ORDER BY, LIMIT.</p>`,examples:[{code:`SELECT title, price FROM courses ORDER BY price DESC LIMIT 2;`,out:`title | price
+{id:'sql-2',n:2,title:'Сортировка и ограничение: ORDER BY и LIMIT',use:'Сортировка и ограничение — везде: топ-10 песен в чарте, самые дешёвые билеты, последние 5 сообщений в чате. Без ORDER BY база отдаёт строки без гарантированного порядка, а LIMIT оставляет только столько, сколько нужно.',mini:{t:'Топ-3 самых дорогих курса',d:'Выведи три самых дорогих курса по убыванию цены. Попробуй поменять LIMIT на 1 — останется только самый дорогой.',code:`SELECT title, price FROM courses ORDER BY price DESC LIMIT 3;`},theory:`<h4>ORDER BY — расставь по порядку</h4><p>ORDER BY ставит строки в нужном порядке. <b>SELECT title, price FROM courses ORDER BY price DESC</b> — «покажи курсы от дорогого к дешёвому». Слово DESC означает «по убыванию» (сначала большие), а ASC — «по возрастанию» (сначала маленькие). Если ничего не написать, считается ASC. Если есть WHERE и LIMIT, то ORDER BY пишется между ними.</p><h4>Сортировка по нескольким столбцам</h4><p>Можно сортировать сразу по двум столбцам: <b>ORDER BY age DESC, name ASC</b> — сначала по возрасту от старшего к младшему, а тех, у кого возраст одинаковый, — по имени от А до Я. База смотрит на второй столбец только тогда, когда первый не смог их различить.</p><h4>LIMIT — возьми только несколько</h4><p>LIMIT ограничивает, сколько строк показать: <b>LIMIT 3</b> — только первые три строки результата. Чаще всего LIMIT пишут вместе с ORDER BY: «топ-3 самых дорогих», «5 самых младших», «последние 10». Без ORDER BY LIMIT возьмёт первые попавшиеся строки — а это могут быть любые, порядок без сортировки никто не обещает.</p><h4>Как это работает шаг за шагом</h4><p>Разберём SELECT title FROM courses ORDER BY price ASC LIMIT 2. Шаг 1: берём таблицу courses. Шаг 2: ORDER BY price ASC — расставляем курсы по цене от дешёвого к дорогому: Математика 3000, Английский 4000, Python 5000, Робототехника 7000. Шаг 3: LIMIT 2 — отрезаем всё, кроме первых двух: Математика и Английский.</p><h4>Пример из жизни</h4><p>ORDER BY и LIMIT — как чарт песен: сначала все песни расставили по прослушиваниям (ORDER BY), а потом показали только первые десять (LIMIT 10). Одиннадцатая песня тоже существует — её просто не показали.</p><h4>Типичные ошибки</h4><ul><li><b>LIMIT без ORDER BY</b>: LIMIT 3 без сортировки вернёт любые три строки — «топ-3» из них не получится.</li><li><b>Неправильный порядок слов</b>: LIMIT пишется после ORDER BY. SELECT ... LIMIT 2 ORDER BY price — ошибка.</li><li><b>DESC не к тому столбцу</b>: в ORDER BY age DESC, name ASC слово DESC относится только к age, а name сортируется по возрастанию.</li><li><b>Сортировка по столбцу, которого нет в SELECT</b>: так можно — ORDER BY age работает, даже если в SELECT только name. Это не ошибка.</li></ul><h4>Запомни</h4><p>ORDER BY — сортировка: ASC по возрастанию, DESC по убыванию. LIMIT — сколько строк оставить. LIMIT без ORDER BY не гарантирует порядок строк. Порядок в запросе: SELECT, FROM, WHERE, ORDER BY, LIMIT.</p>`,examples:[{code:`SELECT title, price FROM courses ORDER BY price DESC LIMIT 2;`,out:`title | price
 Робототехника | 7000
 Python | 5000`},{code:`SELECT name FROM students ORDER BY name ASC LIMIT 3;`,out:`name
 Аня
@@ -1997,7 +2009,7 @@ TRACK_C,
   <!-- Добавь img с src и alt -->
 </body>
 </html>`,checks:[{need:'<img',label:'тег <img>'},{need:'https://picsum.photos/400/300',label:'адрес картинки'},{need:'alt=',label:'атрибут alt'}],hint:'<img src="https://picsum.photos/400/300" alt="Картинка">'},
-{id:'html-4-2',n:2,title:'Картинка с шириной',desc:'Добавь картинку с шириной 300 пикселей: атрибут width="300".',starter:`<!DOCTYPE html>
+{id:'html-4-2',n:2,title:'Картинка с шириной',desc:'Добавь картинку с адресом src, описанием alt и шириной width="300".',starter:`<!DOCTYPE html>
 <html>
 <head>
   <title>Картинки</title>
@@ -2354,18 +2366,47 @@ async function runCPP(code, stdin){
     return {ok:false, output:out, error:msg, line:cppLine(msg)};
   }
 }
-function jsLine(err){
-  const st=(err && err.stack)||'';
-  const m=st.match(/<anonymous>:(\d+):\d+/);
-  if(m) return +m[1];
-  if(err && err.lineNumber) return err.lineNumber;
-  return null;
+// Each synchronous JS exercise gets an independent execution context and a deadline.
+function jsExerciseWorker(){
+  self.onmessage=({data:code})=>{
+    const logs=[];
+    let size=0;
+    function write(...args){
+      const line=args.map(v=>typeof v==='object'?JSON.stringify(v):String(v)).join(' ');
+      size+=line.length+1;
+      if(size>50000||logs.length>=1000) throw Error('Слишком много вывода. Проверь условие цикла.');
+      logs.push(line);
+    }
+    const send=self.postMessage.bind(self);
+    try{
+      new Function('console',code)({log:write,warn:(...a)=>write('⚠',...a),error:(...a)=>write('Ошибка:',...a)});
+      send({ok:true,output:logs.join('\n')});
+    }catch(e){
+      const match=String(e?.stack||'').match(/<anonymous>:(\d+):\d+/);
+      send({ok:false,output:logs.join('\n'),error:String(e?.message||e),line:match?Math.max(1,Number(match[1])-2):null});
+    }
+  };
 }
 function runJS(code){
-  const logs=[];
-  const safeConsole={log:(...a)=>logs.push(a.map(v=>typeof v==='object'?JSON.stringify(v):String(v)).join(' ')),warn:(...a)=>logs.push('⚠ '+a.join(' ')),error:(...a)=>logs.push('Ошибка: '+a.join(' '))};
-  try{ new Function('console',code)(safeConsole); return {ok:true, output:logs.join(NL)}; }
-  catch(err){ return {ok:false, output:logs.join(NL), error:err.message, line:jsLine(err)}; }
+  return new Promise(resolve=>{
+    let url,worker,timer;
+    function finish(r){
+      clearTimeout(timer);
+      if(worker) worker.terminate();
+      if(url) URL.revokeObjectURL(url);
+      resolve(r);
+    }
+    try{
+      url=URL.createObjectURL(new Blob(['('+jsExerciseWorker.toString()+')()'],{type:'text/javascript'}));
+      worker=new Worker(url);
+      timer=setTimeout(()=>finish({ok:false,output:'',error:'Лимит 3 секунды. Проверь, заканчивается ли цикл.'}),3000);
+      worker.onmessage=({data})=>{
+        if(typeof data?.ok==='boolean' && typeof data.output==='string') finish(data);
+      };
+      worker.onerror=()=>finish({ok:false,error:'Ошибка в рабочем потоке JavaScript.',output:''});
+      worker.postMessage(code);
+    }catch(e){finish({ok:false,output:'',error:'Браузер заблокировал запуск JavaScript. Попробуй открыть сайт в другом браузере.'});}
+  });
 }
 async function runLang(lang, code, stdin){
   if(lang==='js') return runJS(code);
@@ -2979,11 +3020,120 @@ var KodLabTS = {
 if (typeof window !== 'undefined') window.KodLabTS = KodLabTS;
 
 function checkHTML(task, code){
-  const low=code.toLowerCase();
-  const missing=task.checks.filter(c=>!low.includes(c.need.toLowerCase()));
-  return {ok:missing.length===0, missing};
+  // Parse an inert template. Comments, attribute text and unrelated elements cannot satisfy a heading task.
+  const tpl=document.createElement('template');
+  tpl.innerHTML=code;
+  const root=tpl.content;
+  const all=sel=>Array.from(root.querySelectorAll(sel));
+  const norm=s=>s.replace(/\s+/g,' ').trim();
+  const value=el=>norm(el.textContent);
+  const has=(sel,text)=>all(sel).some(el=>value(el)===text);
+  const list=(sel,items)=>all(sel).some(el=>{
+    const rows=Array.from(el.children).filter(x=>x.localName==='li').map(value);
+    return rows.length===items.length && rows.every((x,i)=>x===items[i]);
+  });
+  const css=(tag,prop,expected)=>all('style').some(el=>{
+    const sheet=new CSSStyleSheet();
+    sheet.replaceSync(el.textContent);
+    return Array.from(sheet.cssRules).some(rule=>rule.selectorText?.split(',').some(t=>t.trim()===tag)
+      && expected.includes(rule.style.getPropertyValue(prop).trim().toLowerCase()));
+  });
+  const tests={
+    'html-1-1':()=>has('h1','Мой первый сайт'),
+    'html-1-2':()=>has('title','КодЛаб'),
+    'html-1-3':()=>has('p','Я учусь делать сайты'),
+    'html-2-1':()=>has('h1','КодЛаб')&&has('h2','Наши курсы'),
+    'html-2-2':()=>has('p strong','Python'),
+    'html-2-3':()=>all('p').some(p=>{const parts=p.innerHTML.split(/<br\b[^>]*>/i);return parts.length===2&&norm(parts[0])==='Первая строка'&&norm(parts[1])==='Вторая строка';}),
+    'html-3-1':()=>list('ul',['Python','C++','JavaScript']),
+    'html-3-2':()=>has('a[href="https://example.com"],a[href="https://example.com/"]','Наш сайт'),
+    'html-3-3':()=>list('ol',['Открой редактор','Напиши код','Запусти']),
+    'html-4-1':()=>!!root.querySelector('img[src="https://picsum.photos/400/300"][alt="Картинка"]'),
+    'html-4-2':()=>!!root.querySelector('img[width="300"][alt][src]:not([src=""])'),
+    'html-4-3':()=>all('figure').some(f=>f.querySelector('img')&&value(f.querySelector('figcaption')||{textContent:''})==='Моя картинка'),
+    'html-5-1':()=>css('h1','color',['red','rgb(255, 0, 0)']),
+    'html-5-2':()=>css('body','background-color',['rgb(238, 238, 238)','#eeeeee','#eee']),
+    'html-5-3':()=>css('p','font-size',['20px']),
+    'html-6-1':()=>all('h1').some(el=>value(el)),
+    'html-6-2':()=>all('p').some(el=>value(el))&&all('ul').some(el=>Array.from(el.children).filter(i=>i.localName==='li'&&value(i)).length>=2),
+    'html-6-3':()=>css('h1','color',['red','rgb(255, 0, 0)'])
+  };
+  try{if(tests[task.id]?.())return {ok:true,missing:[]};}catch(e){return {ok:false,missing:[{label:'проверка стилей требует современного браузера'}]};}
+  return {ok:false,missing:[{label:'проверь структуру и содержимое элементов'}]};
 }
 /* ---------- Состояние и прогресс ---------- */
+// Local drafts survive course changes. Keep an in-memory copy if storage is unavailable.
+const draftCache=new Map();
+let warnedAboutStorage=false;
+function storageNotice(){
+  if(!warnedAboutStorage) toast('Хранилище недоступно. Скопируй код перед выходом.');
+  warnedAboutStorage=true;
+}
+function remember(key,value){
+  draftCache.set(key,value);
+  try{localStorage.setItem('kodlab_draft_'+key,value);}catch(e){ storageNotice(); }
+}
+function recall(key,fallback=''){
+  if(draftCache.has(key)) return draftCache.get(key);
+  try{return localStorage.getItem('kodlab_draft_'+key)??fallback;}catch(e){return fallback;}
+}
+function draftKey(el){
+  for(const name of ['code','freeCode','stdin','freeStdin']) if(el.dataset[name]) return name+'_'+el.dataset[name];
+  if(el.id==='code'||el.id==='practiceStdin') return el.id+'_'+practiceLang;
+}
+function restoreDrafts(root){
+  for(const el of root.querySelectorAll('textarea')){
+    const key=draftKey(el);
+    if(key) el.value=recall(key,el.value);
+  }
+}
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.tagName!=='TEXTAREA') return;
+  const key=draftKey(el);
+  if(key) remember(key,el.value);
+  if(el.id==='code'){
+    document.getElementById('practicePreview').style.display='none';
+    const out=document.getElementById('output');
+    out.style.display='block';out.textContent='Код изменён. Нажми «Запустить код».';
+  }
+  if(el.dataset.code){
+    const term=document.querySelector('[data-term="'+el.dataset.code+'"]');
+    if(term)term.textContent='Код изменён. Проверь его ещё раз.';
+    const res=document.getElementById('res-'+el.dataset.code);
+    res.classList.remove('ok','bad');
+    res.textContent=solved.has(el.dataset.code)?'Задание уже зачтено. Новую версию можно проверить ещё раз.':'';
+  }
+});
+function updateContinue(){
+  const next=nextLesson();
+  const button=document.getElementById('startBtn');
+  button.textContent=next?(recall('lastLesson')?'Продолжить обучение ↗':'Начать обучение ↗'):'Мои проекты ↗';
+  document.getElementById('continuePlay').textContent=next?'Продолжить →':'К проектам →';
+}
+document.getElementById('quickJS').addEventListener('click',()=>{
+  openLessonById('js-1');
+  requestAnimationFrame(()=>{
+    const input=document.querySelector('[data-code="js-1-2"]');
+    input.focus({preventScroll:true});
+    input.setSelectionRange(input.value.length,input.value.length);
+    input.closest('.task').scrollIntoView({block:'center',behavior:'instant'});
+  });
+});
+document.getElementById('lessonSearch').addEventListener('keydown',e=>{
+  if(e.key==='Enter') document.querySelector('#searchResults [data-open-lesson]')?.click();
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('[role="button"]') && (e.key==='Enter'||e.key===' ')){
+    e.preventDefault(); e.target.click();return;
+  }
+  if(e.key!=='Enter'||!(e.ctrlKey||e.metaKey)||e.target.tagName!=='TEXTAREA') return;
+  const el=e.target;
+  const btn=el.id==='code'?document.getElementById('runCode'):el.id==='projCode'?document.getElementById('projRun'):
+    el.closest('.ttab-body')?.querySelector('[data-check],[data-run-free]');
+  if(btn){ e.preventDefault();btn.click(); }
+});
+
 const STORE_KEY='kodlab_solved_v2';
 let solved=new Set();
 try{
@@ -2994,7 +3144,7 @@ try{
     if(solved.size) saveSolved();
   }
 }catch(e){ solved=new Set(); }
-function saveSolved(){ try{ localStorage.setItem(STORE_KEY,JSON.stringify([...solved])); }catch(e){} }
+function saveSolved(){ try{ localStorage.setItem(STORE_KEY,JSON.stringify([...solved])); }catch(e){ storageNotice(); } }
 function trackTotal(t){ return t.lessons.reduce((s,l)=>s+l.tasks.length,0); }
 function trackSolved(t){ return t.lessons.reduce((s,l)=>s+l.tasks.filter(x=>solved.has(x.id)).length,0); }
 function trackLessonsDone(t){ return t.lessons.filter(l=>l.tasks.every(x=>solved.has(x.id))).length; }
@@ -3009,26 +3159,25 @@ function findLesson(lessonId){
   return null;
 }
 function lessonDone(l){ return l.tasks.every(t=>solved.has(t.id)); }
-function stripTags(s){ return String(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim(); }
+function stripTags(s){ return String(s).replace(/<[^>]+>/g,' ').replaceAll('&lt;','<').replaceAll('&gt;','>').replace(/\s+/g,' ').trim(); }
 /* ---------- Навигация ---------- */
 const pages={home:'Главная',courses:'Каталог курсов',lessons:'Уроки',practice:'Практика кода',projects:'Мои проекты',profile:'Профиль'};
 function showPage(name){
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
   document.getElementById('crumb').textContent=pages[name]||name;
-  document.getElementById('sidebar').classList.remove('open');
-  const _ov=document.getElementById('sidebarOverlay'); if(_ov) _ov.classList.remove('open');
+  closeSidebar();
   window.scrollTo({top:0,behavior:'smooth'});
-  try{ if(name==='home') renderHomeGrid(); }catch(e){}
+  try{ if(name==='home'){ renderHomeGrid();updateProgress(false); } }catch(e){}
   try{ if(name==='courses') renderCatalog(catalogFilter); }catch(e){}
   try{ if(name==='projects') renderProjects(); }catch(e){}
 
   document.body.classList.toggle('focus-mode', lessonsFocus && name==='lessons');
 }
-function openSidebar(){document.getElementById('sidebar').classList.add('open');const ov=document.getElementById('sidebarOverlay');if(ov)ov.classList.add('open');}
-function closeSidebar(){document.getElementById('sidebar').classList.remove('open');const ov=document.getElementById('sidebarOverlay');if(ov)ov.classList.remove('open');}
+function openSidebar(){document.getElementById('menuToggle').setAttribute('aria-expanded','true');document.getElementById('sidebar').classList.add('open');const ov=document.getElementById('sidebarOverlay');if(ov)ov.classList.add('open');}
+function closeSidebar(){document.getElementById('menuToggle').setAttribute('aria-expanded','false');document.getElementById('sidebar').classList.remove('open');const ov=document.getElementById('sidebarOverlay');if(ov)ov.classList.remove('open');}
 function toggleSidebar(){const sb=document.getElementById('sidebar');if(sb.classList.contains('open'))closeSidebar();else openSidebar();}
-function startLearning(){try{const nxt=nextLesson();if(nxt&&nxt.lesson){openLessonById(nxt.lesson.id);return;}}catch(e){}showPage('lessons');}
+function startLearning(){const nxt=nextLesson();if(nxt)openLessonById(nxt.lesson.id);else showPage('projects');}
 document.addEventListener('click',e=>{const gp=e.target.closest('[data-go]');if(gp){showPage(gp.dataset.go);return;}const pp=e.target.closest('[data-page]');if(pp){showPage(pp.dataset.page);return;}});
 const _startBtn=document.getElementById('startBtn');if(_startBtn)_startBtn.addEventListener('click',startLearning);
 const _menuBtn=document.getElementById('menuToggle');if(_menuBtn)_menuBtn.addEventListener('click',e=>{e.stopPropagation();toggleSidebar();});
@@ -3042,6 +3191,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
+    if(document.getElementById('sidebar').classList.contains('open')){closeSidebar();return;}
     if(lessonsFocus && document.getElementById('lessons').classList.contains('active')){ showTrackChoice(); return; }
     closeSidebar();
   }
@@ -3058,9 +3208,9 @@ function courseCardHTML(t,i){
   const total=trackTotal(t), done=trackSolved(t);
   const has=t.lessons.length>0;
   const tag=t.tag;
-  const meta=t.lessons.length+' уроков · '+done+' из '+total+' заданий';
+  const meta=t.lessons.length+(t.lessons.length===4?' урока · ':' уроков · ')+done+' из '+total+' заданий';
   const pct=has&&total?Math.round(done/total*100):0;
-  return '<article class="course reveal" data-track="'+t.id+'" style="animation-delay:'+Math.min(i*70,350)+'ms">'
+  return '<article tabindex="0" role="button" class="course reveal" data-track="'+t.id+'" style="animation-delay:'+Math.min(i*70,350)+'ms">'
     +'<div class="course-top"><div class="course-icon">'+esc(t.icon)+'</div><span class="tag">'+esc(tag)+'</span></div>'
     +'<h3>'+esc(t.name)+'</h3><p>'+esc(t.desc)+'</p>'
     +(has?'<div class="progress" style="margin:12px 0 0"><i style="width:'+pct+'%"></i></div>':'')
@@ -3104,7 +3254,7 @@ function openLessonById(lessonId){
 }
 document.getElementById('continuePlay').addEventListener('click',()=>{
   const nxt=nextLesson();
-  if(!nxt) return;
+  if(!nxt){showPage('projects');return;}
   openLessonById(nxt.lesson.id);
 });
 /* ---------- Поиск уроков на главной ---------- */
@@ -3112,18 +3262,20 @@ function lessonSearchResults(q){
   q=(q||'').trim().toLowerCase();
   if(q.length<2) return [];
   const out=[];
+  const words=q.replaceAll('ё','е').split(/\s+/);
   for(const t of TRACKS) for(const l of t.lessons){
-    if(l.title.toLowerCase().includes(q)) out.push({track:t,lesson:l});
+    const text=[t.name,l.title,...l.tasks.map(task=>task.title)].join(' ').toLowerCase().replaceAll('ё','е');
+    if(words.every(w=>text.includes(w))) out.push({track:t,lesson:l,rank:t.name.toLowerCase()===q?0:l.title.toLowerCase().includes(q)?1:2});
   }
-  return out.slice(0,8);
+  return out.sort((a,b)=>a.rank-b.rank).slice(0,8);
 }
 function renderLessonSearch(){
   const inp=document.getElementById('lessonSearch'); if(!inp) return;
   const box=document.getElementById('searchResults'); if(!box) return;
   const res=lessonSearchResults(inp.value);
-  if(!inp.value.trim()){ box.innerHTML=''; return; }
+  if(inp.value.trim().length<2){ box.innerHTML=''; return; }
   if(!res.length){ box.innerHTML='<div class="empty-state">Ничего не нашлось. Попробуй другое слово — например, «цикл» или «строки».</div>'; return; }
-  box.innerHTML=res.map(r=>'<div class="search-item" data-open-lesson="'+r.lesson.id+'"><b>'+esc(r.track.name)+' · Урок '+r.lesson.n+': '+esc(r.lesson.title)+'</b><span>Открыть →</span></div>').join('');
+  box.innerHTML=res.map(r=>'<button class="search-item" data-open-lesson="'+r.lesson.id+'"><b>'+esc(r.track.name)+' · Урок '+r.lesson.n+': '+esc(r.lesson.title)+'</b><span>Открыть →</span></button>').join('');
 }
 document.getElementById('lessonSearch').addEventListener('input',renderLessonSearch);
 document.getElementById('searchResults').addEventListener('click',e=>{
@@ -3131,6 +3283,13 @@ document.getElementById('searchResults').addEventListener('click',e=>{
   openLessonById(it.dataset.openLesson);
 });
 function nextLesson(){
+  const last=findLesson(recall('lastLesson'));
+  if(last){
+    if(!lessonDone(last.lesson)) return last;
+    const lessons=last.track.lessons;
+    const next=lessons.slice(lessons.indexOf(last.lesson)+1).find(l=>!lessonDone(l))||lessons.find(l=>!lessonDone(l));
+    if(next) return {track:last.track,lesson:next};
+  }
   for(const t of TRACKS) for(const l of t.lessons) if(!lessonDone(l)) return {track:t,lesson:l};
   return null;
 }
@@ -3162,24 +3321,24 @@ function taskHTML(t, lesson, lang){
   const isDone=solved.has(t.id);
   let h='<div class="task" data-task="'+t.id+'">'
     +'<div class="task-title">Задание '+lesson.n+'.'+t.n+'. '+esc(t.title)+'</div>'
-    +'<p>'+esc(t.desc)+'</p>';
+    +'<p>'+esc(t.desc.replaceAll('&lt;','<').replaceAll('&gt;','>'))+'</p>';
   if(hasStdin) h+='<div class="stdin-chip">Ввод для проверки: <b>'+esc(t.stdin).replace(/\n/g,' ⏎ ')+'</b> — программа запустится именно с этим вводом.</div>';
   h+='<div class="task-tabs"><button class="ttab active" data-ttab="solve" data-task="'+t.id+'">Решить задание</button><button class="ttab" data-ttab="free" data-task="'+t.id+'">Свободная практика</button></div>';
   h+='<div class="ttab-body" data-pane="solve" data-task="'+t.id+'">';
-  h+='<div class="task-editor-label">Код для задания</div>';
-  h+='<textarea spellcheck="false" data-code="'+t.id+'">'+esc(t.starter)+'</textarea>';
-  if(hasStdin) h+='<div class="stdin-row"><label>Ввод программы:</label><input data-stdin="'+t.id+'" value="'+esc(t.stdin)+'"></div>';
+  h+='<div class="task-editor-label">Код для задания · Ctrl + Enter для проверки</div>';
+  h+='<textarea aria-label="Код решения" spellcheck="false" data-code="'+t.id+'">'+esc(t.starter)+'</textarea>';
+  if(hasStdin) h+='<div class="stdin-row"><label>Ввод программы:</label><textarea rows="2" aria-label="Ввод программы" data-stdin="'+t.id+'">'+esc(t.stdin)+'</textarea></div>';
   h+='<div class="run-row" style="justify-content:flex-start">'
     +(isHTML?'<button class="secondary" data-show="'+t.id+'">Предпросмотр</button>':'<button class="secondary" data-run="'+t.id+'">▶ Запустить</button>')
     +'<button class="primary" data-check="'+t.id+'">Проверить</button>'
     +'<button class="secondary" data-hint="'+t.id+'">Показать подсказку</button></div>';
   if(isHTML) h+='<iframe class="html-preview" data-preview="'+t.id+'" sandbox="allow-scripts" style="display:none"></iframe>';
   else h+='<div class="term" data-term="'+t.id+'"><span class="term-empty">Запусти код, чтобы увидеть вывод программы.</span></div>';
-  h+='<div class="check-result'+(isDone?' ok':'')+'" id="res-'+t.id+'">'+(isDone?checkSVG()+'Верно ✓ Задание решено.':'')+'</div>';
+  h+='<div role="status" class="check-result'+(isDone?' ok':'')+'" id="res-'+t.id+'">'+(isDone?checkSVG()+'Задание уже зачтено.':'')+'</div>';
   h+='</div>';
   h+='<div class="ttab-body" data-pane="free" data-task="'+t.id+'" hidden>';
   h+='<textarea spellcheck="false" data-free-code="'+t.id+'">'+esc(freeStarter(lang))+'</textarea>';
-  if(lang==='python'||lang==='cpp'||lang==='lua'||lang==='c') h+='<div class="stdin-row"><label>Ввод программы:</label><input data-free-stdin="'+t.id+'" placeholder="каждая строка — отдельный ввод"></div>';
+  if(lang==='python'||lang==='cpp'||lang==='lua'||lang==='c') h+='<div class="stdin-row"><label>Ввод программы:</label><textarea rows="2" aria-label="Ввод программы" data-free-stdin="'+t.id+'" placeholder="Каждая строка — отдельный ввод"></textarea></div>';
   h+='<div class="run-row" style="justify-content:flex-start">'
     +(isHTML?'<button class="secondary" data-run-free="'+t.id+'">Предпросмотр</button>':'<button class="secondary" data-run-free="'+t.id+'">▶ Запустить</button>')
     +'</div>';
@@ -3259,7 +3418,7 @@ function renderLessons(trackId, autoPreload, selectedLessonId){
     +'<header class="lesson-masthead">'
     +'<div class="lesson-overline"><span>'+esc(t.name).toUpperCase()+'</span><i></i><span>УРОК '+String(l.n).padStart(2,'0')+'</span></div>'
     +'<h2>'+esc(l.title)+'</h2>'
-    +'<p class="lesson-lead">'+esc(stripTags(l.theory).split(/[.!?]/)[0]||l.title)+'.</p>'
+    +'<p class="lesson-lead">'+esc(stripTags(l.theory.replace(/^<h4>.*?<\/h4>/,'' )).split(/[.!?](?:\s|$)/)[0]||l.title)+'.</p>'
     +'<div class="lesson-mastfoot"><span class="lesson-duration">'+l.tasks.length+' практических задания</span><span class="lesson-progress-label" data-badge="'+l.id+'">'+(done?'Завершён ✓':cnt+' из '+l.tasks.length+' выполнено')+'</span></div>'
     +'<div class="lesson-progress-line"><i style="width:'+Math.round(cnt/l.tasks.length*100)+'%"></i></div>'
     +'</header><div class="lesson-content">';
@@ -3291,6 +3450,8 @@ function renderLessons(trackId, autoPreload, selectedLessonId){
     +'<button class="lesson-nav-button next" data-next-lesson="'+(index<t.lessons.length-1?t.lessons[index+1].id:'')+'" '+(index===t.lessons.length-1?'disabled':'')+'><small>СЛЕДУЮЩИЙ</small><b>'+(index<t.lessons.length-1?esc(t.lessons[index+1].title):'Курс завершён')+'</b><span>→</span></button>'
     +'</footer></article>';
   box.innerHTML=html;
+  remember('lastLesson',l.id);
+  restoreDrafts(box);
   l.examples.forEach((ex,ei)=>{
     if(t.id==='html'){
       const fr=box.querySelector('[data-ex-preview="'+l.id+'-'+ei+'"]');
@@ -3396,7 +3557,7 @@ function markSolved(task, lesson, resEl){
   const first=!solved.has(task.id);
   solved.add(task.id); saveSolved();
   resEl.classList.remove('bad'); resEl.classList.add('ok');
-  resEl.innerHTML=checkSVG()+'Верно ✓ Отличная работа!';
+  resEl.innerHTML=checkSVG()+'Верно! В этом уроке выполнено '+lesson.tasks.filter(t=>solved.has(t.id)).length+' из '+lesson.tasks.length+' заданий.';
   const taskEl=document.querySelector('[data-task="'+task.id+'"]');
   if(taskEl){ taskEl.classList.add('success'); setTimeout(()=>taskEl.classList.remove('success'),950); }
   updateLessonBadge(lesson);
@@ -3425,6 +3586,14 @@ async function scrollToRes(taskId){
   const r=document.getElementById('res-'+taskId);
   if(r && r.scrollIntoView) r.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'nearest'});
 }
+const JS_CASES={
+  'js-5-1':['add',[[[2,3],5],[[-4,4],0]]],
+  'js-5-2':['greet',[[['Анна'],'Привет, Анна!'],[['Илья'],'Привет, Илья!']]],
+  'js-5-3':['isEven',[[[3],false],[[0],true]]],
+  'js-6-1':['makeTitle',[[['Код'],'<h1>Код</h1>'],[['А'],'<h1>А</h1>']]],
+  'js-6-2':['repeatWord',[[['Да',2],'Да Да'],[['Нет',1],'Нет']]],
+  'js-6-3':['sumTo',[[[3],6],[[5],15]]]
+};
 async function checkTask(taskId){
   const found=findTask(taskId); if(!found) return;
   const {task,lesson,track}=found;
@@ -3449,13 +3618,14 @@ async function checkTask(taskId){
     if(chk.ok){ markSolved(task, lesson, resEl); }
     else{
       resEl.classList.add('bad');
-      resEl.textContent='Пока не то. Не хватает: '+chk.missing.map(m=>m.label).join(', ')+'. Подсказка: '+task.hint;
+      resEl.textContent='Пока не то, '+chk.missing.map(m=>m.label).join(', ')+'. Подсказка: '+task.hint;
     }
     scrollToRes(taskId);
     return;
   }
   if(lang==='sql'){
     const r=await checkSqlTask(task, code);
+    if(!ta.isConnected||ta.value!==code)return;
     const term=document.querySelector('[data-term="'+taskId+'"]');
     setTerm(term, r.output||'', r.ok?'':'term-err');
     resEl.classList.remove('ok','bad');
@@ -3469,6 +3639,7 @@ async function checkTask(taskId){
   }
   const term=document.querySelector('[data-term="'+taskId+'"]');
   const r=await runWithLoader(term, lang, code, task.stdin, lang==='python'?'Загружаю Python…':lang==='cpp'?'Загружаю C++…':lang==='sql'?'Загружаю SQL…':lang==='lua'?'Загружаю Lua…':lang==='c'?'Загружаю C…':lang==='ts'?'Загружаю TypeScript…':'');
+  if(!ta.isConnected||ta.value!==code)return;
   if(!r.ok){
     setTerm(term, r.output||'', 'term-err');
     resEl.classList.remove('ok'); resEl.classList.add('bad');
@@ -3478,9 +3649,23 @@ async function checkTask(taskId){
   }
   setTerm(term, r.output, '');
   const actual=r.output.trim();
+  if(actual===task.expected.trim() && JS_CASES[taskId]){
+    const [fn,tests]=JS_CASES[taskId];
+    const snippet=tests.map(([args,result])=>'if (typeof '+fn+' !== "function" || '+fn+'(...'+JSON.stringify(args)+') !== '+JSON.stringify(result)+') throw Error("Проверь функцию");').join(NL);
+    const extra=await runJS(code+NL+snippet);
+    if(!ta.isConnected||ta.value!==code)return;
+    if(!extra.ok){
+      resEl.classList.remove('ok');resEl.classList.add('bad');
+      resEl.textContent='Вывод совпал, но проверь, что функция '+fn+' возвращает правильный результат и для других аргументов.';
+      scrollToRes(taskId);return;
+    }
+  }
   resEl.classList.remove('ok','bad');
   if(actual===task.expected.trim()){
     markSolved(task, lesson, resEl);
+  }else if(taskId==='js-1-2' && actual==='23'){
+    resEl.classList.add('bad');
+    resEl.textContent='Получилось 23, а нужно 5. В кавычках цифры становятся текстом. Знак + склеивает строки. Попробуй убрать кавычки.';
   }else if(actual===''){
     resEl.classList.add('bad');
     resEl.textContent='Пока не то. Программа ничего не вывела. Ожидалось: «'+task.expected+'». Подсказка: '+task.hint;
@@ -3608,9 +3793,11 @@ function animateCount(el, to, fmt, key){
   requestAnimationFrame(tick);
 }
 function updateProgress(animate){
-  const total=totalTasks(), done=solved.size;
-  const pct=total?Math.round(done/total*100):0;
+  updateContinue();
+  const total=totalTasks(), done=TRACKS.reduce((n,t)=>n+trackSolved(t),0);
+  const pct=total?(done===total?100:Math.min(99,Math.max(done?1:0,Math.round(done/total*100)))):0;
   const doneLessons=TRACKS.reduce((s,t)=>s+trackLessonsDone(t),0);
+  document.getElementById('doneTasks').textContent=done+' из '+total+' заданий';
   animatePct(pct);
   const mp=document.getElementById('mainProgress'); if(mp) mp.style.width=pct+'%';
   const lc=document.getElementById('lessonCount'); animateCount(lc, doneLessons, function(v){ return v+' из '+totalLessons()+' уроков'; }, 'lc');
@@ -3626,7 +3813,7 @@ function updateProgress(animate){
   if(nxt){
     if(cm) cm.textContent=nxt.track.name.toUpperCase()+' · УРОК '+String(nxt.lesson.n).padStart(2,'0');
     if(ct) ct.textContent=nxt.lesson.title;
-    if(cd) cd.textContent=stripTags(nxt.lesson.theory).slice(0,110)+'…';
+    if(cd){const summary=nxt.lesson.use||stripTags(nxt.lesson.theory);cd.textContent=summary.length>130?summary.slice(0,129).replace(/\s+\S*$/,'')+'…':summary;}
     const ld=trackLessonsDone(nxt.track);
     if(cl) cl.textContent=ld+' из '+nxt.track.lessons.length+' уроков';
     if(cb) cb.style.width=(nxt.track.lessons.length?ld/nxt.track.lessons.length*100:0)+'%';
@@ -3646,7 +3833,7 @@ document.querySelectorAll('[data-plang]').forEach(btn=>btn.addEventListener('cli
   document.querySelectorAll('[data-plang]').forEach(x=>x.classList.remove('active'));
   btn.classList.add('active');
   practiceLang=btn.dataset.plang;
-  document.getElementById('code').value='';
+  restoreDrafts(document.getElementById('practice'));
   document.getElementById('practiceFileName').textContent=PRACTICE_FILES[practiceLang];
   /* Ленивая загрузка раннера: при первом выборе языка в практике. */
   if(CDN_LANGS.indexOf(practiceLang)>=0 && langState[practiceLang]!=='ready') preloadOne(practiceLang);
@@ -3665,7 +3852,11 @@ document.querySelectorAll('[data-plang]').forEach(btn=>btn.addEventListener('cli
     'HTML и CSS показываются живым предпросмотром рядом.';
 }));
 document.getElementById('resetCode').addEventListener('click',()=>{
+  if(document.getElementById('code').value && !confirm('Очистить черновик этого языка?')) return;
   document.getElementById('code').value='';
+  remember('code_'+practiceLang,'');
+  document.getElementById('output').style.display='block';
+  document.getElementById('practicePreview').style.display='none';
   document.getElementById('output').textContent='Поле очищено.';
 });
 document.getElementById('runCode').addEventListener('click',async ()=>{
@@ -3680,7 +3871,9 @@ document.getElementById('runCode').addEventListener('click',async ()=>{
   const stdin=document.getElementById('practiceStdin').value;
   if(practiceLang==='python'||practiceLang==='cpp'||practiceLang==='sql'||practiceLang==='lua'||practiceLang==='c'||practiceLang==='ts') out.innerHTML=loaderHTML('Загружаю '+({python:'Python',cpp:'C++',sql:'SQL',lua:'Lua',c:'C',ts:'TypeScript'}[practiceLang]||practiceLang)+'…');
   else out.innerHTML='Выполняю…';
-  const r=await runWithLoader(null, practiceLang, code, stdin, '');
+  const started=practiceLang;
+  const r=await runWithLoader(null, started, code, stdin, '');
+  if(started!==practiceLang||document.getElementById('code').value!==code) return;
   if(!r.ok){ out.innerHTML='<span class="term-err">Ошибка: '+esc(r.error)+'</span>'; }
   else out.textContent=r.output||'Код выполнен. (Нет вывода в консоль)';
 });
@@ -3739,9 +3932,7 @@ let projects=[];
 try{
   projects=JSON.parse(localStorage.getItem(PROJ_KEY)||'[]');
   if(!Array.isArray(projects)) projects=[];
-  // Удаляем оставшийся демонстрационный проект «Калькулятор», не трогая остальные работы.
-  const cleanProjects=projects.filter(p=>String(p.name||'').trim().toLowerCase()!=='калькулятор');
-  if(cleanProjects.length!==projects.length){ projects=cleanProjects; localStorage.setItem(PROJ_KEY,JSON.stringify(projects)); }
+  projects=projects.filter(p=>p && typeof p.id==='string' && typeof p.name==='string' && typeof p.code==='string' && Object.hasOwn(PROJ_EXT,p.lang));
 }catch(e){ projects=[]; }
 function saveProjects(){
   try{
@@ -3764,7 +3955,7 @@ function renderProjects(){
   grid.innerHTML=sorted.map((p,i)=>{
     const d=new Date(p.updated);
     const ds=d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
-    return '<article class="course proj-card reveal" data-proj="'+p.id+'" style="animation-delay:'+Math.min(i*70,350)+'ms">'
+    return '<article tabindex="0" role="button" class="course proj-card reveal" data-proj="'+esc(p.id).replaceAll(String.fromCharCode(34),'&quot;')+'" style="animation-delay:'+Math.min(i*70,350)+'ms">'
       +'<div class="course-top"><div class="course-icon">'+esc(PROJ_LANG_NAME[p.lang].slice(0,2))+'</div><span class="tag">'+esc(PROJ_LANG_NAME[p.lang])+'</span></div>'
       +'<h3>'+esc(p.name)+'</h3><p>'+esc((p.code||'').split(NL).filter(l=>l.trim()).length)+' строк кода</p>'
       +'<div class="course-bottom"><span>'+esc(ds)+'</span><b>Открыть →</b></div></article>';
@@ -3773,10 +3964,12 @@ function renderProjects(){
 
 function addProject(name, lang, code){
   const p={id:'p'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36), name, lang, code, updated:Date.now()};
-  projects.push(p); saveProjects(); return p;
+  projects.push(p); if(!saveProjects())storageNotice(); return p;
 }
 function openProject(id){
   const p=projects.find(x=>x.id===id); if(!p) return;
+  clearTimeout(saveTimer);
+  document.getElementById('projStdin').value='';
   currentProj=p; projErrLine=null;
   document.getElementById('projectsListView').hidden=true;
   document.getElementById('projectEditorView').hidden=false;
@@ -3794,6 +3987,7 @@ function openProject(id){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function closeProject(){
+  clearTimeout(saveTimer);
   currentProj=null;
   document.getElementById('projectEditorView').hidden=true;
   document.getElementById('projectsListView').hidden=false;
@@ -3810,7 +4004,8 @@ function saveCurrentProject(){
   if(!currentProj) return;
   currentProj.code=document.getElementById('projCode').value;
   currentProj.updated=Date.now();
-  saveProjects();
+  const saved=saveProjects();
+  if(!saved){document.getElementById('projSavedNote').textContent='Не сохранено. Скачай файл.';return;}
   const d=new Date(currentProj.updated);
   document.getElementById('projSavedNote').textContent='Сохранено '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
 }
@@ -3858,6 +4053,7 @@ document.getElementById('projCode').addEventListener('keydown',e=>{
     const s=ta.selectionStart, en=ta.selectionEnd;
     ta.value=ta.value.slice(0,s)+'  '+ta.value.slice(en);
     ta.selectionStart=ta.selectionEnd=s+2;
+    saveCurrentProject();
     renderProjHighlight();
   }
 });
@@ -3877,7 +4073,9 @@ document.getElementById('projRun').addEventListener('click',async ()=>{
   const stdin=document.getElementById('projStdin').value;
   if(currentProj.lang==='python'||currentProj.lang==='cpp'||currentProj.lang==='sql'||currentProj.lang==='lua'||currentProj.lang==='c'||currentProj.lang==='ts') out.innerHTML=loaderHTML('Загружаю '+({python:'Python',cpp:'C++',sql:'SQL',lua:'Lua',c:'C',ts:'TypeScript'}[currentProj.lang]||currentProj.lang)+'…');
   else out.innerHTML='Выполняю…';
-  const r=await runWithLoader(null, currentProj.lang, code, stdin, '');
+  const started=currentProj;
+  const r=await runWithLoader(null, started.lang, code, stdin, '');
+  if(started!==currentProj||document.getElementById('projCode').value!==code)return;
   if(!r.ok){
     projErrLine=r.line||null;
     renderProjHighlight();
@@ -3940,9 +4138,12 @@ renderCatalog('all');
 renderHomeGrid();
 renderTotals();
 renderLessons('python', false);
+showTrackChoice();
 updateProgress(false);
 applyUserName();
-typeTick();
+restoreDrafts(document.getElementById('practice'));
+if(REDUCED) document.getElementById('typeCode').textContent=typeLines[0];
+else typeTick();
 </script>
 </body>
 </html>
