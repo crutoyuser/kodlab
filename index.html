@@ -476,7 +476,12 @@ body.focus-mode .topbar{height:60px;margin-bottom:18px}
  .theme-select button{width:33px}.avatar{width:32px;height:34px}
 }
 </style>
-</head>
+<style>
+.task-help:not(:empty){margin-top:12px;color:var(--muted);font-size:13px;line-height:1.55}
+.task-help button{min-height:44px}
+.task-help pre{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.check-result.tip{display:block;color:var(--text);background:var(--panel2);border:1px solid var(--line)}
+</style></head>
 <body>
 <div class="app">
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -959,7 +964,8 @@ int main() {
     // Выведи 2 + 3
     return 0;
 }`,expected:'5',hint:'printf("%d\\n", 2 + 3);'},
-{id:'c-1-3',n:3,title:'Привет по-русски',desc:'Выведи текст «Привет, КодЛаб!» — для вывода используем printf и латинский текст.',starter:`int main() {
+{id:'c-1-3',n:3,title:'Привет по-русски',desc:'Выведи латиницей «Privet, KodLab!» с помощью printf.',starter:`#include <stdio.h>
+int main() {
     // Выведи «Привет, КодЛаб!»
     return 0;
 }`,expected:'Privet, KodLab!',hint:'printf("Privet, KodLab!\\n");'}
@@ -1119,7 +1125,7 @@ int main() {
     printf("%d\\n", add(5, 7));
     return 0;
 }`,expected:'12',hint:'int add(int a, int b) {\n    return a + b;\n}'},
-{id:'c-5-2',n:2,title:'Приветствие-функция',desc:'Напиши функцию void greet(), которая выводит «Привет, Alex!», и вызови её в main.',starter:`#include <stdio.h>
+{id:'c-5-2',n:2,title:'Приветствие-функция',desc:'Напиши функцию void greet(), которая выводит «Privet, Alex!», и вызови её в main.',starter:`#include <stdio.h>
 void greet() {
     // Выведи «Привет, Alex!»
 }
@@ -2641,7 +2647,7 @@ async function checkSqlTask(task, code){
   if(!String(code||'').trim()) return {ok:false, output:'', detail:'Запрос пустой — напиши SQL-запрос в редакторе.'};
   let SQL;
   try{ SQL=await loadSqlLibOnce(); }
-  catch(e){ return {ok:false, output:'', detail:'Не удалось загрузить SQL. Проверь интернет — sql.js подгружается с CDN при первом запуске.'}; }
+  catch(e){ return {ok:false, loadError:true, output:'', detail:'Не удалось загрузить SQL. Проверь интернет — sql.js подгружается с CDN при первом запуске.'}; }
   let db=null;
   try{
     db=createDemoDb(SQL);
@@ -2651,14 +2657,9 @@ async function checkSqlTask(task, code){
     if(task.verify) actual=execSql(db, task.verify).values;
     const cmp=compareSqlRows(actual, task.expectedRows, !!task.ordered);
     if(cmp.ok) return {ok:true, output:out, detail:''};
-    let detail='Пока не то. ';
-    if(cmp.reason==='count') detail+='Ожидалось строк: '+task.expectedRows.length+', а получилось: '+actual.length+'. ';
-    else if(cmp.reason==='order') detail+='Строки верные, но порядок не тот — проверь ORDER BY (строка '+cmp.row+'). ';
-    else detail+='Строки не совпадают с ожидаемыми. ';
-    detail+='Ожидалось: «'+task.expected+'». Подсказка: '+task.hint;
-    return {ok:false, output:out, detail:detail};
+    return {ok:false,output:out,detail:cmp.reason==='order'?'Проверь порядок строк.':''};
   }catch(e){
-    return {ok:false, output:'', detail:'Ошибка в запросе: '+sqlErrorText(e)+' Подсказка: '+task.hint};
+    return {ok:false,output:'',detail:'Ошибка в запросе: '+sqlErrorText(e)};
   }finally{
     try{ if(db) db.close(); }catch(e){}
   }
@@ -2784,9 +2785,7 @@ async function runLua(code, stdin){
 function checkLuaOutput(task, output){
   const actual=String(output==null?'':output).trim();
   const expected=String(task.expected||'').trim();
-  if(actual===expected) return {ok:true};
-  if(actual==='') return {ok:false, message:'Пока не то. Программа ничего не вывела. Ожидалось: «'+task.expected+'». Подсказка: '+task.hint};
-  return {ok:false, message:'Пока не то. Ожидалось: «'+task.expected+'», а получилось: «'+actual+'». Подсказка: '+task.hint};
+  return actual===expected?{ok:true}:{ok:false,message:taskTip(task)};
 }
 
 /* ---------- 2. Раннер C: тот же JSCPP, тот же загрузчик, что у C++ ----------
@@ -3393,7 +3392,7 @@ function taskHTML(t, lesson, lang){
   h+='<div class="task-tabs"><button class="ttab active" data-ttab="solve" data-task="'+t.id+'">Решить задание</button><button class="ttab" data-ttab="free" data-task="'+t.id+'">Свободная практика</button></div>';
   h+='<div class="ttab-body" data-pane="solve" data-task="'+t.id+'">';
   h+='<div class="task-editor-label">Код для задания · Ctrl + Enter для проверки</div>';
-  h+='<textarea aria-label="Код решения" spellcheck="false" data-code="'+t.id+'">'+esc(t.starter)+'</textarea>';
+  h+='<textarea aria-label="Код решения" spellcheck="false" data-code="'+t.id+'">'+esc(t.starter.replace(/^(\s*)(#(?!include)|\/\/|--).*$/gm,'$1$2 Твой код'))+'</textarea>';
   if(hasStdin) h+='<div class="stdin-row"><label>Ввод программы:</label><textarea rows="2" aria-label="Ввод программы" data-stdin="'+t.id+'">'+esc(t.stdin)+'</textarea></div>';
   h+='<div class="run-row" style="justify-content:flex-start">'
     +(isHTML?'<button class="secondary" data-show="'+t.id+'">Предпросмотр</button>':'<button class="secondary" data-run="'+t.id+'">▶ Запустить</button>')
@@ -3402,6 +3401,7 @@ function taskHTML(t, lesson, lang){
   if(isHTML) h+='<iframe class="html-preview" data-preview="'+t.id+'" sandbox="allow-scripts" style="display:none"></iframe>';
   else h+='<div class="term" data-term="'+t.id+'"><span class="term-empty">Запусти код, чтобы увидеть вывод программы.</span></div>';
   h+='<div role="status" class="check-result'+(isDone?' ok':'')+'" id="res-'+t.id+'">'+(isDone?checkSVG()+'Задание уже зачтено.':'')+'</div>';
+  h+='<div id="help-'+t.id+'" class="task-help">'+helpMarkup(t)+'</div>';
   h+='</div>';
   h+='<div class="ttab-body" data-pane="free" data-task="'+t.id+'" hidden>';
   h+='<textarea spellcheck="false" data-free-code="'+t.id+'">'+esc(freeStarter(lang))+'</textarea>';
@@ -3620,7 +3620,51 @@ document.addEventListener('click',function(e){
   retryLang(rb.dataset.retryLang);
 });
 renderLangStatus();
+const taskTips={"py-1-1": "Сверь регистр, пробелы и знаки препинания в приветствии.", "py-1-2": "Обрати внимание на кавычки. Какой тип данных у каждого значения и что для него означает плюс?", "py-1-3": "Проверь границу двух слов. Не появился ли между ними лишний пробел?", "cpp-1-1": "Сверь регистр, пробелы и знаки препинания в приветствии.", "cpp-1-2": "Проверь, как кавычки влияют на тип данных. Что произойдёт при сложении текста?", "cpp-1-3": "Проверь границу двух слов. Не появился ли между ними лишний пробел?", "js-1-1": "Сверь регистр, пробелы и знаки препинания в приветствии.", "js-1-2": "Обрати внимание на кавычки. Какой тип данных у каждого значения и что для него означает плюс?", "js-1-3": "Проверь границу двух слов. Не появился ли между ними лишний пробел?", "py-2-1": "Имя переменной и её значение — разные вещи. Что именно ты выводишь?", "py-2-2": "Проверь, что в вычислении участвуют обе переменные.", "py-2-3": "Отдели постоянную часть фразы от значения переменной. Проверь пробел на стыке.", "js-2-1": "Имя переменной и её значение — разные вещи. Что именно ты выводишь?", "js-2-2": "Проверь, что в вычислении участвуют обе переменные.", "js-2-3": "Отдели постоянную часть фразы от значения переменной. Проверь пробел на стыке.", "cpp-2-1": "Имя переменной и её значение — разные вещи. Что именно ты выводишь?", "cpp-2-2": "Проверь, что в вычислении участвуют обе переменные.", "cpp-2-3": "Выведи значение символьной переменной. Проверь, что её имя не стало текстом.", "ts-1-1": "Имя переменной и её значение — разные вещи. Что именно ты выводишь?", "ts-1-2": "Используй значение строковой переменной и проверь пунктуацию приветствия.", "ts-1-3": "Пометь обе суммы числовым типом. Подумай, из какой суммы вычесть другую.", "py-3-1": "Сначала прочитай имя из ввода. Затем проверь пробел и знаки препинания вокруг имени.", "py-3-2": "Убедись, что оба введённых значения обрабатываются как числа.", "py-3-3": "Используй возраст из ввода и подумай, как он изменится за год.", "cpp-3-1": "Сначала прочитай имя из ввода. Затем проверь пробел и знаки препинания вокруг имени.", "cpp-3-2": "Убедись, что оба введённых значения обрабатываются как числа.", "cpp-3-3": "Используй возраст из ввода и подумай, как он изменится за год.", "lua-2-1": "Сначала прочитай имя из ввода. Затем проверь пробел и знаки препинания вокруг имени.", "lua-2-2": "Убедись, что оба введённых значения обрабатываются как числа.", "lua-2-3": "Повтори введённое слово с помощью операции соединения строк.", "py-4-1": "Вспомни, какой символ обозначает умножение на клавиатуре.", "py-4-2": "Частное и остаток вычисляются разными операциями. Проверь порядок вывода.", "py-4-3": "Не путай возведение в степень с обычным умножением.", "lua-1-1": "Сверь регистр, пробелы и знаки препинания в приветствии.", "lua-1-2": "Вспомни, какой символ обозначает умножение на клавиатуре.", "lua-1-3": "Имя переменной и её значение — разные вещи. Что именно ты выводишь?", "py-5-1": "Нужна характеристика строки, а не её содержимое. Учитывай каждый символ.", "py-5-2": "Строку можно повторить несколько раз с помощью одной операции.", "py-5-3": "Проверь, подставляется ли значение переменной внутрь фразы.", "py-6-1": "Проверь, в какую ветку попадёт значение на самой границе.", "py-6-2": "Подумай, разрешено ли действие в день достижения указанного возраста.", "py-6-3": "Какой остаток получается при делении чётного числа на два?", "js-3-1": "Проверь, в какую ветку попадёт значение на самой границе.", "js-3-2": "Подумай, разрешено ли действие в день достижения указанного возраста.", "js-3-3": "Какой остаток получается при делении чётного числа на два?", "cpp-4-1": "Проверь, в какую ветку попадёт значение на самой границе.", "cpp-4-2": "Подумай, разрешено ли действие в день достижения указанного возраста.", "cpp-4-3": "Какой остаток получается при делении чётного числа на два?", "c-3-1": "Проверь, в какую ветку попадёт значение на самой границе.", "c-3-2": "Подумай, разрешено ли действие в день достижения указанного возраста.", "c-3-3": "Какой остаток получается при делении чётного числа на два?", "py-7-1": "Проверь начальное и последнее значения счётчика. Вывод должен происходить на каждом шаге.", "py-7-2": "Обновляй сумму внутри цикла, а итог покажи один раз после его завершения.", "py-7-3": "Посчитай, сколько раз выполняется тело цикла. Проверь место команды вывода.", "js-4-1": "Проверь начальное и последнее значения счётчика. Вывод должен происходить на каждом шаге.", "js-4-2": "Обновляй сумму внутри цикла, а итог покажи один раз после его завершения.", "js-4-3": "Посчитай, сколько раз выполняется тело цикла. Проверь место команды вывода.", "cpp-5-1": "Проверь начальное и последнее значения счётчика. Вывод должен происходить на каждом шаге.", "cpp-5-2": "Обновляй сумму внутри цикла, а итог покажи один раз после его завершения.", "cpp-5-3": "Посчитай, сколько раз выполняется тело цикла. Проверь место команды вывода.", "lua-4-1": "Проверь начальное и последнее значения счётчика. Вывод должен происходить на каждом шаге.", "lua-4-2": "Обновляй сумму внутри цикла, а итог покажи один раз после его завершения.", "lua-4-3": "Счётчик должен уменьшаться на каждом шаге. Проверь, когда завершится цикл.", "c-4-1": "Проверь начальное и последнее значения счётчика. Вывод должен происходить на каждом шаге.", "c-4-2": "Обновляй сумму внутри цикла, а итог покажи один раз после его завершения.", "c-4-3": "Счётчик должен уменьшаться на каждом шаге. Проверь, когда завершится цикл.", "py-8-1": "Нужен размер коллекции. Значения самих элементов здесь не важны.", "py-8-2": "Сначала измени существующий список, затем выведи его целиком.", "py-8-3": "Используй накопитель и проверь, что каждый элемент учтён ровно один раз.", "ts-2-1": "Нужен размер коллекции. Значения самих элементов здесь не важны.", "ts-2-2": "Сверь поля объекта с интерфейсом и обратись к нужному свойству.", "ts-2-3": "Добавь элемент в конец массива. Проверь разделитель между фруктами.", "py-9-1": "Функция должна вернуть вычисленный результат вызывающему коду. Проверь, где он выводится.", "py-9-2": "Проверь, как формируется приветствие и вызывается ли функция.", "py-9-3": "Проверь остаток от деления. Какой тип значения должен получиться по условию?", "js-5-1": "Функция должна вернуть вычисленный результат вызывающему коду. Проверь, где он выводится.", "js-5-2": "Проверь, как формируется приветствие и вызывается ли функция.", "js-5-3": "Проверь остаток от деления. Какой тип значения должен получиться по условию?", "cpp-7-1": "Функция должна вернуть вычисленный результат вызывающему коду. Проверь, где он выводится.", "cpp-7-2": "Проверь, как формируется приветствие и вызывается ли функция.", "cpp-7-3": "Проверь остаток от деления. Какой тип значения должен получиться по условию?", "c-5-1": "Функция должна вернуть вычисленный результат вызывающему коду. Проверь, где он выводится.", "c-5-2": "Проверь, как формируется приветствие и вызывается ли функция.", "c-5-3": "Проверь остаток от деления. Какой тип значения должен получиться по условию?", "ts-3-1": "Функция должна вернуть вычисленный результат вызывающему коду. Проверь, где он выводится.", "ts-3-2": "Проверь, как формируется приветствие и вызывается ли функция.", "ts-3-3": "Параметр допускает два типа. Вспомни, как записывают объединение типов.", "py-10-1": "Обратись к значению по имени ключа. Помни, что сам ключ — текст.", "py-10-2": "Сначала создай новую пару в существующем словаре, затем прочитай её значение.", "py-10-3": "Посчитай записи словаря. Каждый ключ вместе со значением даёт одну запись.", "py-11-1": "Подумай, с какого числа начать и какой шаг позволит пропускать нечётные числа.", "py-11-2": "Увеличивай счётчик только при выполнении условия. Проверь границу сравнения.", "py-11-3": "У среза есть направление обхода. Как его изменить?", "py-12-1": "Сначала сравни догадку с секретом. Проверь, что при совпадении выполняется только одна ветка.", "py-12-2": "Посмотри, какое из двух чисел слева от знака сравнения. Подсказка описывает секрет.", "py-12-3": "Проверь направление сравнения. Сообщение должно описывать загаданное число относительно догадки.", "lua-6-1": "В Lua индексы начинаются с единицы. Последний индекс зависит от длины списка.", "lua-6-2": "Используй накопитель и проверь, что каждый элемент учтён ровно один раз.", "lua-6-3": "Проверь направление сравнения. Сообщение должно описывать загаданное число относительно догадки.", "c-6-1": "Подумай, сколько раз размер одного элемента помещается в размере массива.", "c-6-2": "Вспомни, как измерить длину строки без завершающего нулевого символа.", "c-6-3": "Проверь направление сравнения. Сообщение должно описывать загаданное число относительно догадки.", "cpp-6-1": "Подумай, сколько раз размер одного элемента помещается в размере массива.", "cpp-6-2": "Нумерация начинается с нуля. Какой индекс у второго элемента?", "cpp-6-3": "Пройди по индексам от первого до последнего и накапливай сумму.", "cpp-8-1": "Вспомни, как измерить длину строки без завершающего нулевого символа.", "cpp-8-2": "Какой индекс соответствует началу строки?", "cpp-8-3": "Выведи обе части подряд, без пробела и переноса между ними.", "c-1-1": "Проверь регистр букв, пробел и пунктуацию. Текст должен быть внутри строки формата.", "c-1-2": "Выражение вычисляется отдельно от строки формата. Проверь спецификатор целого числа.", "c-1-3": "Сверь написание латиницей и расположение запятой.", "c-2-1": "Сопоставь тип переменной с форматом вывода.", "c-2-2": "В формате дробного числа можно задать точность. Сколько цифр нужно после точки?", "c-2-3": "При чтении целого числа передай адрес переменной. Используй прочитанный возраст.", "html-1-1": "Главный заголовок размещают в видимой части страницы. Проверь парность тегов.", "html-1-2": "Посмотри в служебную часть документа. Заголовок вкладки находится там.", "html-1-3": "Выдели текст отдельным абзацем внутри видимой части страницы.", "html-2-1": "У двух заголовков разные уровни. Проверь их порядок.", "html-2-2": "Выдели только нужное слово внутри абзаца и закрой тег после него.", "html-2-3": "Перенос должен находиться внутри одного абзаца.", "html-3-1": "У списка должен быть общий контейнер и отдельный элемент на каждый язык.", "html-3-2": "Адрес записывается в атрибуте, а подпись — между тегами.", "html-3-3": "Для нумерации выбери упорядоченный список. Каждый шаг оформи отдельно.", "html-4-1": "Проверь адрес изображения и текст, который виден, если оно не загрузится.", "html-4-2": "Задай ширину в атрибуте самого изображения и проверь единицы измерения.", "html-4-3": "Объедини изображение и подпись в один смысловой блок.", "html-5-1": "Проверь селектор заголовка. Нужно изменить цвет букв.", "html-5-2": "Выбери элемент, охватывающий всю страницу, и свойство фона.", "html-5-3": "Размер шрифта задай для абзаца. Укажи единицу измерения.", "html-6-1": "Имя должно стать главным заголовком видимой части страницы.", "html-6-2": "Раздели описание и список интересов. Проверь число пунктов.", "html-6-3": "Правило для заголовка помести в блок стилей в служебной части документа.", "js-6-1": "Собери строку из открывающего тега, параметра и закрывающего тега.", "js-6-2": "Разделители нужны только между словами. Проверь, нет ли пробела в конце.", "js-6-3": "Используй параметр функции как верхнюю границу и не пропусти последнее число.", "sql-1-1": "Нужна одна колонка из таблицы учеников. Ограничивать число строк не требуется.", "sql-1-2": "Проверь порядок двух столбцов в выборке.", "sql-1-3": "Фильтруй строки по городу, но в результате оставь только нужный столбец.", "sql-2-1": "Сортируй по цене. Проверь, на каком конце списка самая большая сумма.", "sql-2-2": "Сначала упорядочь по стоимости, затем ограничь количество строк.", "sql-2-3": "Используй столбец имён для сортировки. Проверь направление.", "sql-3-1": "Ученик должен одновременно соответствовать двум условиям.", "sql-3-2": "В шаблоне поиска за первой буквой может идти любое продолжение.", "sql-3-3": "Проверь, включены ли обе границы возрастного диапазона.", "sql-4-1": "Нужна одна итоговая строка с количеством записей.", "sql-4-2": "Выбери агрегатную функцию для среднего значения оценок.", "sql-4-3": "Сгруппируй записи по курсу и посчитай участников каждой группы.", "sql-5-1": "Соедини учеников и записи на курсы по идентификатору, затем отфильтруй имя.", "sql-5-2": "Проследи связь ученика с курсом через таблицу записей.", "sql-5-3": "Сохрани в выборке учеников без совпадений и проверь отсутствующее значение.", "sql-6-1": "Сопоставь столбцы и добавляемые значения в одном порядке.", "sql-6-2": "Проверь условие обновления. Измениться должна только нужная запись.", "sql-6-3": "Прежде чем удалять, подумай, какое условие выберет ровно одного ученика.", "ts-4-1": "Создай экземпляр класса перед вызовом метода.", "ts-4-2": "Проверь, что метод меняет поле текущего объекта и сохраняет прошлое значение.", "ts-4-3": "Проследи изменение поля баланса после пополнения и снятия.", "lua-3-1": "Подумай, считается ли проходным балл на самой границе.", "lua-3-2": "Какой остаток получается при делении чётного числа на два?", "lua-3-3": "Начни с самого высокого порога и последовательно переходи к более низким.", "lua-5-1": "Проверь, как формируется приветствие и вызывается ли функция.", "lua-5-2": "Вспомни, как вычисляется квадрат числа. Верни результат из функции.", "lua-5-3": "Функция должна вернуть вычисленный результат вызывающему коду. Проверь, где он выводится."};
+function taskTip(t){return taskTips[t.id]}
+function misses(id){return Math.max(0,Math.min(3,Number(recall('miss_'+id,0))||0))}
+function helpMarkup(t){
+ const n=misses(t.id);
+ if(!n)return '';
+ if(n<3)return 'Неудачных попыток: '+n+' из 3. После третьей можно открыть решение.';
+ return '<button class="secondary" type="button" aria-expanded="false" aria-controls="answer-'+t.id+'" data-solution="'+t.id+'">Показать решение</button><pre hidden class="code-view" id="answer-'+t.id+'"></pre>';
+}
+function showTaskTip(t,el,count,why=''){
+ if(count)remember('miss_'+t.id,String(Math.min(3,misses(t.id)+1)));
+ el.classList.remove('bad','ok','tip');
+ el.classList.add(count?'bad':'tip');
+ el.textContent=(why?why+'\n':'')+'Подсказка: '+taskTip(t);
+ const box=document.getElementById('help-'+t.id);
+ if(box)box.innerHTML=helpMarkup(t);
+}
+function solutionFor(t){
+ const id=t.id,lang=id.split('-')[0];
+ let h=t.hint.replace(/^(Используй |[^\n]*?: (?=print\())/,'');
+ if(id.startsWith('py-12-'))h=findTask('py-12-1').task.hint;
+ if(lang==='sql')return h;
+ if(id==='html-2-2')return t.starter.replace(/<p>.*?<\/p>/,()=>h);
+ if(id==='c-1-3'||id==='c-5-2')h=h.replace('Privet, ','Privet,"); printf(" ');
+ if(lang==='html')return t.starter.replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//,()=>h);
+ const base=t.starter.split('\n').filter(l=>!/^\s*(#(?!include)|\/\/|--)/.test(l)).join('\n').trim();
+ if(lang==='c'||lang==='cpp'){
+   if(id.startsWith('c-5-'))return base.slice(0,base.indexOf('\n')+1)+h+'\n'+base.slice(base.indexOf('int main'));
+   if(id.startsWith('cpp-7-')){
+     const k=h.lastIndexOf('}');return base.slice(0,base.indexOf('using namespace std;')+'using namespace std;'.length)+'\n'+h.slice(0,k+1)+'\nint main() {\n    '+h.slice(k+1).trim().replace('// в main: ','')+'\n    return 0;\n}';
+   }
+   return base.replace(/ *return 0;/,()=> '    '+h.replaceAll('\n','\n    ')+'\n    return 0;');
+ }
+ if(/^(def |function |class )/.test(h))return h;
+ return (base?base+'\n':'')+h;
+}
+const checksInProgress=new Set();
+async function checkTask(id){
+ if(checksInProgress.has(id))return;
+ checksInProgress.add(id);
+ try{await evaluateAttempt(id)}finally{checksInProgress.delete(id)}
+}
 function markSolved(task, lesson, resEl){
+  remember('miss_'+task.id,'0');
+  const help=document.getElementById('help-'+task.id);if(help)help.innerHTML='';
   const first=!solved.has(task.id);
   solved.add(task.id); saveSolved();
   resEl.classList.remove('bad'); resEl.classList.add('ok');
@@ -3661,18 +3705,21 @@ const JS_CASES={
   'js-6-2':['repeatWord',[[['Да',2],'Да Да'],[['Нет',1],'Нет']]],
   'js-6-3':['sumTo',[[[3],6],[[5],15]]]
 };
-async function checkTask(taskId){
+async function evaluateAttempt(taskId){
   const found=findTask(taskId); if(!found) return;
   const {task,lesson,track}=found;
   const lang=track.id;
   const ta=document.querySelector('[data-code="'+taskId+'"]');
   const resEl=document.getElementById('res-'+taskId);
   const code=ta?ta.value:'';
+  resEl.classList.remove('tip');
+  const fail=(why='')=>showTaskTip(task,resEl,true,why);
+  if(!code.trim()){showTaskTip(task,resEl,false,'Сначала введи код.');return;}
   if(lang==='ts'){
     const miss=tsMustCheck(task, code);
     if(miss){
       resEl.classList.remove('ok'); resEl.classList.add('bad');
-      resEl.textContent='Пока не то. В коде не хватает конструкции из урока — проверь аннотацию типа или название (подсказка: '+task.hint+')';
+      fail();
       scrollToRes(taskId);
       return;
     }
@@ -3685,7 +3732,7 @@ async function checkTask(taskId){
     if(chk.ok){ markSolved(task, lesson, resEl); }
     else{
       resEl.classList.add('bad');
-      resEl.textContent='Пока не то, '+chk.missing.map(m=>m.label).join(', ')+'. Подсказка: '+task.hint;
+      fail();
     }
     scrollToRes(taskId);
     return;
@@ -3699,7 +3746,7 @@ async function checkTask(taskId){
     if(r.ok){ markSolved(task, lesson, resEl); }
     else{
       resEl.classList.add('bad');
-      resEl.textContent=r.detail;
+      if(r.loadError)resEl.textContent=r.detail;else fail(r.detail);
     }
     scrollToRes(taskId);
     return;
@@ -3710,7 +3757,7 @@ async function checkTask(taskId){
   if(!r.ok){
     setTerm(term, r.output||'', 'term-err');
     resEl.classList.remove('ok'); resEl.classList.add('bad');
-    resEl.textContent=(r.loadError?'Не удалось запустить: ':'Ошибка выполнения: ')+r.error+(r.line?(' (строка '+r.line+')'):'')+' Проверь код и попробуй ещё раз.';
+    if(!r.loadError)fail('Ошибка выполнения: '+r.error+(r.line?' (строка '+r.line+')':''));else resEl.textContent=(r.loadError?'Не удалось запустить: ':'Ошибка выполнения: ')+r.error+(r.line?(' (строка '+r.line+')'):'')+' Проверь код и попробуй ещё раз.';
     scrollToRes(taskId);
     return;
   }
@@ -3723,23 +3770,14 @@ async function checkTask(taskId){
     if(!ta.isConnected||ta.value!==code)return;
     if(!extra.ok){
       resEl.classList.remove('ok');resEl.classList.add('bad');
-      resEl.textContent='Вывод совпал, но проверь, что функция '+fn+' возвращает правильный результат и для других аргументов.';
+      fail('Проверь работу функции с другими аргументами.');
       scrollToRes(taskId);return;
     }
   }
   resEl.classList.remove('ok','bad');
   if(actual===task.expected.trim()){
     markSolved(task, lesson, resEl);
-  }else if((taskId==='py-1-2'||taskId==='js-1-2') && actual==='23'){
-    resEl.classList.add('bad');
-    resEl.textContent='Получилось 23, а нужно 5. В кавычках цифры становятся текстом. Знак + склеивает строки. Попробуй убрать кавычки.';
-  }else if(actual===''){
-    resEl.classList.add('bad');
-    resEl.textContent='Пока не то. Программа ничего не вывела. Ожидалось: «'+task.expected+'». Подсказка: '+task.hint;
-  }else{
-    resEl.classList.add('bad');
-    resEl.textContent='Пока не то. Ожидалось: «'+task.expected+'», а получилось: «'+actual+'». Подсказка: '+task.hint;
-  }
+  }else fail(actual?'':'Программа ничего не вывела.');
   scrollToRes(taskId);
 }
 document.getElementById('lessonsList').addEventListener('click',async e=>{
@@ -3748,12 +3786,21 @@ document.getElementById('lessonsList').addEventListener('click',async e=>{
     copyText(unb64(copyBtn.dataset.copy)).then(()=>{ copyBtn.textContent='✓ Скопировано'; setTimeout(()=>{ copyBtn.textContent='⧉ Копировать'; },1500); });
     return;
   }
+  const reveal=e.target.closest('[data-solution]');
+  if(reveal){
+    const id=reveal.dataset.solution,found=findTask(id);
+    if(!found||misses(id)<3)return;
+    const box=document.getElementById('answer-'+id);
+    box.hidden=!box.hidden;
+    box.textContent=box.hidden?'':solutionFor(found.task);
+    reveal.textContent=box.hidden?'Показать решение':'Скрыть решение';
+    reveal.setAttribute('aria-expanded',String(!box.hidden));
+    return;
+  }
   const hintBtn=e.target.closest('[data-hint]');
   if(hintBtn){
-    const taskId=hintBtn.dataset.hint;
-    const found=findTask(taskId); if(!found) return;
-    const resEl=document.getElementById('res-'+taskId);
-    if(resEl){ resEl.classList.remove('ok','bad'); resEl.textContent='Подсказка: '+found.task.hint; }
+    const id=hintBtn.dataset.hint,found=findTask(id);
+    if(found)showTaskTip(found.task,document.getElementById('res-'+id),false);
     return;
   }
   const outlineLink=e.target.closest('[data-open-lesson]');
