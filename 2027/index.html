@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081423">
+  <meta name="description" content="Мам, пап, у меня для вас кое-что особенное. Новогоднее путешествие домой.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Дорога домой — 2027</title>
+  <link rel="icon" href="./snow.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="./assets/index-mtGJzwCl.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/motion-CEEG_VF8.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-Cl3zYP-N.css">
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="ray" d="M24 24V2m-5 5 5 5 5-5m-12 5 7 7 7-7m-7-10-1.6 2 1.6 2 1.6-2Z"/>
+      <symbol id="snow" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><use href="#ray"/><use href="#ray" transform="rotate(60 24 24)"/><use href="#ray" transform="rotate(120 24 24)"/><use href="#ray" transform="rotate(180 24 24)"/><use href="#ray" transform="rotate(240 24 24)"/><use href="#ray" transform="rotate(300 24 24)"/></g></symbol>
+      <symbol id="star" viewBox="0 0 32 32"><path d="M16 0c1.4 13 3 14.5 16 16C19 17.4 17.4 19 16 32 14.4 19 13 17.4 0 16 13 14.5 14.5 13 16 0" fill="currentColor"/></symbol>
+      <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h6m4 0h8"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="18" r="2"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+      <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5m0 6h-5v5M4 15h5v5"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+      <symbol id="replay" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 5v5h5"/></symbol>
+      <symbol id="firework" viewBox="0 0 24 24"><path d="M10 19q0-5-3-7m5 7q1-6 4-9M5 7l1-3 1 3 3 1-3 1-1 3-1-3-3-1 3-1ZM16 5l1-3 1 3 3 1-3 1-1 3-1-3-3-1 3-1ZM17 14h5m-2.5-2.5v5M3 17h3m-1.5-1.5v3"/></symbol>
+    </defs>
+  </svg>
+  <div id="film" aria-hidden="true">
+    <div id="still"></div><canvas id="fallback-party" hidden></canvas>
+    <canvas id="world"></canvas>
+    <div class="edge"></div>
+  </div>
+  <header id="head">
+    <a class="brand" href="#start" aria-label="Дорога домой — 2027. К началу"><svg><use href="#snow"/></svg><span>Дорога домой</span><i></i><b>2027</b></a>
+    <div class="actions">
+      <button id="sound" class="round" aria-label="Включить музыку" aria-pressed="false" title="Включить музыку"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
+      <button class="round" id="settings" aria-label="Настройки" title="Настройки" aria-haspopup="dialog"><svg><use href="#sliders"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div id="start"></div><p id="description" class="sr" aria-live="polite"></p>
+    <section id="greeting" class="layer">
+      <h1>Мам, пап,<br><span>у меня для вас<br><em>кое-что особенное</em></span></h1>
+    </section>
+    <section id="wishes" class="layer" hidden>
+      <div class="tree-heading"><h2>Зажгите ёлку</h2><p aria-live="polite" id="instruction">Коснитесь пяти звёзд</p></div>
+      <div id="choices" role="group" aria-label="Звёзды на ёлке"></div>
+      <button class="pill" id="finish" type="button"><svg><use href="#star"/></svg>К поздравлению</button>
+    </section>
+    <section id="final" class="layer" hidden>
+      <div id="year"><h2>2027</h2></div>
+      <div class="wish">
+        <p>Мам, пап, спасибо вам за всё. Пусть в новом году у нас будет больше счастливых моментов, тепла и времени вместе.</p>
+        <p>Люблю вас. С Новым годом!</p>
+        <div id="countdown">
+          <div class="rule"><span>До Нового года</span></div>
+          <div role="timer" id="digits" aria-live="off"><div><b>00</b><span>дней</span></div><i>:</i><div><b>00</b><span>часов</span></div><i>:</i><div><b>00</b><span>минут</span></div><i>:</i><div><b>00</b><span>секунд</span></div></div>
+        </div>
+        <div id="midnight" hidden><svg><use href="#snow"/></svg> С Новым 2027 годом! <svg><use href="#snow"/></svg></div>
+        <div class="final-actions">
+          <button id="salute" class="pill"><svg><use href="#firework"/></svg><span>Посмотреть салют</span></button>
+          <button id="again" class="round" aria-label="Пройти ещё раз" title="Пройти ещё раз"><svg><use href="#replay"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <button id="prompt">
+      <span class="mouse"><i></i></span>
+      <span id="hint">Прокрутите, чтобы начать</span>
+      <span class="chev"></span>
+    </button>
+    <button class="round" id="fullscreen" aria-label="На весь экран" title="На весь экран"><svg><use href="#expand"/></svg></button>
+  </footer>
+  <dialog id="prefs" aria-labelledby="prefs-title">
+    <div class="prefs-inner">
+      <button class="round close" aria-label="Закрыть настройки"><svg><use href="#close"/></svg></button>
+      <h2 id="prefs-title">Настройки</h2>
+      <fieldset id="quality"><legend>Качество графики</legend><div class="segments">
+        <label><input name="quality" type="radio" value="auto" checked><span>Авто</span></label>
+        <label><input name="quality" type="radio" value="ultra"><span>Ultra</span></label>
+        <label><input name="quality" type="radio" value="high"><span>High</span></label>
+        <label><input name="quality" type="radio" value="medium"><span>Medium</span></label>
+      </div></fieldset>
+      <label class="row"><input id="reduce" type="checkbox"><i></i>Меньше движения</label>
+      <label class="row" id="liteOpt"><input id="lite" type="checkbox"><i></i>Версия без 3D</label>
+      <p class="notice" hidden id="noGL">На этом устройстве доступна версия в картинках. Звёзды на ёлке можно зажечь и здесь.</p>
+      <details class="jump"><summary>Перейти к сцене</summary>
+        <nav id="chapters" aria-label="Сцены путешествия"></nav>
+      </details>
+      <button id="play" class="pill">Смотреть автоматически</button>
+    </div>
+  </dialog>
+  <div id="loader" role="status">
+    <svg><use href="#snow"/></svg>
+    <div>Дорога домой</div>
+    <span>2027</span>
+    <progress max="100" value="5" aria-label="Загрузка"></progress>
+    <button id="skipLoad" hidden>Открыть без 3D</button>
+  </div>
+  <noscript><style>#loader,#head,footer,main{display:none!important}body{height:auto;padding:10vh 10vw;font-size:1.6rem}</style><h1>Дорога домой — 2027</h1><p>Мам, пап, спасибо вам за всё. Пусть в новом году у нас будет больше счастливых моментов, тепла и времени вместе. Люблю вас. С Новым годом!</p></noscript>
+</body>
+</html>
